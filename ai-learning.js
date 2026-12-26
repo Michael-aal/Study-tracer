@@ -509,7 +509,7 @@
   async function resumeActiveQuiz() {
     const attemptId = localStorage.getItem(ATTEMPT_KEY);
     if (!attemptId || new URLSearchParams(window.location.search).get("new") === "1") return;
-    window.location.replace("quiz.html?attempt=" + encodeURIComponent(attemptId));
+    window.location.replace("quiz.html?mode=" + encodeURIComponent(QUIZ_MODE) + "&attempt=" + encodeURIComponent(attemptId));
   }
 
   const initialTool = document.body.dataset.aiTool || "tutor";
