@@ -227,14 +227,86 @@
     if(!state.subjects.length) return '<div class="empty"><strong>Your tracker starts with one subject.</strong>Add the subjects you study, then record targets and scores.<br><br><button class="button primary" data-action="add-subject">＋ Add a subject</button></div>';
     return state.subjects.map(s=>{const n=getEntered(s.id),p=pct(s.id);return '<div class="subject-row"><div class="subject-icon">'+esc(s.name.trim().slice(0,1).toUpperCase())+'</div><div class="subject-info"><strong>'+esc(s.name)+'</strong><small>'+n+'/'+itemsFor(s.id).length+' assessments entered · Target '+targetFor(s.id)+'%</small><div class="progress-track" style="margin-top:9px"><div class="progress-fill" style="width:'+p+'%"></div></div></div><div class="subject-score">'+(n?p+'%':'—')+'<small>'+(n?getTotal(s.id)+'/'+getMaxTotal(s.id):"No scores")+'</small></div></div>';}).join("");
   }
+  function dashboardFeatureCard(icon, eyebrow, title, description, href, actionLabel) {
+    return '<a class="dashboard-feature-card" href="'+href+'"><span class="dashboard-feature-icon" aria-hidden="true">'+icon+'</span><span class="dashboard-feature-eyebrow">'+eyebrow+'</span><strong>'+title+'</strong><p>'+description+'</p><span class="dashboard-feature-action">'+actionLabel+' <span aria-hidden="true">→</span></span></a>';
+  }
   function dashboard() {
     const total=state.subjects.length, withScores=state.subjects.filter(s=>getEntered(s.id)>0).length, completeSubjects=state.subjects.filter(s=>isComplete(s.id)).length;
     const pending=state.subjects.reduce((a,s)=>a+itemsFor(s.id).length-getEntered(s.id),0);
-    return '<div class="grid stats-grid">'+stat("SUBJECTS",total,"In your current tracker")+stat("CURRENT AVERAGE",withScores?average()+"%":"—",withScores?"Across subjects with scores":"Enter scores to calculate")+stat("ASSESSMENTS ENTERED",state.subjects.reduce((a,s)=>a+getEntered(s.id),0), "of "+state.subjects.reduce((a,s)=>a+itemsFor(s.id).length,0)+" possible entries")+stat("MISSING SCORES",pending,pending?"Missing scores are not treated as zero":"All subject assessments entered")+'</div>'+
-    '<section class="focus-promo card"><div class="focus-promo-icon" aria-hidden="true">◎</div><div class="focus-promo-copy"><span class="focus-kicker">FOCUS SHIELD</span><h2>Make time for one important task.</h2><p>Start a quiet study session, use a simple timer, and return to your work when distractions happen.</p></div><button class="button primary" data-view="focus">Start a focus session <span aria-hidden="true">→</span></button></section>'+
-    '<div class="grid content-grid">'+
-    '<section>'+heading("Your subjects","Progress for "+esc(state.term)+" · "+esc(state.academicYear),'<button class="button primary" data-action="add-subject">＋ Add subject</button>')+'<article class="card">'+subjectRows()+'</article></section>'+
-    '<section>'+heading("Study snapshot","A quick view of what needs attention")+'<article class="card"><h3>Assessment coverage</h3><div class="report-total">'+(total?Math.round((state.subjects.reduce((a,s)=>a+itemsFor(s.id).length,0)-pending)/(state.subjects.reduce((a,s)=>a+itemsFor(s.id).length,0)||1)*100):0)+'<small>%</small></div><p class="notice">Coverage counts scores you have entered. A missing mark stays missing; it is never silently counted as zero.</p><div class="progress-track"><div class="progress-fill" style="width:'+(total?((state.subjects.reduce((a,s)=>a+itemsFor(s.id).length,0)-pending)/(state.subjects.reduce((a,s)=>a+itemsFor(s.id).length,0)||1)*100):0)+'%"></div></div><div class="progress-row"><span>Complete subjects</span><strong>'+completeSubjects+' of '+total+'</strong></div><div class="progress-row"><span>Term</span><strong>'+esc(state.term)+'</strong></div><div class="progress-row"><span>Academic year</span><strong>'+esc(state.academicYear)+'</strong></div><div class="callout" style="margin-top:18px">'+(pending?'Next step: enter missing assessment marks in Score entry. Check your teacher’s returned scripts or class records before filling any mark.':'Nice work — every subject has all assessment scores entered.')+'</div><div class="button-row" style="margin-top:16px"><button class="button primary" data-view="scores">Enter scores →</button><button class="button secondary" data-view="reports">View report</button></div></article></section></div>';
+    const assessmentCount=state.subjects.reduce((a,s)=>a+itemsFor(s.id).length,0);
+    const enteredCount=state.subjects.reduce((a,s)=>a+getEntered(s.id),0);
+    const coverage=assessmentCount?Math.round(enteredCount/assessmentCount*100):0;
+    const subjectQuery=state.subjects[0]?.name||"secondary school lessons";
+    return '<section class="dashboard-welcome"><div><span class="dashboard-kicker">YOUR PERSONAL LEARNING SPACE</span><h2>Make today a learning day.</h2><p>Your academic progress, study tools and learning activities — all in one place.</p><div class="dashboard-welcome-actions"><a class="button primary" href="study-plan.html">Open study planner <span aria-hidden="true">→</span></a><a class="dashboard-text-link" href="ai-learning.html">Explore AI learning</a></div></div><div class="dashboard-welcome-mark" aria-hidden="true"><span>ST</span><i></i></div></section>'+
+    '<div class="grid stats-grid">'+stat("SUBJECTS",total,"In your current tracker")+stat("CURRENT AVERAGE",withScores?average()+"%":"—",withScores?"Across subjects with scores":"Enter scores to calculate")+stat("ASSESSMENTS ENTERED",enteredCount,"of "+assessmentCount+" possible entries")+stat("MISSING SCORES",pending,pending?"Missing scores are not treated as zero":"All subject assessments entered")+'</div>'+
+    '<section class="dashboard-streak-row" aria-label="Learning streak and weekly activity"><article class="dashboard-streak-card"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">BUILD A ROUTINE</span><h2>Learning streak</h2><p>Consistency grows through real learning activity.</p></div><span class="dashboard-streak-flame" aria-hidden="true">✦</span></div><div class="dashboard-streak-metrics"><div><strong id="dashboard-current-streak">—</strong><span>Current streak</span></div><div><strong id="dashboard-longest-streak">—</strong><span>Longest streak</span></div><div><strong id="dashboard-total-xp">—</strong><span>Total XP</span></div></div><div class="dashboard-week" id="dashboard-week" aria-label="Last seven days of learning activity"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><p class="dashboard-streak-note" id="dashboard-streak-note" role="status">Loading your learning activity…</p><a class="dashboard-inline-link" href="level-up.html">View achievements and activity →</a></article>'+
+    '<article class="dashboard-snapshot-card"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">ACADEMIC OVERVIEW</span><h2>Your study snapshot</h2><p>See what is complete and what needs attention.</p></div></div><div class="dashboard-coverage"><div><strong>'+coverage+'%</strong><span>Assessment coverage</span></div><div class="dashboard-coverage-track"><span style="width:'+coverage+'%"></span></div></div><div class="dashboard-snapshot-line"><span>Complete subjects</span><strong>'+completeSubjects+' / '+total+'</strong></div><div class="dashboard-snapshot-line"><span>Academic period</span><strong>'+esc(state.term)+' · '+esc(state.academicYear)+'</strong></div><div class="dashboard-snapshot-line"><span>Subjects with marks</span><strong>'+withScores+' / '+total+'</strong></div><div class="dashboard-snapshot-actions"><button class="button secondary" data-view="scores">Enter scores</button><button class="button secondary" data-view="reports">View report</button></div></article></section>'+
+    '<section class="dashboard-video-section"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">WATCH · LEARN · UNDERSTAND</span><h2>Educational videos</h2><p>Explore lesson videos selected for your learning level and subjects.</p></div><a class="dashboard-view-all" href="educational-videos.html">Browse all videos <span aria-hidden="true">→</span></a></div><div class="dashboard-video-grid" id="dashboard-video-grid" data-query="'+esc(subjectQuery)+'"><article class="dashboard-video-placeholder"><div class="dashboard-video-placeholder-art"></div><div><strong>Finding lessons for you…</strong><span>Educational videos will appear here.</span></div></article></div><p class="dashboard-video-status" id="dashboard-video-status" role="status">Loading recommended lessons…</p></section>'+
+    '<section class="dashboard-tools-section"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">YOUR LEARNING WORKSPACE</span><h2>Explore your tools</h2><p>Every tool has a quick preview here. Open it to continue in its dedicated workspace.</p></div><a class="dashboard-view-all" href="ai-learning.html">View AI learning hub <span aria-hidden="true">→</span></a></div><div class="dashboard-feature-grid">'+
+    dashboardFeatureCard("✦","LEARN","AI Tutor","Ask questions and get concepts explained with examples.","ai-tutor.html","Open tutor")+
+    dashboardFeatureCard("✓","PRACTISE","Normal Quiz","Create an independent quiz to test your understanding.","ai-quiz-setup.html?mode=normal","Start a quiz")+
+    dashboardFeatureCard("↻","REVISE","Revision Quiz","Reinforce topics using your lesson notes and study material.","ai-quiz-setup.html?mode=revision","Start revision")+
+    dashboardFeatureCard("◷","PREPARE","Exam Simulator","Practise with timed, subject-focused examination questions.","exam-simulator.html","Open simulator")+
+    dashboardFeatureCard("Aa","IMPROVE","English Studio","Work on vocabulary, grammar, spelling and communication.","english-studio.html","Explore English")+
+    dashboardFeatureCard("≡","REVISE","Notes Summary","Turn your class notes into structured revision summaries.","notes-summary.html","Summarize notes")+
+    dashboardFeatureCard("▤","ORGANIZE","My Notes","Create, organise and revisit your personal study notes.","notes.html","Open notes")+
+    dashboardFeatureCard("▦","PLAN","Study Planner","Arrange subjects, study sessions and upcoming tasks.","study-plan.html","Plan study")+
+    dashboardFeatureCard("◇","REMEMBER","Memory Mastery","Build flashcards and practise active recall over time.","memory-mastery.html","Review memory cards")+
+    dashboardFeatureCard("↗","ACHIEVE","Level Up","Track XP, achievements and your recent learning activity.","level-up.html","View progress")+
+    dashboardFeatureCard("◎","FOCUS","Focus Shield","Set up a focused study session with a simple timer.","#focus","Start focusing")+
+    '</div></section>'+
+    '<section class="dashboard-subject-section"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">YOUR ACADEMIC RECORDS</span><h2>Your subjects</h2><p>Track assessment marks and see how each subject is progressing.</p></div><button class="button primary" data-action="add-subject">＋ Add subject</button></div><article class="card">'+subjectRows()+'</article></section>';
+  }
+  async function loadDashboardPreviews() {
+    const requestId=++dashboardPreviewRequest;
+    const token=apiToken();
+    if(!token)return;
+    const API=API_BASE;
+    try {
+      const response=await fetch(API+"/api/learning/progress",{headers:{Authorization:"Bearer "+token}});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||"Learning activity is unavailable.");
+      if(requestId!==dashboardPreviewRequest||view!=="dashboard")return;
+      const progress=data.progress||{}, events=Array.isArray(progress.events)?progress.events:[];
+      const dates=[...new Set(events.map(event=>{const date=new Date(event.at);return Number.isNaN(date.getTime())?"":date.getFullYear()+"-"+date.getMonth()+"-"+date.getDate();}).filter(Boolean))].sort((a,b)=>new Date(a).getTime()-new Date(b).getTime());
+      const today=new Date();today.setHours(0,0,0,0);
+      const dayKey=date=>date.getFullYear()+"-"+date.getMonth()+"-"+date.getDate();
+      const active=new Set(dates);
+      const yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);
+      let streak=0,cursor=new Date(active.has(dayKey(today))?today:yesterday);
+      while(active.has(dayKey(cursor))){streak++;cursor.setDate(cursor.getDate()-1);}
+      let longest=0,run=0,previous=null;
+      for(const key of dates){const date=new Date(key);date.setHours(0,0,0,0);if(previous){const diff=Math.round((date-previous)/86400000);run=diff===1?run+1:1;}else run=1;longest=Math.max(longest,run);previous=date;}
+      const current=$("#dashboard-current-streak"),best=$("#dashboard-longest-streak"),xp=$("#dashboard-total-xp"),week=$("#dashboard-week"),note=$("#dashboard-streak-note");
+      if(current)current.textContent=streak+" "+(streak===1?"day":"days");
+      if(best)best.textContent=longest+" "+(longest===1?"day":"days");
+      if(xp)xp.textContent=(Number(progress.totalXp)||0).toLocaleString()+" XP";
+      if(week){const start=new Date(today);const weekday=(start.getDay()+6)%7;start.setDate(start.getDate()-weekday);week.innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((label,index)=>{const date=new Date(start);date.setDate(start.getDate()+index);const activeDay=active.has(dayKey(date));return '<span class="'+(activeDay?"is-active":"")+'" aria-label="'+label+(activeDay?", learning activity recorded":", no activity recorded")+'">'+label+'<i></i></span>';}).join("");}
+      if(note)note.textContent=streak?"You have recorded learning activity on "+streak+" consecutive "+(streak===1?"day":"days")+". Keep your routine manageable.": "Your streak starts when you complete a learning activity. Your history will appear here.";
+    } catch(error) {
+      if(requestId!==dashboardPreviewRequest)return;
+      const note=$("#dashboard-streak-note");if(note)note.textContent="Learning activity could not be loaded right now.";
+      console.warn("Dashboard learning activity unavailable",error);
+    }
+    try {
+      const host=$("#dashboard-video-grid"),status=$("#dashboard-video-status");
+      if(!host)return;
+      const query=state.subjects[0]?.name||"secondary school lessons";
+      const response=await fetch(API+"/api/videos/search?q="+encodeURIComponent(query+" lesson"),{headers:{Authorization:"Bearer "+token}});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||"Could not load educational videos.");
+      if(requestId!==dashboardPreviewRequest||view!=="dashboard")return;
+      const videos=Array.isArray(data.items)?data.items.slice(0,3):[];
+      if(!videos.length){host.innerHTML='<article class="dashboard-video-empty"><strong>No lesson previews yet</strong><p>Search for a subject or topic in Educational Videos to find lessons.</p><a href="educational-videos.html">Find educational videos →</a></article>';if(status)status.textContent="Video suggestions are based on your first subject when available.";return;}
+      host.innerHTML=videos.map(video=>'<a class="dashboard-video-card" href="educational-videos.html?search='+encodeURIComponent(video.title||query)+'"><span class="dashboard-video-thumb"><img src="'+esc(video.thumbnail||"")+'" alt="" loading="lazy"><span class="dashboard-play" aria-hidden="true">▶</span></span><span class="dashboard-video-copy"><strong>'+esc(video.title||"Educational lesson")+'</strong><small>'+esc(video.channelTitle||"Educational video")+'</small><span>Open in Educational Videos →</span></span></a>').join("");
+      if(status)status.textContent="Select a lesson to open it in your Educational Videos workspace.";
+    } catch(error) {
+      if(requestId!==dashboardPreviewRequest)return;
+      const host=$("#dashboard-video-grid"),status=$("#dashboard-video-status");
+      if(host)host.innerHTML='<article class="dashboard-video-empty"><strong>Videos are temporarily unavailable</strong><p>You can still browse and search the full lesson library.</p><a href="educational-videos.html">Open Educational Videos →</a></article>';
+      if(status)status.textContent="The video preview could not be loaded.";
+      console.warn("Dashboard video preview unavailable",error);
+    }
   }
   function scoresView() {
     if(!state.subjects.length) return '<article class="card">'+subjectRows()+'</article>';
@@ -313,12 +385,12 @@
       '</article>'+
     '</section>';
   }
-  function render() {
+  let dashboardPreviewRequest=0;\n  function render() {
     const titles={dashboard:"Dashboard",scores:"Score entry",subjects:"Subjects",reports:"Reports",settings:"Backup & settings",focus:"Focus Shield"};
     $("#page-title").textContent=titles[view]||"Dashboard";
     $("#year-label").textContent=state.academicYear+" · "+state.term;
     $("#app").innerHTML=({dashboard,scores:scoresView,subjects:subjectsView,reports:reportsView,settings:settingsView,focus:focusView}[view]||dashboard)();
-    document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+    document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));\n    if(view==="dashboard") loadDashboardPreviews();
   }
   function openSubjectDialog() { $("#subject-name").value=""; $("#subject-target").value="75"; $("#subject-dialog").showModal(); }
   async function addSubject() {
@@ -382,7 +454,7 @@
   $("#cancel-subject").addEventListener("click",()=>$("#subject-dialog").close());
   $("#quick-add").addEventListener("click",openSubjectDialog);
   document.addEventListener("click",async e=>{
-    const nav=e.target.closest("[data-view]"); if(nav){e.preventDefault();setView(nav.dataset.view);return;}
+    const nav=e.target.closest("[data-view]"); if(nav){e.preventDefault();setView(nav.dataset.view);return;}\n    const featureLink=e.target.closest(".dashboard-feature-card[href=\"#focus\"]"); if(featureLink){e.preventDefault();setView("focus");return;}
     const b=e.target.closest("[data-action]"); if(!b)return;
     const action=b.dataset.action, sid=b.dataset.id;
     if(action==="add-subject") openSubjectDialog();
