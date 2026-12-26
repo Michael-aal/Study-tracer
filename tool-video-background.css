@@ -102,3 +102,14 @@
   .tool-video-media{background:transparent}
   .tool-video-hero.tool-video-playing .tool-video-media video{opacity:0}
 }
+
+
+/* Keep the poster image visible when motion is disabled or video playback fails. */
+.tool-video-hero.tool-video-fallback .tool-video-media video,
+.tool-video-hero.tool-video-static .tool-video-media video{
+  display:none;
+}
+.tool-video-hero.tool-video-fallback .tool-video-media,
+.tool-video-hero.tool-video-static .tool-video-media{
+  background:transparent;
+}
