@@ -32,3 +32,20 @@
 .quiz-page-heading h1,.quiz-question-card h2,.quiz-finish-panel strong,.quiz-results h2,.quiz-results h3{color:var(--quiz-copy)}
 .quiz-page-body{color-scheme:dark}
 @media(prefers-reduced-motion:reduce){.quiz-timer-chip.is-urgent{animation:none}}
+
+ 
+/* Consistent spacing for quiz review and result-card collections. */
+.quiz-result-review {
+  gap: 14px;
+}
+.quiz-result-summary {
+  gap: 12px;
+}
+@media (max-width: 620px) {
+  .quiz-result-review {
+    gap: 12px;
+  }
+  .quiz-result-summary {
+    gap: 10px;
+  }
+}
