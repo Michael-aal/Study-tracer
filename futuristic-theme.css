@@ -122,7 +122,7 @@ html[data-theme="dark"] :is(
 
 /* Primary brand actions */
 html[data-theme="dark"] :is(
-  .button-primary,.button.primary,.primary,.btn-primary,.button-small,
+  .button-primary,.button.primary,.btn-primary,
   .submit-button,.st-btn-primary,.cta-button,.hero-actions .button
 ) {
   color: #fff !important;
@@ -130,11 +130,11 @@ html[data-theme="dark"] :is(
   border: 1px solid rgba(196,181,253,.34) !important;
   box-shadow: 0 8px 24px rgba(109,40,217,.24), inset 0 1px 0 rgba(255,255,255,.16);
 }
-html[data-theme="dark"] :is(.button-primary,.button.primary,.primary,.btn-primary,.button-small,.submit-button,.st-btn-primary,.cta-button):hover {
+html[data-theme="dark"] :is(.button-primary,.button.primary,.btn-primary,.submit-button,.st-btn-primary,.cta-button):hover {
   filter: brightness(1.10) saturate(1.06);
   box-shadow: 0 11px 30px rgba(109,40,217,.34), inset 0 1px 0 rgba(255,255,255,.2);
 }
-html[data-theme="dark"] :is(.secondary,.button-secondary,.btn-secondary,.button.secondary,.button.outline,.icon-button,.menu-trigger,.menu-toggle,.show-password) {
+html[data-theme="dark"] :is(.button-secondary,.btn-secondary,.button.secondary,.button.outline,.icon-button,.menu-trigger,.menu-toggle,.show-password) {
   color: var(--st-highlight);
   background: linear-gradient(135deg, rgba(167,139,250,.12), rgba(139,92,246,.045)) !important;
   border-color: var(--st-border-strong) !important;
@@ -183,7 +183,7 @@ html[data-theme="dark"] :is(.brand-mark,.brand-icon,.at-nav-brand-mark,.nav-bran
 html[data-theme="dark"] :is(.progress-fill,.progress-bar-fill,.progress-indicator,.level-progress-fill) {
   background: var(--st-gradient-progress) !important;
 }
-html[data-theme="dark"] :is(.badge,.pill,.status-pill,.tag) {
+html[data-theme="dark"] :is(.status-pill,.st-badge,.st-pill) {
   color: var(--st-highlight);
   background: linear-gradient(120deg, rgba(109,40,217,.22), rgba(167,139,250,.08)) !important;
   border: 1px solid rgba(167,139,250,.20);
