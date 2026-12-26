@@ -190,8 +190,8 @@ hr {
   column-gap: clamp(12px, 1.4vw, 16px);
   row-gap: 14px;
 }
-.grid,.stats-grid,.dashboard-streak-row,.dashboard-video-grid,.dashboard-feature-grid,
-.uni-stats,.uni-course-list,.uni-results-list,.uni-chart-grid,.uni-assessment-list > * {
+:is(.grid,.stats-grid,.dashboard-streak-row,.dashboard-video-grid,.dashboard-feature-grid,
+     .uni-stats,.uni-course-list,.uni-results-list,.uni-chart-grid,.uni-assessment-list) > * {
   min-width: 0;
 }
 @media (max-width: 760px) {
