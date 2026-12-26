@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0812">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site-design-system.css">
+  <link rel="stylesheet" href="admin-dashboard.css">
+  <title>Admin Preview · Study Tracer</title>
+</head>
+<body class="admin-console">
+  <div class="ad-preview-banner" role="status"><strong>DEMO PREVIEW</strong><span>Sample data only · No live student records · Changes are disabled</span><a href="admin-login.html">Go to admin login</a></div>
+  <div class="ad-shell" id="ad-shell">
+    <aside class="ad-sidebar" id="ad-sidebar" aria-label="Preview navigation">
+      <div class="ad-sidebar-head">
+        <a class="ad-brand" href="#overview"><span class="ad-brand-mark" aria-hidden="true">ST</span><span class="ad-brand-text"><strong>Study Tracer</strong><span>Admin Preview</span></span></a>
+      </div>
+      <nav class="ad-nav" aria-label="Preview sections">
+        <p class="ad-nav-section-title">Console</p>
+        <button class="ad-nav-item is-active" data-route="overview" type="button"><span>▦</span><span class="ad-nav-label">Overview</span></button>
+        <button class="ad-nav-item" data-route="users" type="button"><span>♙</span><span class="ad-nav-label">User Management</span></button>
+        <button class="ad-nav-item" data-route="recovery" type="button"><span>⌑</span><span class="ad-nav-label">Password Recovery</span></button>
+        <button class="ad-nav-item" data-route="academics" type="button"><span>▱</span><span class="ad-nav-label">Academic Management</span></button>
+        <p class="ad-nav-section-title">Insights &amp; Comms</p>
+        <button class="ad-nav-item" data-route="analytics" type="button"><span>⌁</span><span class="ad-nav-label">Reports &amp; Analytics</span></button>
+        <button class="ad-nav-item" data-route="notifications" type="button"><span>♧</span><span class="ad-nav-label">Notifications</span></button>
+        <button class="ad-nav-item" data-route="audit" type="button"><span>◈</span><span class="ad-nav-label">Audit Logs</span></button>
+        <p class="ad-nav-section-title">System</p>
+        <button class="ad-nav-item" data-route="settings" type="button"><span>⚙</span><span class="ad-nav-label">Settings</span></button>
+      </nav>
+      <div class="ad-sidebar-foot">
+        <div class="ad-profile"><div class="ad-avatar">D</div><div class="ad-profile-meta"><strong>Demo Administrator</strong><small>preview@example.test</small></div></div>
+        <a class="ad-logout-btn" href="admin-login.html">← <span class="ad-nav-label">Back to login</span></a>
+      </div>
+    </aside>
+    <div class="ad-main">
+      <header class="ad-topbar">
+        <div class="ad-topbar-left"><button class="ad-mobile-menu-btn" id="preview-menu" type="button" aria-label="Toggle navigation">☰</button><div><h1 class="ad-topbar-title" id="preview-title">Overview</h1><p class="ad-topbar-sub" id="preview-subtitle">Sample platform metrics and activity</p></div></div>
+        <div class="ad-topbar-right"><span class="ad-env-pill">DEMO MODE</span></div>
+      </header>
+      <main class="ad-content" id="preview-content" aria-live="polite"></main>
+    </div>
+  </div>
+  <style>
+    .ad-preview-banner{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:10px 16px;background:#2b1d49;border-bottom:1px solid #7653b8;color:#f4edff;font-size:12px}
+    .ad-preview-banner strong{letter-spacing:.12em;color:#d8c5ff}
+    .ad-preview-banner a{color:#fff;font-weight:700;text-decoration:underline}
+    .ad-preview-banner+ .ad-shell .ad-sidebar{top:40px;height:calc(100vh - 40px);height:calc(100dvh - 40px)}
+    .ad-preview-banner+ .ad-shell .ad-topbar{top:40px}
+    .ad-preview-note{margin:0 0 18px;padding:13px 16px;border:1px solid rgba(167,139,250,.3);border-radius:12px;background:rgba(139,92,246,.09);color:#ddd6fe;font-size:13px}
+    @media(max-width:700px){.ad-preview-banner{justify-content:flex-start}.ad-preview-banner+ .ad-shell .ad-sidebar{top:0;height:100vh;height:100dvh}.ad-preview-banner+ .ad-shell .ad-topbar{top:0}}
+  </style>
+  <script src="admin-preview.js"></script>
+</body>
+</html>
