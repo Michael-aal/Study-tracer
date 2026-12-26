@@ -1311,3 +1311,35 @@ button, input, select, textarea {
     animation-duration: 0.01ms !important;
   }
 }
+
+ 
+/* Consistent spacing between administrator dashboard cards and panels. */
+.ad-kpi-grid,
+.ad-grid-2,
+.ad-grid-equal,
+.ad-dist-list {
+  column-gap: 16px;
+  row-gap: 16px;
+}
+.ad-kpi-grid > *,
+.ad-grid-2 > *,
+.ad-grid-equal > * {
+  min-width: 0;
+}
+.ad-grid-2,
+.ad-grid-equal {
+  margin-bottom: 20px;
+}
+@media (max-width: 767px) {
+  .ad-kpi-grid,
+  .ad-grid-2,
+  .ad-grid-equal,
+  .ad-dist-list {
+    column-gap: 12px;
+    row-gap: 12px;
+  }
+  .ad-grid-2,
+  .ad-grid-equal {
+    margin-bottom: 16px;
+  }
+}
