@@ -432,6 +432,8 @@
     appSidebar.classList.add('at-app-sidebar-native');
     document.body.classList.add('at-has-native-sidebar');
   }
+  const sidebarFocusables = () => [...appSidebar.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+    .filter(element => !element.hidden && element.getAttribute('aria-hidden') !== 'true' && element.getClientRects().length > 0);
   const closeAppSidebar = (restore) => {
     if (sidebarDesktop.matches) return;
     appSidebar.classList.remove('is-drawer-open');
@@ -477,14 +479,28 @@
       document.body.classList.add('at-app-sidebar-open', 'dashboard-drawer-open');
       sidebarToggle.setAttribute('aria-expanded', 'true');
       sidebarToggle.setAttribute('aria-label', 'Close navigation');
-      appSidebar.querySelector('a[href],button:not([disabled])')?.focus();
+      const firstItem = sidebarFocusables()[0];
+      if (firstItem) firstItem.focus();
+      else { appSidebar.setAttribute('tabindex', '-1'); appSidebar.focus(); }
     }
   }, true);
   if (!sidebarNative) {
     appScrim && appScrim.addEventListener('click', () => closeAppSidebar(true));
     appSidebar.addEventListener('click', event => { if (!sidebarDesktop.matches && event.target.closest('a[href],button')) closeAppSidebar(false); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape' && appSidebar.classList.contains('is-drawer-open')) closeAppSidebar(true); });
   }
+  document.addEventListener('keydown', event => {
+    if (sidebarDesktop.matches || !appSidebar.classList.contains('is-drawer-open')) return;
+    if (event.key === 'Escape') { closeAppSidebar(true); return; }
+    if (event.key !== 'Tab') return;
+    const items = sidebarFocusables();
+    if (!items.length) { event.preventDefault(); appSidebar.focus(); return; }
+    const first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !appSidebar.contains(document.activeElement))) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !appSidebar.contains(document.activeElement))) {
+      event.preventDefault(); first.focus();
+    }
+  });
   sidebarDesktop.addEventListener?.('change', syncAppSidebar);
   window.addEventListener('resize', syncAppSidebar, { passive: true });
   syncAppSidebar();
