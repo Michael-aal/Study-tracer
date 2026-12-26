@@ -69,19 +69,18 @@
 @media(max-width:700px){.uni-sidebar-toggle{width:39px;height:39px;flex-basis:39px}.uni-heading-group{gap:10px}#uni-sidebar{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){#uni-sidebar,.uni-main{transition:none!important}}
 
+#uni-sidebar .uni-nav a,
+#uni-sidebar .uni-nav button{display:flex;align-items:center;gap:11px;min-height:43px}
+#uni-sidebar .uni-nav-icon{display:grid;place-items:center;width:19px;height:19px;flex:0 0 19px;color:#a995d8}
+#uni-sidebar .uni-nav-icon svg{display:block;width:19px;height:19px}
+#uni-sidebar .uni-nav .uni-nav-active .uni-nav-icon{color:#d8ccff}
 @media(min-width:1200px){
  .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a,
  .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav button{font-size:0;gap:0}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a::before,
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav button::before{display:grid;place-items:center;width:24px;height:24px;font-size:17px;line-height:1}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a:nth-child(1)::before{content:"▦"}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a:nth-child(2)::before{content:"▤"}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a:nth-child(3)::before{content:"◷"}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a:nth-child(4)::before{content:"✦"}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a:nth-child(5)::before{content:"◎"}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a:nth-child(6)::before{content:"▷"}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a:nth-child(7)::before{content:"⚙"}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav button::before{content:"↪"}
+ .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a>span:not(.uni-nav-icon),
+ .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav button>span:not(.uni-nav-icon){display:none}
+ .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav-icon{width:24px;height:24px;flex-basis:24px}
+ .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav-icon svg{width:20px;height:20px}
 }
 body.dashboard-drawer-open{overflow:hidden}
 
