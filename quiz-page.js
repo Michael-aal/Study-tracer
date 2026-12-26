@@ -7,6 +7,7 @@
   const params = new URLSearchParams(window.location.search);
   const REQUESTED_MODE = ["normal", "revision", "exam"].includes(params.get("mode")) ? params.get("mode") : "normal";
   const ATTEMPT_KEY = "academic-tracker-active-quiz:" + ACCOUNT_KEY + ":" + REQUESTED_MODE;
+  let ACTIVE_ATTEMPT_KEY = ATTEMPT_KEY;
   let attemptId = params.get("attempt");
   let quiz = null;
   let index = 0;
@@ -238,7 +239,7 @@
     const retry = el("button", "quiz-primary-link", mode === "exam" ? "Start another examination" : mode === "revision" ? "Start another revision quiz" : "Create another quiz");
     retry.type = "button";
     retry.addEventListener("click", () => {
-      localStorage.removeItem(ATTEMPT_KEY);
+      localStorage.removeItem(ACTIVE_ATTEMPT_KEY);
       window.location.href = mode === "exam" ? "exam-simulator.html" : "ai-quiz-setup.html?mode=" + encodeURIComponent(mode);
     });
     const dashboard = el("a", "quiz-secondary-link", "Return to dashboard");
@@ -257,8 +258,13 @@
     try {
       const data = await api("/api/ai/attempts/" + encodeURIComponent(attemptId));
       quiz = data.quiz;
-      quiz.mode = ["normal", "revision", "exam"].includes(quiz.mode) ? quiz.mode : REQUESTED_MODE;
       if (!quiz || !Array.isArray(quiz.questions) || !quiz.questions.length) throw new Error("The saved quiz has no valid questions.");
+      quiz.mode = ["normal", "revision", "exam"].includes(quiz.mode) ? quiz.mode : REQUESTED_MODE;
+      ACTIVE_ATTEMPT_KEY = "academic-tracker-active-quiz:" + ACCOUNT_KEY + ":" + quiz.mode;
+      try {
+        if (ACTIVE_ATTEMPT_KEY !== ATTEMPT_KEY && localStorage.getItem(ATTEMPT_KEY) === attemptId) localStorage.removeItem(ATTEMPT_KEY);
+        localStorage.setItem(ACTIVE_ATTEMPT_KEY, attemptId);
+      } catch {}
       (data.submittedAnswers || []).forEach(a => { submittedAnswers[a.questionId] = a.optionId; });
       try {
         const timerState = JSON.parse(localStorage.getItem(timerStateKey()) || "{}");
