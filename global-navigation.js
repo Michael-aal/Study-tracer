@@ -508,5 +508,89 @@
   if (activeInstall) activeInstall.addEventListener('click', () => window.ATInstallApp?.());
   sidebarToggle.classList.add('at-sidebar-toggle');
   sidebarToggle.setAttribute('aria-controls', appSidebar.id);
+  // Keep an active Focus Shield countdown visible while a student moves between tool pages.
+  if (file !== "dashboard.html") {
+    const focusKey = "academic-tracker-focus-session:" + (account.id || "legacy");
+    let focusWidgetDismissed = false;
+    const readFocus = () => { try { return JSON.parse(localStorage.getItem(focusKey) || "null"); } catch { return null; } };
+    const saveFocus = (session) => {
+      if (session) localStorage.setItem(focusKey, JSON.stringify(session));
+      else localStorage.removeItem(focusKey);
+      const token = localStorage.getItem("academic-tracker-token") || "";
+      if (!token) return;
+      const method = session ? "PUT" : "DELETE";
+      fetch((window.AT_API_BASE || "https://academic-tracker-0b2q.onrender.com").replace(/\/$/, "") + "/api/user-data/focus-sessions/active", {
+        method, headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+        ...(session ? { body: JSON.stringify({ data: session }) } : {})
+      }).catch(error => console.warn("Could not sync Focus Shield timer", error));
+    };
+    const clockText = milliseconds => {
+      const seconds = Math.max(0, Math.ceil(milliseconds / 1000));
+      return String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+    };
+    const updateFocusWidget = () => {
+      const session = readFocus();
+      const active = session && ["running", "paused"].includes(session.status);
+      let widget = document.getElementById("at-global-focus-timer");
+      if (!active) {
+        focusWidgetDismissed = false;
+        if (widget) widget.hidden = true;
+        return;
+      }
+      if (focusWidgetDismissed) { if (widget) widget.hidden = true; return; }
+      if (!widget) {
+        widget = document.createElement("aside");
+        widget.id = "at-global-focus-timer";
+        widget.className = "at-global-focus-timer";
+        widget.setAttribute("aria-label", "Active Focus Shield timer");
+        document.body.append(widget);
+      }
+      const remaining = session.status === "running" ? Math.max(0, Number(session.endsAt) - Date.now()) : Math.max(0, Number(session.remainingMs) || 0);
+      widget.hidden = false;
+      widget.innerHTML = '<div class="at-global-focus-top"><span><i></i> FOCUS SHIELD</span><button type="button" data-global-focus-hide aria-label="Hide timer">×</button></div>' +
+        '<strong>' + clockText(remaining) + '</strong><span class="at-global-focus-task"></span>' +
+        '<div class="at-global-focus-actions">' +
+        (session.status === "paused" ? '<button type="button" data-global-focus-action="resume">Resume</button>' : '<button type="button" data-global-focus-action="pause">Pause</button>') +
+        '<button type="button" data-global-focus-action="end">End</button></div>';
+      widget.querySelector(".at-global-focus-task").textContent = session.task || "Study session";
+    };
+    document.addEventListener("click", event => {
+      if (event.target.closest("[data-global-focus-hide]")) { focusWidgetDismissed = true; const widget = document.getElementById("at-global-focus-timer"); if (widget) widget.hidden = true; return; }
+      const actionButton = event.target.closest("[data-global-focus-action]");
+      if (!actionButton) return;
+      const session = readFocus();
+      if (!session) return;
+      const action = actionButton.dataset.globalFocusAction;
+      if (action === "pause" && session.status === "running") {
+        session.status = "paused";
+        session.remainingMs = Math.max(0, Number(session.endsAt) - Date.now());
+        session.endsAt = null;
+        session.pausedAt = new Date().toISOString();
+      } else if (action === "resume" && session.status === "paused") {
+        session.status = "running";
+        session.endsAt = Date.now() + Math.max(0, Number(session.remainingMs) || 0);
+        session.resumedAt = new Date().toISOString();
+      } else if (action === "end") {
+        session.status = "ready";
+        session.endsAt = null;
+        session.remainingMs = Number(session.durationMs) || 25 * 60 * 1000;
+        session.endedAt = new Date().toISOString();
+      } else return;
+      saveFocus(session);
+      updateFocusWidget();
+    });
+    setInterval(() => {
+      const session = readFocus();
+      if (session?.status === "running" && Number(session.endsAt) <= Date.now()) {
+        session.status = "completed";
+        session.remainingMs = 0;
+        session.endsAt = null;
+        session.completedAt = new Date().toISOString();
+        saveFocus(session);
+      }
+      updateFocusWidget();
+    }, 1000);
+    updateFocusWidget();
+  }
   if (file === 'index.html' || file === 'login.html' || file === 'register.html') document.body.classList.remove('at-has-global-navigation');
 })();
