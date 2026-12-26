@@ -254,6 +254,9 @@
     dashboardFeatureCard("◇","REMEMBER","Memory Mastery","Build flashcards and practise active recall over time.","memory-mastery.html","Review memory cards")+
     dashboardFeatureCard("↗","ACHIEVE","Level Up","Track XP, achievements and your recent learning activity.","level-up.html","View progress")+
     dashboardFeatureCard("◎","FOCUS","Focus Shield","Set up a focused study session with a simple timer.","#focus","Start focusing")+
+    dashboardFeatureCard("▤","TRACK","Score Entry","Record assessment marks and manage your score breakdown.","#scores","Enter scores")+
+    dashboardFeatureCard("▥","ANALYSE","Academic Reports","Review subject performance and compare marks with targets.","#reports","View reports")+
+    dashboardFeatureCard("⚙","ACCOUNT","Backup & Settings","Manage your academic period and protect your tracker data.","#settings","Open settings")+
     '</div></section>'+
     '<section class="dashboard-subject-section"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">YOUR ACADEMIC RECORDS</span><h2>Your subjects</h2><p>Track assessment marks and see how each subject is progressing.</p></div><button class="button primary" data-action="add-subject">＋ Add subject</button></div><article class="card">'+subjectRows()+'</article></section>';
   }
@@ -268,20 +271,20 @@
       if(!response.ok)throw new Error(data.error||"Learning activity is unavailable.");
       if(requestId!==dashboardPreviewRequest||view!=="dashboard")return;
       const progress=data.progress||{}, events=Array.isArray(progress.events)?progress.events:[];
-      const dates=[...new Set(events.map(event=>{const date=new Date(event.at);return Number.isNaN(date.getTime())?"":date.getFullYear()+"-"+date.getMonth()+"-"+date.getDate();}).filter(Boolean))].sort((a,b)=>new Date(a).getTime()-new Date(b).getTime());
-      const today=new Date();today.setHours(0,0,0,0);
-      const dayKey=date=>date.getFullYear()+"-"+date.getMonth()+"-"+date.getDate();
+      const dayStamp=value=>{const date=new Date(value);if(Number.isNaN(date.getTime()))return null;date.setHours(0,0,0,0);return date.getTime();};
+      const dates=[...new Set(events.map(event=>dayStamp(event.at)).filter(value=>value!==null))].sort((a,b)=>a-b);
+      const today=dayStamp(new Date());
       const active=new Set(dates);
       const yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);
-      let streak=0,cursor=new Date(active.has(dayKey(today))?today:yesterday);
-      while(active.has(dayKey(cursor))){streak++;cursor.setDate(cursor.getDate()-1);}
+      let streak=0,cursor=active.has(today)?today:yesterday.getTime();
+      while(active.has(cursor)){streak++;const previousDay=new Date(cursor);previousDay.setDate(previousDay.getDate()-1);cursor=previousDay.getTime();}
       let longest=0,run=0,previous=null;
-      for(const key of dates){const date=new Date(key);date.setHours(0,0,0,0);if(previous){const diff=Math.round((date-previous)/86400000);run=diff===1?run+1:1;}else run=1;longest=Math.max(longest,run);previous=date;}
+      for(const stamp of dates){if(previous!==null){const diff=Math.round((stamp-previous)/86400000);run=diff===1?run+1:1;}else run=1;longest=Math.max(longest,run);previous=stamp;}
       const current=$("#dashboard-current-streak"),best=$("#dashboard-longest-streak"),xp=$("#dashboard-total-xp"),week=$("#dashboard-week"),note=$("#dashboard-streak-note");
       if(current)current.textContent=streak+" "+(streak===1?"day":"days");
       if(best)best.textContent=longest+" "+(longest===1?"day":"days");
       if(xp)xp.textContent=(Number(progress.totalXp)||0).toLocaleString()+" XP";
-      if(week){const start=new Date(today);const weekday=(start.getDay()+6)%7;start.setDate(start.getDate()-weekday);week.innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((label,index)=>{const date=new Date(start);date.setDate(start.getDate()+index);const activeDay=active.has(dayKey(date));return '<span class="'+(activeDay?"is-active":"")+'" aria-label="'+label+(activeDay?", learning activity recorded":", no activity recorded")+'">'+label+'<i></i></span>';}).join("");}
+      if(week){const start=new Date(today);const weekday=(start.getDay()+6)%7;start.setDate(start.getDate()-weekday);week.innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((label,index)=>{const date=new Date(start);date.setDate(start.getDate()+index);date.setHours(0,0,0,0);const activeDay=active.has(date.getTime());return '<span class="'+(activeDay?"is-active":"")+'" aria-label="'+label+(activeDay?", learning activity recorded":", no activity recorded")+'">'+label+'<i></i></span>';}).join("");}
       if(note)note.textContent=streak?"You have recorded learning activity on "+streak+" consecutive "+(streak===1?"day":"days")+". Keep your routine manageable.": "Your streak starts when you complete a learning activity. Your history will appear here.";
     } catch(error) {
       if(requestId!==dashboardPreviewRequest)return;
@@ -454,7 +457,7 @@
   $("#cancel-subject").addEventListener("click",()=>$("#subject-dialog").close());
   $("#quick-add").addEventListener("click",openSubjectDialog);
   document.addEventListener("click",async e=>{
-    const nav=e.target.closest("[data-view]"); if(nav){e.preventDefault();setView(nav.dataset.view);return;}\n    const featureLink=e.target.closest(".dashboard-feature-card[href=\"#focus\"]"); if(featureLink){e.preventDefault();setView("focus");return;}
+    const nav=e.target.closest("[data-view]"); if(nav){e.preventDefault();setView(nav.dataset.view);return;}\n    const featureLink=e.target.closest(".dashboard-feature-card[href^=\"#\"]"); if(featureLink){e.preventDefault();const target=featureLink.getAttribute("href").slice(1);if(["focus","scores","reports","settings","subjects"].includes(target))setView(target);return;}
     const b=e.target.closest("[data-action]"); if(!b)return;
     const action=b.dataset.action, sid=b.dataset.id;
     if(action==="add-subject") openSubjectDialog();
