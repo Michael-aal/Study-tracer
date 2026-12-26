@@ -388,12 +388,14 @@
       '</article>'+
     '</section>';
   }
-  let dashboardPreviewRequest=0;\n  function render() {
+  let dashboardPreviewRequest=0;
+  function render() {
     const titles={dashboard:"Dashboard",scores:"Score entry",subjects:"Subjects",reports:"Reports",settings:"Backup & settings",focus:"Focus Shield"};
     $("#page-title").textContent=titles[view]||"Dashboard";
     $("#year-label").textContent=state.academicYear+" · "+state.term;
     $("#app").innerHTML=({dashboard,scores:scoresView,subjects:subjectsView,reports:reportsView,settings:settingsView,focus:focusView}[view]||dashboard)();
-    document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));\n    if(view==="dashboard") loadDashboardPreviews();
+    document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+    if(view==="dashboard") loadDashboardPreviews();
   }
   function openSubjectDialog() { $("#subject-name").value=""; $("#subject-target").value="75"; $("#subject-dialog").showModal(); }
   async function addSubject() {
@@ -457,7 +459,8 @@
   $("#cancel-subject").addEventListener("click",()=>$("#subject-dialog").close());
   $("#quick-add").addEventListener("click",openSubjectDialog);
   document.addEventListener("click",async e=>{
-    const nav=e.target.closest("[data-view]"); if(nav){e.preventDefault();setView(nav.dataset.view);return;}\n    const featureLink=e.target.closest(".dashboard-feature-card[href^=\"#\"]"); if(featureLink){e.preventDefault();const target=featureLink.getAttribute("href").slice(1);if(["focus","scores","reports","settings","subjects"].includes(target))setView(target);return;}
+    const nav=e.target.closest("[data-view]"); if(nav){e.preventDefault();setView(nav.dataset.view);return;}
+    const featureLink=e.target.closest(".dashboard-feature-card[href^=\"#\"]"); if(featureLink){e.preventDefault();const target=featureLink.getAttribute("href").slice(1);if(["focus","scores","reports","settings","subjects"].includes(target))setView(target);return;}
     const b=e.target.closest("[data-action]"); if(!b)return;
     const action=b.dataset.action, sid=b.dataset.id;
     if(action==="add-subject") openSubjectDialog();
