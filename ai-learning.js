@@ -11,7 +11,7 @@
   const state = { action: "tutor", answer: "", conversation: [], conversationId: null, quiz: null, attemptId: null, index: 0, selected: {}, answered: {}, submitted: false, result: null };
   const taskCopy = {
     tutor: { title: "Talk to your AI tutor", description: "Ask questions, paste your class notes, and keep asking until it makes sense.", label: "What should we learn together?", placeholder: "Ask a question, paste your notes, or ask me to explain something more simply…", button: "Ask tutor", result: "Your tutoring conversation" },
-    quiz: { title: "Build a revision quiz", description: "Create practice questions from a topic or your own notes.", label: "Paste your notes or describe the topic", placeholder: "Paste your notes here, or describe the topic you want to practise…", button: "Generate my quiz", result: "Your practice quiz" },
+    quiz: { title: "Build a quiz", description: "Create practice questions from a topic or your own notes.", label: "Paste your notes or describe the topic", placeholder: "Paste your notes here, or describe the topic you want to practise…", button: "Generate my quiz", result: "Your quiz" },
     summarize: { title: "Summarize my notes", description: "Make revision easier by finding the key ideas.", label: "Paste the notes you want to revise", placeholder: "Paste your lesson notes here…", button: "Summarize my notes", result: "Revision summary" },
     "study-plan": { title: "Plan my study week", description: "Break a topic into small, manageable study sessions.", label: "What do you need to study?", placeholder: "Tell me the subjects, topics, and any test date you want to prepare for…", button: "Create my study plan", result: "Your 7-day study plan" }
   };
@@ -140,12 +140,14 @@
     state.action = action;
     const copy = taskCopy[action];
     document.querySelectorAll("[data-action]").forEach(button => button.classList.toggle("active", button.dataset.action === action));
-    $("task-title").textContent = copy.title;
-    $("task-description").textContent = copy.description;
+    $("task-title").textContent = action === "quiz" && QUIZ_MODE === "revision" ? "Build a revision quiz" : action === "quiz" ? "Build a normal quiz" : copy.title;
+    $("task-description").textContent = action === "quiz" && QUIZ_MODE === "revision"
+      ? "Use your lesson notes and selected topics to reinforce what you have already studied."
+      : action === "quiz" ? "Create independent practice questions for your selected subject and topic." : copy.description;
     $("content-label").textContent = copy.label;
     $("content").placeholder = copy.placeholder;
     $("submit-label").textContent = copy.button;
-    $("result-title").textContent = copy.result;
+    $("result-title").textContent = action === "quiz" && QUIZ_MODE === "revision" ? "Your revision quiz" : action === "quiz" ? "Your normal quiz" : copy.result;
     const quizOptions = $("quiz-options");
     if (quizOptions) quizOptions.hidden = action !== "quiz";
     if (action === "quiz") {
