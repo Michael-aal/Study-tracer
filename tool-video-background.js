@@ -3,17 +3,17 @@
   "use strict";
 
   const clips = {
-    "ai-learning": { selector: ".ai-hub-hero", id: "8342754", purpose: "Explore focused learning tools and study with guidance", poster: "assets/hero-study-tracer.jpg" },
-    "ai-quiz-setup": { selector: ".ai-tool-page-hero", id: "6672301", purpose: "Create practice questions and test what you understand", poster: "assets/focused-study.jpg" },
+    "ai-learning": { selector: ".ai-hub-hero", id: "5272272", purpose: "Explore digital learning and study tools in one place", poster: "assets/hero-study-tracer.jpg" },
+    "ai-quiz-setup": { selector: ".ai-tool-page-hero", id: "6830019", purpose: "Set up a focused quiz and practise answering questions", poster: "assets/focused-study.jpg" },
     "ai-tutor": { selector: ".tutor-heading", id: "6985427", purpose: "Get a lesson explained with clear teaching and examples", poster: "assets/hero-study-tracer.jpg" },
-    "educational-videos": { selector: ".ev-hero", id: "7189797", purpose: "Watch a lesson and learn directly from educational videos", poster: "assets/focused-study.jpg" },
+    "educational-videos": { selector: ".ev-hero", id: "6324860", purpose: "Learn from a teacher explaining a lesson on a board", poster: "assets/focused-study.jpg" },
     "english-studio": { selector: ".english-hero", id: "6929053", purpose: "Practise English, grammar and communication skills", poster: "assets/tracking-progress.jpg" },
-    "exam-simulator": { selector: ".hero", id: "6672302", purpose: "Practise answering questions in an exam-style session", poster: "assets/focused-study.jpg" },
+    "exam-simulator": { selector: ".hero", id: "6672413", purpose: "Practise answering questions in a real exam-room setting", poster: "assets/focused-study.jpg" },
     "level-up": { selector: ".level-hero", id: "8199326", purpose: "Track your learning milestones and celebrate progress", poster: "assets/tracking-progress.jpg" },
     "memory-mastery": { selector: ".mm-hero", id: "8655758", purpose: "Use flashcards to recall and review what you have learned", poster: "assets/focused-study.jpg" },
-    "notes-summary": { selector: ".study-tool-intro", id: "9198204", purpose: "Turn long study material into shorter, clearer summaries", poster: "assets/hero-study-tracer.jpg" },
-    "notes": { selector: ".notes-hero", id: "3957959", purpose: "Write, organise and keep your personal study notes", poster: "assets/focused-study.jpg" },
-    "quiz": { selector: ".quiz-page-heading", id: "7014807", purpose: "Answer practice questions and check your understanding", poster: "assets/tracking-progress.jpg" },
+    "notes-summary": { selector: ".study-tool-intro", id: "5962968", purpose: "Identify and highlight the important ideas in study material", poster: "assets/hero-study-tracer.jpg" },
+    "notes": { selector: ".notes-hero", id: "8478110", purpose: "Write and organise notes alongside your study materials", poster: "assets/focused-study.jpg" },
+    "quiz": { selector: ".quiz-page-heading", id: "6672232", purpose: "Work through questions and check your understanding", poster: "assets/tracking-progress.jpg" },
     "study-plan": { selector: ".study-tool-intro", id: "7844929", purpose: "Arrange your subjects and study sessions on a schedule", poster: "assets/hero-study-tracer.jpg" }
   };
 
