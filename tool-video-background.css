@@ -175,3 +175,6 @@
 .tool-video-hero.tool-video-static .tool-video-media{
   background:transparent;
 }
+
+/* Preserve complete source-video frames in shared page hero backgrounds. */
+.tool-video-media video{object-fit:contain!important;object-position:center center!important;transform:none!important;background:#08070d}
