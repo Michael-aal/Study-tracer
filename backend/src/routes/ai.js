@@ -476,7 +476,7 @@ router.post("/", validateAiRequest, aiUsageAudit, async (req, res) => {
         return validateQuiz(parsed, questionCount);
       };
 
-      const basePrompt = buildPrompt({ action, subject, topic, content, level, questionCount, cardCount, difficulty, studentProfile });
+      const basePrompt = buildPrompt({ action, subject, topic, content, level, questionCount, cardCount, difficulty, quizMode, studentProfile });
       const attemptErrors = [];
       const providers = providerOrder();
       // One initial generation plus two full regenerations. All attempts share the
