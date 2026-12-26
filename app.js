@@ -389,11 +389,35 @@
     '</section>';
   }
   let dashboardPreviewRequest=0;
+  function renderFloatingFocusTimer() {
+    let widget = document.getElementById("focus-floating-timer");
+    const session = focusSession();
+    const visible = !!session && (session.status === "running" || session.status === "paused") && view !== "focus";
+    if (!visible) { if (widget) widget.hidden = true; return; }
+    if (!widget) {
+      widget = document.createElement("aside");
+      widget.id = "focus-floating-timer";
+      widget.className = "focus-floating-timer";
+      widget.setAttribute("aria-label", "Active Focus Shield timer");
+      document.body.append(widget);
+    }
+    const remaining = session.status === "running" ? Math.max(0, session.endsAt - Date.now()) : Math.max(0, Number(session.remainingMs) || 0);
+    const paused = session.status === "paused";
+    widget.hidden = false;
+    widget.innerHTML = '<div class="focus-floating-top"><span><i></i> FOCUS SHIELD</span><button type="button" class="focus-floating-close" data-focus-widget-hide aria-label="Hide timer">×</button></div>' +
+      '<strong class="focus-floating-clock">' + formatFocusTime(remaining) + '</strong>' +
+      '<span class="focus-floating-task">' + esc(session.task || "Study session") + '</span>' +
+      '<div class="focus-floating-actions">' +
+        (paused ? '<button type="button" class="button primary" data-focus-action="resume">Resume</button>' : '<button type="button" class="button secondary" data-focus-action="pause">Pause</button>') +
+        '<button type="button" class="button secondary" data-focus-action="end">End</button>' +
+      '</div>';
+  }
   function render() {
     const titles={dashboard:"Dashboard",scores:"Score entry",subjects:"Subjects",reports:"Reports",settings:"Backup & settings",focus:"Focus Shield"};
     $("#page-title").textContent=titles[view]||"Dashboard";
     $("#year-label").textContent=state.academicYear+" · "+state.term;
     $("#app").innerHTML=({dashboard,scores:scoresView,subjects:subjectsView,reports:reportsView,settings:settingsView,focus:focusView}[view]||dashboard)();
+    renderFloatingFocusTimer();
     document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
     if(view==="dashboard") loadDashboardPreviews();
   }
@@ -459,6 +483,7 @@
   $("#cancel-subject").addEventListener("click",()=>$("#subject-dialog").close());
   $("#quick-add").addEventListener("click",openSubjectDialog);
   document.addEventListener("click",async e=>{
+    if(e.target.closest("[data-focus-widget-hide]")) { const widget=$("#focus-floating-timer"); if(widget) widget.hidden=true; return; }
     const nav=e.target.closest("[data-view]"); if(nav){e.preventDefault();setView(nav.dataset.view);return;}
     const featureLink=e.target.closest(".dashboard-feature-card[href^=\"#\"]"); if(featureLink){e.preventDefault();const target=featureLink.getAttribute("href").slice(1);if(["focus","scores","reports","settings","subjects"].includes(target))setView(target);return;}
     const b=e.target.closest("[data-action]"); if(!b)return;
@@ -550,6 +575,7 @@
     const remaining=Math.max(0,session.endsAt-Date.now());
     const clock=$("#focus-clock"),progress=$("#focus-progress");
     if(clock)clock.textContent=formatFocusTime(remaining);
+    renderFloatingFocusTimer();
     if(progress&&session.durationMs)progress.style.width=Math.max(0,Math.min(100,((session.durationMs-remaining)/session.durationMs)*100))+"%";
     if(remaining===0) {
       saveFocusSession({...session,status:"completed",remainingMs:0,endsAt:null,completedAt:new Date().toISOString()});
