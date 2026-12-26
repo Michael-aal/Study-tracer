@@ -19,51 +19,16 @@
 <body>
   <div class="app-shell">
     <main class="main">
-      <header class="topbar compact-topbar">
-        <div class="topbar-main"><button class="menu-trigger dashboard-sidebar-toggle" id="dashboard-sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="student-sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="nav-brand" href="dashboard.html" aria-label="Study Tracer home"><span class="nav-brand-mark" aria-hidden="true">S</span><span class="nav-brand-name">Study <span>Tracer</span></span></a>
-          <button class="menu-trigger" id="navigation-menu-trigger" type="button" aria-label="Open main menu" aria-expanded="false" aria-controls="navigation-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-          <div class="page-heading"><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1 id="page-title">Dashboard</h1></div>
-        </div>
-        <div class="top-actions compact-actions">
-          <button class="menu-trigger account-menu-trigger" id="account-menu-trigger" type="button" aria-label="Open account menu" aria-expanded="false" aria-controls="account-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.3 3.2-5 7-5s6.3 1.7 7 5"/></svg></button>
-        </div>
-        <div class="dropdown-menu navigation-menu" id="navigation-menu" hidden>
-          <p class="menu-caption">WORKSPACE</p>
-          <button class="dropdown-item active" data-view="dashboard"><span class="dropdown-symbol">▦</span>Dashboard</button>
-          <button class="dropdown-item" data-view="scores"><span class="dropdown-symbol">▤</span>Score entry</button>
-          <button class="dropdown-item" data-view="subjects"><span class="dropdown-symbol">◈</span>Subjects</button>
-          <button class="dropdown-item" data-view="reports"><span class="dropdown-symbol">▥</span>Reports</button>
-          <button class="dropdown-item" data-view="focus"><span class="dropdown-symbol">◎</span>Focus Shield</button>
-          <button class="dropdown-item" data-view="settings"><span class="dropdown-symbol">⚙</span>Backup &amp; settings</button>
-          <a class="dropdown-item" href="ai-learning.html"><span class="dropdown-symbol">✦</span>AI learning</a>
-          <a class="dropdown-item" href="english-studio.html"><span class="dropdown-symbol">Aa</span>English Studio</a>
-          <a class="dropdown-item" href="exam-simulator.html"><span class="dropdown-symbol">◷</span>Exam Simulator</a>
-          <a class="dropdown-item" href="level-up.html"><span class="dropdown-symbol">↗</span>My learning level</a>
-          <a class="dropdown-item" href="educational-videos.html"><span class="dropdown-symbol">▷</span>Educational videos</a>
-        </div>
-        <div class="dropdown-menu account-menu" id="account-menu" hidden>
-          <div class="account-menu-heading"><span class="profile-shortcut-avatar" id="menu-profile-avatar">A</span><span><strong id="menu-profile-name">My account</strong><small>Study Tracer</small></span></div>
-          <div class="menu-separator"></div>
-          <div class="menu-status"><span class="status-dot"></span> Offline-ready</div>
-          <button class="dropdown-item" id="quick-add-menu"><span class="dropdown-symbol">＋</span>Add a subject</button>
-          <a class="dropdown-item" id="support-link" href="support.html"><span class="dropdown-symbol">✉</span>Messages</a>
-          <a class="dropdown-item" id="profile-shortcut" href="profile.html"><span class="profile-shortcut-avatar" id="profile-shortcut-avatar">A</span><span class="profile-shortcut-copy"><strong id="profile-shortcut-name">My profile</strong><small id="profile-shortcut-handle">@student</small></span></a>
-          <button class="dropdown-item signout-item" id="logout-button" type="button"><span class="dropdown-symbol">↪</span>Sign out</button>
-        </div>
-      </header>
       <button class="quick-add-proxy" id="quick-add" type="button" aria-hidden="true" tabindex="-1" hidden>＋</button><div id="app" aria-live="polite"></div>
       <footer><span>Small, consistent progress adds up.</span><span id="year-label"></span></footer>
     </main>
   </div>
-  <nav class="mobile-nav" aria-label="Mobile navigation">
-    <button class="active" data-view="dashboard" aria-current="page"><span data-nav-icon="home">Home icon</span><span>Home</span></button><a href="study-plan.html"><span data-nav-icon="planner">Planner icon</span><span>Planner</span></a><a href="ai-learning.html"><span data-nav-icon="learn">AI Learning icon</span><span>AI Learn</span></a><a href="ai-quiz-setup.html"><span data-nav-icon="quiz">Quiz icon</span><span>Quiz</span></a><button id="mobile-more-trigger" type="button" aria-label="Open more navigation" aria-expanded="false"><span data-nav-icon="more">More icon</span><span>More</span></button>
-  </nav>
   <dialog id="subject-dialog" aria-labelledby="subject-dialog-title"><form method="dialog" id="subject-form">
     <div class="dialog-head"><div><p class="eyebrow">BUILD YOUR TRACKER</p><h2 id="subject-dialog-title">Add a subject</h2></div><button class="icon-button" type="button" id="close-subject-dialog" aria-label="Close">×</button></div>
     <label>Subject name<input id="subject-name" required maxlength="70" autocomplete="off" placeholder="e.g. Mathematics"></label>
     <label>Target total (out of 100)<input id="subject-target" type="number" min="0" max="100" value="75" required inputmode="numeric"></label>
     <div class="dialog-actions"><button class="button secondary" type="button" id="cancel-subject">Cancel</button><button class="button primary" id="save-subject" value="default">Add subject</button></div>
   </form></dialog>
-  <input id="import-file" type="file" accept="application/json,.json" hidden><script src="app.js"></script><script src="dashboard-auth.js"></script><script src="profile-widget.js"></script><script src="dashboard-menus.js"></script><script src="responsive-navbar.js"></script>
+  <input id="import-file" type="file" accept="application/json,.json" hidden><script src="app.js"></script><script src="dashboard-auth.js"></script><script src="profile-widget.js"></script>
   <script src="global-navigation.js"></script>
 </body></html>
