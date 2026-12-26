@@ -136,3 +136,22 @@
 @media(max-width:720px) {
   .ev-saved-list { grid-template-columns:minmax(0,1fr); }
 }
+
+
+/* Consistent spacing between video, saved-library and watch-history cards. */
+.ev-results,
+.ev-saved-list {
+  column-gap:12px;
+  row-gap:12px;
+}
+.ev-video-card,
+.ev-saved-card {
+  margin:0;
+}
+@media(max-width:620px) {
+  .ev-results,
+  .ev-saved-list {
+    column-gap:10px;
+    row-gap:10px;
+  }
+}
