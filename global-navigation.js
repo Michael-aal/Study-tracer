@@ -484,8 +484,8 @@
       else { appSidebar.setAttribute('tabindex', '-1'); appSidebar.focus(); }
     }
   }, true);
+  appScrim && appScrim.addEventListener('click', () => closeAppSidebar(true));
   if (!sidebarNative) {
-    appScrim && appScrim.addEventListener('click', () => closeAppSidebar(true));
     appSidebar.addEventListener('click', event => { if (!sidebarDesktop.matches && event.target.closest('a[href],button')) closeAppSidebar(false); });
   }
   document.addEventListener('keydown', event => {
