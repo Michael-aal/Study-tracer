@@ -389,11 +389,13 @@
     '</section>';
   }
   let dashboardPreviewRequest=0;
+  let focusWidgetDismissed = false;
   function renderFloatingFocusTimer() {
     let widget = document.getElementById("focus-floating-timer");
     const session = focusSession();
-    const visible = !!session && (session.status === "running" || session.status === "paused") && view !== "focus";
-    if (!visible) { if (widget) widget.hidden = true; return; }
+    const active = !!session && (session.status === "running" || session.status === "paused");
+    if (!active) { focusWidgetDismissed = false; if (widget) widget.hidden = true; return; }
+    if (view === "focus" || focusWidgetDismissed) { if (widget) widget.hidden = true; return; }
     if (!widget) {
       widget = document.createElement("aside");
       widget.id = "focus-floating-timer";
@@ -483,7 +485,7 @@
   $("#cancel-subject").addEventListener("click",()=>$("#subject-dialog").close());
   $("#quick-add").addEventListener("click",openSubjectDialog);
   document.addEventListener("click",async e=>{
-    if(e.target.closest("[data-focus-widget-hide]")) { const widget=$("#focus-floating-timer"); if(widget) widget.hidden=true; return; }
+    if(e.target.closest("[data-focus-widget-hide]")) { focusWidgetDismissed=true; const widget=$("#focus-floating-timer"); if(widget) widget.hidden=true; return; }
     const nav=e.target.closest("[data-view]"); if(nav){e.preventDefault();setView(nav.dataset.view);return;}
     const featureLink=e.target.closest(".dashboard-feature-card[href^=\"#\"]"); if(featureLink){e.preventDefault();const target=featureLink.getAttribute("href").slice(1);if(["focus","scores","reports","settings","subjects"].includes(target))setView(target);return;}
     const b=e.target.closest("[data-action]"); if(!b)return;
