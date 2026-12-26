@@ -104,6 +104,68 @@
 }
 
 
+
+/* The hero is the positioning parent for its video and all page copy. */
+.tool-video-hero{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:clamp(10px,1.4vw,18px);
+  width:100%;
+  min-width:0;
+  min-height:clamp(260px,30vw,380px);
+  padding:clamp(24px,4vw,52px);
+  box-sizing:border-box;
+}
+.tool-video-hero > :not(.tool-video-media){
+  position:relative;
+  z-index:2;
+  width:auto;
+  max-width:100%;
+  min-width:0;
+}
+.tool-video-hero h1,
+.tool-video-hero h2,
+.tool-video-hero h3,
+.tool-video-hero p{
+  margin-top:0;
+  margin-bottom:0;
+  max-width:min(100%,760px);
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.tool-video-hero h1{line-height:1.12}
+.tool-video-hero > div:not(.tool-video-media),
+.tool-video-hero .tutor-title-row,
+.tool-video-hero .tutor-heading-copy{
+  max-width:min(100%,820px);
+  min-width:0;
+}
+.tool-video-hero .tool-video-purpose{
+  width:fit-content;
+  max-width:100%;
+  margin:0!important;
+}
+.tool-video-media,
+.tool-video-media video{
+  width:100%;
+  height:100%;
+}
+.tool-video-media video{
+  object-fit:cover;
+  object-position:center;
+}
+@media(max-width:640px){
+  .tool-video-hero{
+    min-height:220px;
+    padding:22px 18px;
+    gap:12px;
+  }
+  .tool-video-hero h1{font-size:clamp(1.65rem,8vw,2.35rem)}
+  .tool-video-hero h2{font-size:clamp(1.25rem,6vw,1.75rem)}
+}
+
 /* Keep the poster image visible when motion is disabled or video playback fails. */
 .tool-video-hero.tool-video-fallback .tool-video-media video,
 .tool-video-hero.tool-video-static .tool-video-media video{
