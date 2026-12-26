@@ -6,7 +6,7 @@
   document.documentElement.style.colorScheme = "dark";
   if (document.body.classList.contains("at-has-global-navigation")) return;
   const initialFile = location.pathname.split("/").pop() || "dashboard.html";
-  if (initialFile === "login.html" || initialFile === "register.html") return;
+  if (["index.html","login.html","register.html","admin-login.html","reset-password.html"].includes(initialFile)) return;
   document.body.classList.add("at-has-global-navigation");
 
   const routes = [
@@ -108,7 +108,7 @@
     el.classList.add("at-legacy-header");
     el.setAttribute("aria-hidden","true");
   });
-  document.querySelectorAll(".sidebar, .mobile-nav, .ai-mobile-menu, .uni-sidebar, .uni-nav").forEach(el => {
+  document.querySelectorAll(".mobile-nav, .ai-mobile-menu, .ai-global-nav").forEach(el => {
     el.classList.add("at-legacy-sidebar");
     el.setAttribute("aria-hidden","true");
   });
@@ -384,4 +384,213 @@
       keepalive: true
     }).catch(error => console.warn("Server-side sign-out could not be confirmed", error));
   }, true);
+  // Shared sidebar system: reuse the native dashboard sidebars and provide the same
+  // navigation shell on every other authenticated app page.
+  const sidebarNative = document.querySelector('#student-sidebar, #uni-sidebar');
+  const sidebarToggle = header.querySelector('#at-nav-menu-toggle');
+  const sidebarDesktop = window.matchMedia('(min-width: 1200px)');
+  let appSidebar = sidebarNative;
+  let appScrim = sidebarNative ? document.querySelector('#dashboard-sidebar-scrim, #uni-sidebar-scrim') : null;
+  if (!appSidebar) {
+    appSidebar = document.createElement('aside');
+    appSidebar.id = 'at-app-sidebar';
+    appSidebar.className = 'at-app-sidebar';
+    appSidebar.setAttribute('aria-label', file.startsWith('admin-') ? 'Administrator navigation' : 'Study Tracer navigation');
+    const links = [...menu.querySelectorAll('a[data-at-route]')].filter(a => !file.startsWith('admin-') || a.getAttribute('href').startsWith('admin-'));
+    const nav = document.createElement('nav');
+    nav.className = 'at-app-sidebar-nav';
+    nav.setAttribute('aria-label', 'Workspace pages');
+    links.forEach(link => {
+      const item = link.cloneNode(true);
+      item.className = 'at-app-sidebar-link';
+      item.removeAttribute('data-at-route');
+      const label = item.querySelector('span');
+      if (!label) { const text = document.createElement('span'); text.textContent = link.textContent.trim(); item.append(text); }
+      const itemLabel = item.querySelector('span')?.textContent.trim() || link.textContent.trim();
+      item.title = itemLabel;
+      item.setAttribute('aria-label', itemLabel);
+      if (link.getAttribute('href').split('?')[0] === file) { item.classList.add('is-active'); item.setAttribute('aria-current', 'page'); }
+      nav.append(item);
+    });
+    const brand = document.createElement('a');
+    brand.className = 'at-app-sidebar-brand';
+    brand.href = file.startsWith('admin-') ? 'admin-dashboard.html' : (isHigherTrack ? 'university-dashboard.html' : 'dashboard.html');
+    brand.innerHTML = '<span class="at-nav-brand-mark">S</span><span>Study <b>Tracer</b></span>';
+    const footer = document.createElement('div');
+    footer.className = 'at-app-sidebar-footer';
+    footer.innerHTML = '<a href="profile.html">' + icon('user') + '<span>Profile &amp; settings</span></a><a href="index.html">' + icon('home') + '<span>Website home</span></a>';
+    appSidebar.append(brand, nav, footer);
+    document.body.insertBefore(appSidebar, document.body.firstChild);
+    document.body.classList.add('at-has-generated-sidebar');
+    appScrim = document.createElement('button');
+    appScrim.type = 'button';
+    appScrim.className = 'at-app-sidebar-scrim';
+    appScrim.setAttribute('aria-label', 'Close navigation');
+    appScrim.tabIndex = -1;
+    document.body.append(appScrim);
+  } else {
+    appSidebar.classList.add('at-app-sidebar-native');
+    document.body.classList.add('at-has-native-sidebar');
+  }
+  const sidebarFocusables = () => [...appSidebar.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+    .filter(element => !element.hidden && element.getAttribute('aria-hidden') !== 'true' && element.getClientRects().length > 0);
+  const closeAppSidebar = (restore) => {
+    if (sidebarDesktop.matches) return;
+    appSidebar.classList.remove('is-drawer-open');
+    appScrim && appScrim.classList.remove('is-visible');
+    appSidebar.setAttribute('aria-hidden', 'true');
+    appSidebar.inert = true;
+    document.body.classList.remove('at-app-sidebar-open', 'dashboard-drawer-open');
+    sidebarToggle.setAttribute('aria-expanded', 'false');
+    sidebarToggle.setAttribute('aria-label', 'Open navigation');
+    if (restore) sidebarToggle.focus();
+  };
+  const syncAppSidebar = () => {
+    sidebarToggle.innerHTML = sidebarDesktop.matches
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 9h4M13 13h4"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    if (sidebarDesktop.matches) {
+      appSidebar.classList.remove('is-drawer-open');
+      appScrim && appScrim.classList.remove('is-visible');
+      appSidebar.setAttribute('aria-hidden', 'false');
+      appSidebar.inert = false;
+      document.body.classList.remove('at-app-sidebar-open', 'dashboard-drawer-open');
+      sidebarToggle.setAttribute('aria-expanded', String(sidebarNative ? !sidebarNative.closest('.app-shell, .uni-shell')?.classList.contains('is-sidebar-collapsed') : !appSidebar.classList.contains('is-collapsed')));
+      sidebarToggle.setAttribute('aria-label', 'Collapse or expand sidebar');
+    } else {
+      if (!appSidebar.classList.contains('is-drawer-open')) { appSidebar.setAttribute('aria-hidden', 'true'); appSidebar.inert = true; }
+      sidebarToggle.setAttribute('aria-expanded', String(appSidebar.classList.contains('is-drawer-open')));
+      sidebarToggle.setAttribute('aria-label', appSidebar.classList.contains('is-drawer-open') ? 'Close navigation' : 'Open navigation');
+    }
+  };
+  sidebarToggle.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (sidebarDesktop.matches) {
+      if (sidebarNative) sidebarNative.closest('.app-shell, .uni-shell')?.classList.toggle('is-sidebar-collapsed');
+      else appSidebar.classList.toggle('is-collapsed');
+      syncAppSidebar();
+    } else if (appSidebar.classList.contains('is-drawer-open')) closeAppSidebar(false);
+    else {
+      appSidebar.classList.add('is-drawer-open');
+      appScrim && appScrim.classList.add('is-visible');
+      appSidebar.setAttribute('aria-hidden', 'false');
+      appSidebar.inert = false;
+      document.body.classList.add('at-app-sidebar-open', 'dashboard-drawer-open');
+      sidebarToggle.setAttribute('aria-expanded', 'true');
+      sidebarToggle.setAttribute('aria-label', 'Close navigation');
+      const firstItem = sidebarFocusables()[0];
+      if (firstItem) firstItem.focus();
+      else { appSidebar.setAttribute('tabindex', '-1'); appSidebar.focus(); }
+    }
+  }, true);
+  appScrim && appScrim.addEventListener('click', () => closeAppSidebar(true));
+  if (!sidebarNative) {
+    appSidebar.addEventListener('click', event => { if (!sidebarDesktop.matches && event.target.closest('a[href],button')) closeAppSidebar(false); });
+  }
+  document.addEventListener('keydown', event => {
+    if (sidebarDesktop.matches || !appSidebar.classList.contains('is-drawer-open')) return;
+    if (event.key === 'Escape') { closeAppSidebar(true); return; }
+    if (event.key !== 'Tab') return;
+    const items = sidebarFocusables();
+    if (!items.length) { event.preventDefault(); appSidebar.focus(); return; }
+    const first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !appSidebar.contains(document.activeElement))) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !appSidebar.contains(document.activeElement))) {
+      event.preventDefault(); first.focus();
+    }
+  });
+  sidebarDesktop.addEventListener?.('change', syncAppSidebar);
+  window.addEventListener('resize', syncAppSidebar, { passive: true });
+  syncAppSidebar();
+  const activeInstall = appSidebar.querySelector('#at-nav-install-app');
+  if (activeInstall) activeInstall.addEventListener('click', () => window.ATInstallApp?.());
+  sidebarToggle.classList.add('at-sidebar-toggle');
+  sidebarToggle.setAttribute('aria-controls', appSidebar.id);
+  // Keep an active Focus Shield countdown visible while a student moves between tool pages.
+  if (file !== "dashboard.html") {
+    const focusKey = "academic-tracker-focus-session:" + (account.id || "legacy");
+    let focusWidgetDismissed = false;
+    const readFocus = () => { try { return JSON.parse(localStorage.getItem(focusKey) || "null"); } catch { return null; } };
+    const saveFocus = (session) => {
+      if (session) localStorage.setItem(focusKey, JSON.stringify(session));
+      else localStorage.removeItem(focusKey);
+      const token = localStorage.getItem("academic-tracker-token") || "";
+      if (!token) return;
+      const method = session ? "PUT" : "DELETE";
+      fetch((window.AT_API_BASE || "https://academic-tracker-0b2q.onrender.com").replace(/\/$/, "") + "/api/user-data/focus-sessions/active", {
+        method, headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+        ...(session ? { body: JSON.stringify({ data: session }) } : {})
+      }).catch(error => console.warn("Could not sync Focus Shield timer", error));
+    };
+    const clockText = milliseconds => {
+      const seconds = Math.max(0, Math.ceil(milliseconds / 1000));
+      return String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+    };
+    const updateFocusWidget = () => {
+      const session = readFocus();
+      const active = session && ["running", "paused"].includes(session.status);
+      let widget = document.getElementById("at-global-focus-timer");
+      if (!active) {
+        focusWidgetDismissed = false;
+        if (widget) widget.hidden = true;
+        return;
+      }
+      if (focusWidgetDismissed) { if (widget) widget.hidden = true; return; }
+      if (!widget) {
+        widget = document.createElement("aside");
+        widget.id = "at-global-focus-timer";
+        widget.className = "at-global-focus-timer";
+        widget.setAttribute("aria-label", "Active Focus Shield timer");
+        document.body.append(widget);
+      }
+      const remaining = session.status === "running" ? Math.max(0, Number(session.endsAt) - Date.now()) : Math.max(0, Number(session.remainingMs) || 0);
+      widget.hidden = false;
+      widget.innerHTML = '<div class="at-global-focus-top"><span><i></i> FOCUS SHIELD</span><button type="button" data-global-focus-hide aria-label="Hide timer">×</button></div>' +
+        '<strong>' + clockText(remaining) + '</strong><span class="at-global-focus-task"></span>' +
+        '<div class="at-global-focus-actions">' +
+        (session.status === "paused" ? '<button type="button" data-global-focus-action="resume">Resume</button>' : '<button type="button" data-global-focus-action="pause">Pause</button>') +
+        '<button type="button" data-global-focus-action="end">End</button></div>';
+      widget.querySelector(".at-global-focus-task").textContent = session.task || "Study session";
+    };
+    document.addEventListener("click", event => {
+      if (event.target.closest("[data-global-focus-hide]")) { focusWidgetDismissed = true; const widget = document.getElementById("at-global-focus-timer"); if (widget) widget.hidden = true; return; }
+      const actionButton = event.target.closest("[data-global-focus-action]");
+      if (!actionButton) return;
+      const session = readFocus();
+      if (!session) return;
+      const action = actionButton.dataset.globalFocusAction;
+      if (action === "pause" && session.status === "running") {
+        session.status = "paused";
+        session.remainingMs = Math.max(0, Number(session.endsAt) - Date.now());
+        session.endsAt = null;
+        session.pausedAt = new Date().toISOString();
+      } else if (action === "resume" && session.status === "paused") {
+        session.status = "running";
+        session.endsAt = Date.now() + Math.max(0, Number(session.remainingMs) || 0);
+        session.resumedAt = new Date().toISOString();
+      } else if (action === "end") {
+        session.status = "ready";
+        session.endsAt = null;
+        session.remainingMs = Number(session.durationMs) || 25 * 60 * 1000;
+        session.endedAt = new Date().toISOString();
+      } else return;
+      saveFocus(session);
+      updateFocusWidget();
+    });
+    setInterval(() => {
+      const session = readFocus();
+      if (session?.status === "running" && Number(session.endsAt) <= Date.now()) {
+        session.status = "completed";
+        session.remainingMs = 0;
+        session.endsAt = null;
+        session.completedAt = new Date().toISOString();
+        saveFocus(session);
+      }
+      updateFocusWidget();
+    }, 1000);
+    updateFocusWidget();
+  }
+  if (file === 'index.html' || file === 'login.html' || file === 'register.html') document.body.classList.remove('at-has-global-navigation');
 })();

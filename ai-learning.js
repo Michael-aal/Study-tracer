@@ -1,16 +1,17 @@
 (() => {
   "use strict";
-  const API_BASE = (window.AT_API_BASE || "https://academic-tracker-0b2q.onrender.com").replace(/\/$/, "");
+  const API_BASE = (window.AT_API_BASE || (["localhost", "127.0.0.1"].includes(window.location.hostname) ? window.location.origin : "https://academic-tracker-0b2q.onrender.com")).replace(/\/$/, "");
   const token = localStorage.getItem("academic-tracker-token");
   if (!token) { window.location.replace("login.html"); return; }
 
   const $ = id => document.getElementById(id);
   const ACCOUNT_KEY = (() => { try { return JSON.parse(localStorage.getItem("academic-tracker-user") || "{}").id || "account"; } catch { return "account"; } })();
-  const ATTEMPT_KEY = "academic-tracker-active-quiz:" + ACCOUNT_KEY;
+  const QUIZ_MODE = new URLSearchParams(window.location.search).get("mode") === "revision" ? "revision" : "normal";
+  const ATTEMPT_KEY = "academic-tracker-active-quiz:" + ACCOUNT_KEY + ":" + QUIZ_MODE;
   const state = { action: "tutor", answer: "", conversation: [], conversationId: null, quiz: null, attemptId: null, index: 0, selected: {}, answered: {}, submitted: false, result: null };
   const taskCopy = {
     tutor: { title: "Talk to your AI tutor", description: "Ask questions, paste your class notes, and keep asking until it makes sense.", label: "What should we learn together?", placeholder: "Ask a question, paste your notes, or ask me to explain something more simply…", button: "Ask tutor", result: "Your tutoring conversation" },
-    quiz: { title: "Build a revision quiz", description: "Create practice questions from a topic or your own notes.", label: "Paste your notes or describe the topic", placeholder: "Paste your notes here, or describe the topic you want to practise…", button: "Generate my quiz", result: "Your practice quiz" },
+    quiz: { title: "Build a quiz", description: "Create practice questions from a topic or your own notes.", label: "Paste your notes or describe the topic", placeholder: "Paste your notes here, or describe the topic you want to practise…", button: "Generate my quiz", result: "Your quiz" },
     summarize: { title: "Summarize my notes", description: "Make revision easier by finding the key ideas.", label: "Paste the notes you want to revise", placeholder: "Paste your lesson notes here…", button: "Summarize my notes", result: "Revision summary" },
     "study-plan": { title: "Plan my study week", description: "Break a topic into small, manageable study sessions.", label: "What do you need to study?", placeholder: "Tell me the subjects, topics, and any test date you want to prepare for…", button: "Create my study plan", result: "Your 7-day study plan" }
   };
@@ -139,14 +140,24 @@
     state.action = action;
     const copy = taskCopy[action];
     document.querySelectorAll("[data-action]").forEach(button => button.classList.toggle("active", button.dataset.action === action));
-    $("task-title").textContent = copy.title;
-    $("task-description").textContent = copy.description;
+    $("task-title").textContent = action === "quiz" && QUIZ_MODE === "revision" ? "Build a revision quiz" : action === "quiz" ? "Build a normal quiz" : copy.title;
+    $("task-description").textContent = action === "quiz" && QUIZ_MODE === "revision"
+      ? "Use your lesson notes and selected topics to reinforce what you have already studied."
+      : action === "quiz" ? "Create independent practice questions for your selected subject and topic." : copy.description;
     $("content-label").textContent = copy.label;
     $("content").placeholder = copy.placeholder;
     $("submit-label").textContent = copy.button;
-    $("result-title").textContent = copy.result;
+    $("result-title").textContent = action === "quiz" && QUIZ_MODE === "revision" ? "Your revision quiz" : action === "quiz" ? "Your normal quiz" : copy.result;
     const quizOptions = $("quiz-options");
     if (quizOptions) quizOptions.hidden = action !== "quiz";
+    if (action === "quiz") {
+      const heading = document.querySelector(".ai-tool-page-hero h1");
+      const description = document.querySelector(".ai-tool-page-hero p:not(.back-link)");
+      if (heading) heading.textContent = QUIZ_MODE === "revision" ? "Revision Quiz" : "Normal Quiz";
+      if (description) description.textContent = QUIZ_MODE === "revision"
+        ? "Turn your lesson notes and selected topics into a focused revision session."
+        : "Create an independent practice quiz for any subject or topic you want to understand better.";
+    }
     $("copy-result").hidden = action === "quiz";
     $("content").value = "";
     $("char-count").textContent = "0 / 12,000 characters";
@@ -442,6 +453,7 @@
         method: "POST",
         body: JSON.stringify({
           action: state.action,
+          quizMode: state.action === "quiz" ? QUIZ_MODE : undefined,
           subject: ($("subject")?.value || "").trim(),
           topic,
           content: requestContent,
@@ -459,7 +471,7 @@
           throw new Error("The quiz service returned incomplete data. Please try once more. If it keeps happening, the backend deployment needs updating.");
         }
         localStorage.setItem(ATTEMPT_KEY, data.attemptId);
-        window.location.assign("quiz.html?attempt=" + encodeURIComponent(data.attemptId));
+        window.location.assign("quiz.html?mode=" + encodeURIComponent(QUIZ_MODE) + "&attempt=" + encodeURIComponent(data.attemptId));
         return;
       } else {
         state.answer = data.answer || "No response was returned.";
@@ -497,7 +509,7 @@
   async function resumeActiveQuiz() {
     const attemptId = localStorage.getItem(ATTEMPT_KEY);
     if (!attemptId || new URLSearchParams(window.location.search).get("new") === "1") return;
-    window.location.replace("quiz.html?attempt=" + encodeURIComponent(attemptId));
+    window.location.replace("quiz.html?mode=" + encodeURIComponent(QUIZ_MODE) + "&attempt=" + encodeURIComponent(attemptId));
   }
 
   const initialTool = document.body.dataset.aiTool || "tutor";

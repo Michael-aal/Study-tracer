@@ -143,3 +143,22 @@ html[data-theme="dark"] :is(body.ai-hub-page,body.ai-tool-page) :is(input,select
 /* Secondary AI Learning controls must never inherit a light surface in dark mode. */
 html[data-theme="dark"] :is(body.ai-hub-page,body.ai-tool-page) :is(button,[role="button"],a.button,a.btn):not(.submit-row button):not(.quiz-submit):not(.quiz-finish):not(.primary-action):not(.voice-action){background:#211832!important;background-color:#211832!important;background-image:none!important;border-color:#49375f!important}
 html[data-theme="dark"] :is(body.ai-hub-page,body.ai-tool-page) :is(.answer-option.selected,.quiz-answer-option[aria-pressed="true"],.tool-choice.active){background:rgba(139,92,246,.24)!important;background-color:rgba(139,92,246,.24)!important;border-color:#8b5cf6!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+ 
+/* Keep generated questions, result cards and study statistics evenly spaced. */
+.generated-quiz,
+.quiz-result-review {
+  gap: 14px;
+}
+.quiz-result-stats {
+  gap: 12px;
+}
+@media (max-width: 760px) {
+  .generated-quiz,
+  .quiz-result-review {
+    gap: 12px;
+  }
+  .quiz-result-stats {
+    gap: 10px;
+  }
+}
