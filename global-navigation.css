@@ -608,3 +608,11 @@ body.at-app-sidebar-open{overflow:hidden}
 .at-global-focus-actions button{flex:1;min-height:34px;padding:7px 10px;border:1px solid #49385f;border-radius:9px;background:#21182f;color:#f5f3ff;font-size:10px;font-weight:750;cursor:pointer}
 .at-global-focus-actions button:first-child{background:#7048d9;border-color:#8b5cf6}
 @media(max-width:560px){.at-global-focus-timer{right:12px;bottom:12px;width:min(260px,calc(100vw - 24px));padding:12px}.at-global-focus-timer>strong{font-size:30px}}
+
+
+/* Site-wide hover rule: use the Study Tracer lavender accent, never white hover text.
+   Primary gradient actions retain their designed foreground for contrast. */
+html[data-theme="dark"] body :is(a,button,[role="button],input[type="button"],input[type="submit"]):hover:not(.button-primary):not(.primary):not(.submit-button):not(.cta-button):not(.quiz-submit):not(.quiz-finish):not([disabled]) {
+  color: #c4b5fd !important;
+  -webkit-text-fill-color: #c4b5fd !important;
+}
