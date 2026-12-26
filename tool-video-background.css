@@ -176,5 +176,6 @@
   background:transparent;
 }
 
-/* Preserve complete source-video frames in shared page hero backgrounds. */
-.tool-video-media video{object-fit:contain!important;object-position:center center!important;transform:none!important;background:#08070d}
+/* Keep shared hero background footage full-bleed across the entire hero width. */
+.tool-video-media,.tool-video-media video{width:100%;height:100%}
+.tool-video-media video{object-fit:cover!important;object-position:center center!important;transform:scale(1.025);background:#08070d}
