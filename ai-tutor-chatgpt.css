@@ -3,13 +3,17 @@ html[data-theme="dark"] body.ai-tutor-page {
   height: 100dvh;
   min-height: 0;
   overflow: hidden;
-  padding: 0 !important;
+  /* Let the shared app shell reserve its generated desktop-sidebar width. */
+  padding-top: 0 !important;
+  padding-right: 0 !important;
+  padding-bottom: 0 !important;
   background: #0b0812 !important;
   color: #f5f3ff !important;
 }
 html[data-theme="dark"] body.ai-tutor-page .at-global-header {
   height: 68px;
   min-height: 68px;
+  margin-bottom: 0;
   padding-inline: clamp(18px, 3vw, 36px);
   background: rgba(17, 13, 27, .96);
   border-color: rgba(167, 139, 250, .15);
@@ -61,6 +65,7 @@ html[data-theme="dark"] body.ai-tutor-page .tutor-main {
 html[data-theme="dark"] body.ai-tutor-page .tutor-heading {
   z-index: 2;
   flex: 0 0 auto;
+  margin-bottom: 0 !important;
   padding: 19px 0 14px;
   border: 0;
   background: #0b0812;
@@ -392,6 +397,7 @@ html[data-theme="dark"] body.ai-tutor-page .notice:empty { display: none; }
   html[data-theme="dark"] body.ai-tutor-page .at-global-header {
     height: 60px;
     min-height: 60px;
+    margin-bottom: 0;
     padding-inline: 13px;
   }
   html[data-theme="dark"] body.ai-tutor-page .at-nav-page-title { margin-left: 8px; }

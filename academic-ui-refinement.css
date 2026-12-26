@@ -245,3 +245,19 @@ body :is(.empty, .empty-state, .mm-empty) { border-color: var(--st-border-strong
 @media (prefers-reduced-motion: reduce) {
   body *, body *::before, body *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Shared page rhythm: keep content clear of the sticky app header and video heroes. */
+body.at-has-global-navigation .at-global-header {
+  margin-bottom: 18px;
+}
+body.at-has-global-navigation .tool-video-hero {
+  margin-bottom: 20px !important;
+  scroll-margin-top: 84px;
+}
+@media (max-width: 760px) {
+  body.at-has-global-navigation .at-global-header { margin-bottom: 12px; }
+  body.at-has-global-navigation .tool-video-hero {
+    margin-bottom: 16px !important;
+    scroll-margin-top: 72px;
+  }
+}
