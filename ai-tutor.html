@@ -22,6 +22,8 @@
   <link rel="stylesheet" href="ai-tutor-chat-width.css">
   <script src="global-theme.js" data-global-theme defer></script>
   <link rel="stylesheet" href="tool-video-background.css">
+  <link rel="stylesheet" href="academic-ui-refinement.css">
+  <link rel="stylesheet" href="ai-tutor-chatgpt.css">
 </head>
 <body data-tool-video="ai-tutor" class="ai-tool-page ai-tutor-page" data-ai-tool="tutor">
   <div class="ai-shell">
@@ -61,17 +63,23 @@
           <form id="learning-form" class="tutor-composer" aria-label="AI Tutor message composer">
             <label class="sr-only" for="content" id="content-label">Message your AI Tutor</label>
             <input id="tutor-attachment" class="sr-only" type="file" accept=".txt,.md,.csv,text/plain,text/markdown,text/csv">
-            <button id="tutor-attach" class="tutor-icon-button" type="button" aria-label="Attach a text or notes file" title="Attach notes">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5 14.8 5.7a3.2 3.2 0 0 1 4.5 4.5l-8.1 8.1a5 5 0 0 1-7.1-7.1l8.2-8.1"/></svg>
-            </button>
-            <textarea id="content" rows="1" maxlength="12000" aria-label="Message your AI Tutor" autocomplete="off"></textarea>
-            <button id="tutor-voice" class="tutor-icon-button" type="button" aria-label="Dictate a message" title="Voice input">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg>
-            </button>
-            <button id="submit-learning" class="tutor-send-button" type="submit" aria-label="Send message">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 8-16 8 3-8-3-8Z"/><path d="M7 12h13"/></svg>
-              <span id="submit-label" class="sr-only">Send message</span>
-            </button>
+            <div class="tutor-composer-box">
+              <textarea id="content" rows="1" maxlength="12000" aria-label="Message your AI Tutor" autocomplete="off" placeholder="Ask anything about what you’re studying"></textarea>
+              <div class="tutor-composer-tools">
+                <button id="tutor-attach" class="tutor-icon-button" type="button" aria-label="Attach a text or notes file" title="Attach notes">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5 14.8 5.7a3.2 3.2 0 0 1 4.5 4.5l-8.1 8.1a5 5 0 0 1-7.1-7.1l8.2-8.1"/></svg>
+                </button>
+                <span class="tutor-composer-hint">AI Tutor can make mistakes. Check important information.</span>
+                <span class="tutor-composer-spacer"></span>
+                <button id="tutor-voice" class="tutor-icon-button" type="button" aria-label="Dictate a message" title="Voice input">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg>
+                </button>
+                <button id="submit-learning" class="tutor-send-button" type="submit" aria-label="Send message">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 8-16 8 3-8-3-8Z"/><path d="M7 12h13"/></svg>
+                  <span id="submit-label" class="sr-only">Send message</span>
+                </button>
+              </div>
+            </div>
             <span id="char-count" class="sr-only">0 / 12,000 characters</span>
           </form>
           <div id="notice" class="notice" role="status"></div>

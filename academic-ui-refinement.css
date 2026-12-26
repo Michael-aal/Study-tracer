@@ -1,0 +1,247 @@
+/* Academic Tracker shared refinement layer.
+   Loaded last so legacy page styles inherit one deliberate visual system. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --st-bg: #0b0812;
+  --st-surface: #110d1b;
+  --st-raised: #171123;
+  --st-overlay: #21172f;
+  --st-accent: #8b5cf6;
+  --st-accent-bright: #a78bfa;
+  --st-text: #f5f3ff;
+  --st-text-secondary: #c0bbd0;
+  --st-text-muted: #938ba3;
+  --st-border: rgba(167, 139, 250, .17);
+  --st-border-strong: rgba(167, 139, 250, .30);
+  --st-radius-sm: 10px;
+  --st-radius-md: 14px;
+  --st-radius-lg: 18px;
+  --st-radius-xl: 22px;
+  --st-space-1: 4px;
+  --st-space-2: 8px;
+  --st-space-3: 12px;
+  --st-space-4: 16px;
+  --st-space-5: 20px;
+  --st-space-6: 24px;
+  --st-space-8: 32px;
+  --st-space-10: 40px;
+  --st-space-12: 48px;
+  --bg: var(--st-bg) !important;
+  --panel: var(--st-surface) !important;
+  --panel2: var(--st-raised) !important;
+  --line: var(--st-border) !important;
+  --text: var(--st-text) !important;
+  --muted: var(--st-text-secondary) !important;
+  --purple: var(--st-accent);
+  --green: var(--st-accent-bright);
+  --green2: var(--st-accent);
+  --mint: var(--st-accent-bright);
+  --ui-bg: var(--st-bg) !important;
+  --ui-surface: var(--st-surface) !important;
+  --ui-surface-raised: var(--st-raised) !important;
+  --ui-surface-soft: var(--st-overlay) !important;
+  --ui-border: var(--st-border) !important;
+  --ui-text: var(--st-text) !important;
+  --ui-muted: var(--st-text-secondary) !important;
+  --ui-accent: var(--st-accent-bright) !important;
+  --ui-accent-strong: var(--st-accent) !important;
+}
+
+html, body { min-height: 100%; }
+html { background: var(--st-bg) !important; color: var(--st-text); }
+body {
+  background: radial-gradient(ellipse at 82% -18%, rgba(109, 40, 217, .13), transparent 42rem), var(--st-bg) !important;
+  color: var(--st-text) !important;
+  font-family: Inter, "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+html[data-theme="dark"] body :is(main, section, article, aside, footer, form, fieldset, .app-shell, .main, .main-content,
+  .page-shell, .page-content, .content, .workspace, .workspace-main, .site-main, .section-wrap,
+  .ai-shell, .quiz-page-shell, .quiz-layout, .study-tools-shell, .profile-layout, .support-layout,
+  .uni-layout, .dashboard-content) {
+  background-color: transparent !important;
+  color: var(--st-text) !important;
+}
+body :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--st-text);
+  font-family: Inter, "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+body h1 { font-size: clamp(25px, 3vw, 34px); font-weight: 700; }
+body h2 { font-size: clamp(19px, 2vw, 24px); font-weight: 650; }
+body h3 { font-size: 16px; font-weight: 650; }
+body :is(p, li, td, dd) { line-height: 1.6; }
+body :is(.eyebrow, .section-kicker, .tutor-eyebrow, .quiz-eyebrow) {
+  color: var(--st-accent-bright) !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  line-height: 1.4;
+}
+body :is(.muted, .caption, .meta, .timestamp, .stat-label, .notice, .description,
+  .helper-text, .stat-foot, .auth-subtitle, .privacy-note, .side-foot) {
+  color: var(--st-text-secondary);
+}
+
+/* Keep cards distinct from the page canvas and use the same restrained edge. */
+html[data-theme="dark"] body :is(.card, .panel, .auth-card, .auth-side, .uni-card, .tool-card, .resource-card,
+  .support-card, .profile-card, .task-picker, .chat-card, .calculator-card, .feature-card,
+  .step-card, .faq-item, .testimonial-card, .stat-card, .cta-panel, .chart-card,
+  .question-card, .quiz-card, .note-card, .planner-card, .summary-card, .flashcard,
+  .chat-container, .tutor-workspace, .modal-content, .result-panel, .tutor-chat-panel,
+  .profile-hero, .workspace-card, .report-card, .subject-card, .score-card, .study-card,
+  .tool-panel, .learning-card, .video-card, .memory-card, .university-card, .track-card,
+  .focus-panel, .focus-setup-card, .focus-reset-card, .notes-library, .notes-editor-panel,
+  .mm-panel, .mm-stat, .mm-empty, .mm-flashcard, .mm-library-card, .ev-search-panel,
+  .ev-player-panel, .ev-list-panel, .ev-other-sources, .ev-library-panel, .ev-video-card,
+  .ev-saved-card, .quiz-question-card, .quiz-overview-row, .quiz-finish-panel,
+  .quiz-loading-card, .quiz-result-stat, .quiz-review-card, .ai-tool-card,
+  .tutor-side-card, .tutor-composer-panel, .tutor-welcome, .account-data-panel,
+  .planner-sessions-card, .planner-form-card, .admin-card, .admin-panel, .admin-auth-card,
+  .ad-panel, .ad-kpi, .ad-modal) {
+  color: var(--st-text) !important;
+  background-color: var(--st-surface) !important;
+  border-color: var(--st-border) !important;
+  border-radius: var(--st-radius-lg) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .14);
+}
+body :is(.card, .panel, .uni-card, .tool-card, .resource-card, .support-card,
+  .profile-card, .task-picker, .chart-card, .question-card, .quiz-card, .note-card,
+  .planner-card, .summary-card, .flashcard, .workspace-card, .report-card,
+  .subject-card, .score-card, .study-card, .tool-panel, .learning-card, .video-card,
+  .memory-card, .university-card, .focus-panel, .notes-library, .notes-editor-panel,
+  .mm-panel, .ev-search-panel, .ev-player-panel, .ev-list-panel, .quiz-question-card,
+  .quiz-overview-row, .quiz-finish-panel, .quiz-loading-card, .quiz-result-stat,
+  .quiz-review-card, .ai-tool-card, .tutor-side-card, .planner-sessions-card,
+  .planner-form-card, .admin-card, .admin-panel, .admin-auth-card, .ad-panel,
+  .ad-kpi, .ad-modal) { padding: clamp(16px, 2vw, 22px); }
+body :is(.card, .panel, .uni-card, .tool-card, .resource-card, .support-card,
+  .profile-card, .task-picker, .chart-card, .question-card, .quiz-card, .note-card,
+  .planner-card, .summary-card, .flashcard, .workspace-card, .report-card,
+  .subject-card, .score-card, .study-card, .tool-panel, .learning-card, .video-card,
+  .memory-card, .university-card, .focus-panel, .notes-library, .notes-editor-panel,
+  .mm-panel, .ev-search-panel, .ev-player-panel, .ev-list-panel, .quiz-question-card,
+  .quiz-overview-row, .quiz-finish-panel, .quiz-loading-card, .quiz-result-stat,
+  .quiz-review-card, .ai-tool-card, .tutor-side-card, .planner-sessions-card,
+  .planner-form-card, .admin-card, .admin-panel, .admin-auth-card, .ad-panel,
+  .ad-kpi, .ad-modal) > :first-child { margin-top: 0; }
+
+body :is(.grid, .stats-grid, .dashboard-streak-row, .dashboard-video-grid,
+  .dashboard-feature-grid, .uni-stats, .uni-course-list, .uni-results-list,
+  .uni-chart-grid, .uni-assessment-list, .form-grid, .settings-grid, .feature-grid,
+  .tool-grid, .tools-grid, .resource-grid, .card-grid, .notes-grid, .planner-grid) {
+  gap: clamp(12px, 1.5vw, 18px);
+}
+body :is(.section-heading, .section-head, .page-heading, .page-header, .panel-heading) {
+  gap: 12px;
+}
+body :is(.section-heading, .section-head) { margin-block: clamp(22px, 3vw, 32px) 14px; }
+
+/* Inputs, buttons, and icon controls share predictable sizing and feedback. */
+body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select, textarea, [contenteditable="true"]) {
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--st-border-strong);
+  border-radius: var(--st-radius-md);
+  color: var(--st-text) !important;
+  background: #0e0a17 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .015);
+}
+body textarea { min-height: 104px; line-height: 1.55; resize: vertical; }
+body :is(input, textarea, select, [contenteditable="true"])::placeholder { color: var(--st-text-muted) !important; opacity: 1; }
+body :is(input, textarea, select, [contenteditable="true"]):focus {
+  border-color: var(--st-accent-bright) !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, .16) !important;
+  outline: none;
+}
+body :is(label, .field, .form-field) { min-width: 0; }
+body :is(.field, .form-field, form > label) { gap: 8px; }
+body :is(button, .button, .btn, [role="button"], input[type="submit"]) {
+  border-radius: 12px;
+  font-weight: 600;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease,
+    box-shadow .16s ease, transform .16s ease;
+}
+body :is(.button, .btn, .primary, .button-primary, .btn-primary, button[type="submit"], input[type="submit"]) {
+  border-color: rgba(167, 139, 250, .35) !important;
+  color: #fff !important;
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important;
+}
+body :is(.button, .btn, .primary, .button-primary, .btn-primary, button[type="submit"]):hover {
+  box-shadow: 0 7px 20px rgba(109, 40, 217, .22);
+  filter: brightness(1.08);
+}
+body :is(.secondary, .button-secondary, .btn-secondary) {
+  color: var(--st-text) !important;
+  background: var(--st-overlay) !important;
+  border: 1px solid var(--st-border-strong) !important;
+}
+body :is(button, .button, .btn, [role="button"]):active { transform: translateY(1px); }
+body :is(button, .button, .btn, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--st-accent-bright) !important;
+  outline-offset: 3px;
+}
+body :is(.icon-button, .menu-trigger, .at-nav-icon-button, .icon-only-back) {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  min-width: 40px;
+  min-height: 40px;
+  color: var(--st-text);
+  background: var(--st-raised);
+  border: 1px solid var(--st-border);
+}
+body :is(.icon-button, .menu-trigger, .at-nav-icon-button) svg { width: 19px; height: 19px; }
+
+html[data-theme="dark"] body :is(.table-wrap, .table-container, .data-table-wrap) {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--st-border);
+  border-radius: var(--st-radius-md);
+  scrollbar-color: #49375f #110d1b;
+}
+body table { border-color: var(--st-border); }
+body :is(th, td) { border-color: var(--st-border); }
+body th { color: var(--st-text-secondary); background: rgba(33, 23, 47, .72); }
+body :is(.badge, .pill, .chip, .tag) { border-radius: 999px; }
+body :is(dialog, .modal, .modal-content, .popover, .dropdown, .menu-panel) {
+  color: var(--st-text);
+  background: var(--st-raised);
+  border: 1px solid var(--st-border-strong);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .48);
+}
+body dialog::backdrop { background: rgba(5, 3, 9, .72); backdrop-filter: blur(4px); }
+body :is(.empty, .empty-state, .mm-empty) { border-color: var(--st-border-strong); }
+
+@media (max-width: 760px) {
+  body { font-size: 14px; }
+  body :is(.grid, .stats-grid, .dashboard-streak-row, .dashboard-video-grid,
+    .dashboard-feature-grid, .uni-stats, .uni-course-list, .uni-results-list,
+    .uni-chart-grid, .uni-assessment-list, .form-grid, .settings-grid, .feature-grid,
+    .tool-grid, .tools-grid, .resource-grid, .card-grid, .notes-grid, .planner-grid) { gap: 12px; }
+  body :is(.card, .panel, .uni-card, .tool-card, .resource-card, .support-card,
+    .profile-card, .task-picker, .chart-card, .question-card, .quiz-card, .note-card,
+    .planner-card, .summary-card, .workspace-card, .report-card, .subject-card,
+    .score-card, .study-card, .tool-panel, .learning-card, .video-card, .memory-card,
+    .university-card, .focus-panel, .notes-library, .notes-editor-panel, .mm-panel,
+    .ev-search-panel, .ev-player-panel, .ev-list-panel, .quiz-question-card,
+    .quiz-overview-row, .quiz-finish-panel, .quiz-loading-card, .quiz-result-stat,
+    .quiz-review-card, .ai-tool-card, .tutor-side-card, .planner-sessions-card,
+    .planner-form-card, .admin-card, .admin-panel, .admin-auth-card, .ad-panel,
+    .ad-kpi, .ad-modal) { padding: 16px; }
+  body :is(.form-grid, .settings-grid) { grid-template-columns: minmax(0, 1fr); }
+  body :is(.section-heading, .section-head) { align-items: flex-start; }
+}
+@media (max-width: 420px) {
+  body h1 { font-size: 24px; }
+  body :is(.button-row, .dialog-actions, .top-actions) { gap: 8px; }
+  body :is(.button-row, .dialog-actions) > :is(button, a) { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body *, body *::before, body *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

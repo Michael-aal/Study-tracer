@@ -101,5 +101,10 @@
     message.style.height = "auto";
     message.style.height = Math.min(message.scrollHeight, 160) + "px";
   });
+  message.addEventListener("keydown", event => {
+    if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+    event.preventDefault();
+    if (message.value.trim() && !$("submit-learning")?.disabled) form.requestSubmit();
+  });
   syncConversationView();
 })();
