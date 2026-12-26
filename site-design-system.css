@@ -182,3 +182,22 @@ hr {
     transition-duration: 0.01ms !important;
   }
 }
+
+ 
+/* Consistent card-grid rhythm across the student and university workspaces. */
+:where(.grid,.stats-grid,.dashboard-streak-row,.dashboard-video-grid,.dashboard-feature-grid,
+       .uni-stats,.uni-course-list,.uni-results-list,.uni-chart-grid,.uni-assessment-list) {
+  column-gap: clamp(12px, 1.4vw, 16px);
+  row-gap: 14px;
+}
+:where(.grid,.stats-grid,.dashboard-streak-row,.dashboard-video-grid,.dashboard-feature-grid,
+       .uni-stats,.uni-course-list,.uni-results-list,.uni-chart-grid,.uni-assessment-list) > * {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  :where(.grid,.stats-grid,.dashboard-streak-row,.dashboard-video-grid,.dashboard-feature-grid,
+         .uni-stats,.uni-course-list,.uni-results-list,.uni-chart-grid,.uni-assessment-list) {
+    column-gap: 11px;
+    row-gap: 12px;
+  }
+}
