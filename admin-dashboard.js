@@ -1,4 +1,4 @@
-/* Study Tracer — Admin Console Controller (XSS-safe DOM rendering, real API data only) */
+/* Academic Tracker — Admin Console Controller (XSS-safe DOM rendering, real API data only) */
 (() => {
   "use strict";
 
@@ -179,13 +179,13 @@
     const grad = defs.firstChild;
     const gradId = grad.getAttribute("id");
     grad.append(
-      svgEl("stop", { offset: "0%", "stop-color": "#a78bfa", "stop-opacity": "0.95" }),
-      svgEl("stop", { offset: "100%", "stop-color": "#6d28d9", "stop-opacity": "0.45" })
+      svgEl("stop", { offset: "0%", "stop-color": "#FACC15", "stop-opacity": "0.95" }),
+      svgEl("stop", { offset: "100%", "stop-color": "#FACC15", "stop-opacity": "0.45" })
     );
 
     const gridLines = [0, 0.5, 1].map(ratio => {
       const y = padTop + plotH * (1 - ratio);
-      return svgEl("line", { x1: 0, y1: y, x2: width, y2: y, stroke: "rgba(167,139,250,0.12)", "stroke-width": 1 });
+      return svgEl("line", { x1: 0, y1: y, x2: width, y2: y, stroke: "rgba(250, 204, 21,0.12)", "stroke-width": 1 });
     });
 
     const bars = series.map((pt, idx) => {
@@ -195,7 +195,7 @@
       const y = padTop + plotH - h;
       const rect = svgEl("rect", {
         x, y, width: barW, height: h, rx: Math.min(4, barW / 2),
-        fill: val === 0 ? "rgba(167,139,250,0.14)" : `url(#${gradId})`
+        fill: val === 0 ? "rgba(250, 204, 21,0.14)" : `url(#${gradId})`
       });
       rect.append(svgEl("title", {}, document.createTextNode(`${fmtShortDay(pt.date)}: ${val} ${labelText}`)));
       return rect;
@@ -541,7 +541,7 @@
 
     const recentUsersPanel = el("section", { class: "ad-panel" },
       el("div", { class: "ad-panel-head" },
-        el("div", {}, el("h2", { text: "Recent registrations" }), el("p", { text: "Latest accounts added to Study Tracer" })),
+        el("div", {}, el("h2", { text: "Recent registrations" }), el("p", { text: "Latest accounts added to Academic Tracker" })),
         el("button", { class: "ad-btn ad-btn-sm", type: "button", onClick: () => navigate("users") }, "Manage users")
       ),
       el("div", { class: "ad-panel-body is-flush" },

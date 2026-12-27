@@ -299,9 +299,9 @@ router.post("/admin/send-pin", bootstrapSendLimiter, async (req, res, next) => {
         body: JSON.stringify({
           from: process.env.EMAIL_FROM,
           to: [configuredEmail],
-          subject: "Your Study Tracer administrator PIN",
-          text: "Your Study Tracer administrator setup PIN is " + pin + ". It expires in 5 minutes and can be used only once. If you did not request this PIN, ignore this email.",
-          html: "<div style=\"font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#ffffff;background:#110d1b;padding:24px;border-radius:16px;border:1px solid #302440\"><h2>Administrator setup</h2><p style=\"color:#b8adc9\">Use this one-time PIN to finish setting up Study Tracer:</p><div style=\"font-size:32px;font-weight:700;letter-spacing:9px;padding:18px;background:#171123;color:#a78bfa;border:1px solid #3a2d4d;border-radius:12px;text-align:center\">" + pin + "</div><p style=\"color:#b8adc9\">This PIN expires in <strong>5 minutes</strong> and can be used only once.</p><p style=\"color:#b8adc9\">If you did not request it, ignore this email.</p></div>"
+          subject: "Your Academic Tracker administrator PIN",
+          text: "Your Academic Tracker administrator setup PIN is " + pin + ". It expires in 5 minutes and can be used only once. If you did not request this PIN, ignore this email.",
+          html: "<div style=\"font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#ffffff;background:#101410;padding:24px;border-radius:16px;border:1px solid #293129\"><h2>Administrator setup</h2><p style=\"color:#D4D4D4\">Use this one-time PIN to finish setting up Academic Tracker:</p><div style=\"font-size:32px;font-weight:700;letter-spacing:9px;padding:18px;background:#151A15;color:#EAB308;border:1px solid #293129;border-radius:12px;text-align:center\">" + pin + "</div><p style=\"color:#D4D4D4\">This PIN expires in <strong>5 minutes</strong> and can be used only once.</p><p style=\"color:#D4D4D4\">If you did not request it, ignore this email.</p></div>"
         })
       });
     } catch (_error) {

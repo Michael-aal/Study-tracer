@@ -46,7 +46,7 @@
     } else if(route==="analytics"){
       content.append(panel("Sample analytics",table(["Metric","Sample value"],[["New registrations","184"],["Weekly active learners","732"],["Study sessions","2,416"],["Notes created","968"]])));
     } else if(route==="notifications"){
-      content.append(panel("Announcement preview",node("div","","Welcome to Study Tracer. This is fictional preview content; publishing is disabled.")));
+      content.append(panel("Announcement preview",node("div","","Welcome to Academic Tracker. This is fictional preview content; publishing is disabled.")));
     } else if(route==="audit"){
       content.append(panel("Sample audit activity",table(["Action","Actor","Date"],[["Viewed user directory","demo-admin@example.test","Today · 10:12"],["Updated grading preview","demo-admin@example.test","Yesterday · 16:40"],["Viewed analytics","demo-admin@example.test","Dec 23 · 08:15"]])));
     } else if(route==="settings"){

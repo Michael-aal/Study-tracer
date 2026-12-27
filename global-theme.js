@@ -1,4 +1,4 @@
-/* Study Tracer — dark-mode-only theme & PWA bootstrap. */
+/* Academic Tracker — dark-mode-only theme & PWA bootstrap. */
 (() => {
   "use strict";
   const root = document.documentElement;
@@ -7,15 +7,15 @@
 
   const themeColor = document.querySelector('meta[name="theme-color"]');
   if (themeColor) {
-    themeColor.setAttribute("content", "#0b0812");
+    themeColor.setAttribute("content", "#090B09");
   } else {
     const meta = document.createElement("meta");
     meta.name = "theme-color";
-    meta.content = "#0b0812";
+    meta.content = "#090B09";
     document.head.appendChild(meta);
   }
 
-  // Ensure the centralized Study Tracer dark design layers load on every page.
+  // Ensure the centralized Academic Tracker dark design layers load on every page.
   const ensureStylesheet = (href, attr, value = "true") => {
     if (!document.querySelector(`link[${attr}]`) && !document.querySelector(`link[href="${href}"]`)) {
       const link = document.createElement("link");

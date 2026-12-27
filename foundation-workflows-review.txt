@@ -1,0 +1,52 @@
+diff --git a/.github/workflows/backend-check.yml b/.github/workflows/backend-check.yml
+index 14087fe..3230218 100644
+--- a/.github/workflows/backend-check.yml
++++ b/.github/workflows/backend-check.yml
+@@ -1,4 +1,4 @@
+-name: Study Tracer backend checks
++name: Academic Tracker backend checks
+ 
+ on:
+   push:
+@@ -9,6 +9,7 @@ on:
+       - "*.css"
+       - "*.js"
+       - "assets/**"
++      - "styles/**"
+       - ".github/workflows/backend-check.yml"
+   pull_request:
+     paths:
+@@ -17,6 +18,7 @@ on:
+       - "*.css"
+       - "*.js"
+       - "assets/**"
++      - "styles/**"
+       - ".github/workflows/backend-check.yml"
+   workflow_dispatch:
+ 
+diff --git a/.github/workflows/pages.yml b/.github/workflows/pages.yml
+index 40faca7..5b9855d 100644
+--- a/.github/workflows/pages.yml
++++ b/.github/workflows/pages.yml
+@@ -1,4 +1,4 @@
+-name: Deploy Study Tracer to GitHub Pages
++name: Deploy Academic Tracker to GitHub Pages
+ 
+ on:
+   push:
+diff --git a/README.md b/README.md
+index 6bb1445..4989290 100644
+--- a/README.md
++++ b/README.md
+@@ -1,4 +1,4 @@
+-# Study Tracer
++# Academic Tracker
+ 
+ A calm, dark-mode-only academic productivity Progressive Web App (PWA) for secondary school and university students.
+ 
+@@ -19,4 +19,4 @@ A calm, dark-mode-only academic productivity Progressive Web App (PWA) for secon
+ Serve the repository root over HTTP/HTTPS (for service worker and PWA installation). Backend setup instructions live in `backend/README.md`.
+ 
+ ## Naming note
+-Domain availability and trademark clearance for **Study Tracer** should be verified separately before public commercial launch.
++Domain availability and trademark clearance for **Academic Tracker** should be verified separately before public commercial launch.

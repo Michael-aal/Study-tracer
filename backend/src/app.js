@@ -40,7 +40,7 @@ app.use((req, res, next) => {
 app.use(cors({
   origin(origin, callback) {
     if (!origin || isAllowedOrigin(origin)) return callback(null, true);
-    return callback(new Error("This website is not allowed to access the Study Tracer API."));
+    return callback(new Error("This website is not allowed to access the Academic Tracker API."));
   },
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization", "Idempotency-Key"]
@@ -79,7 +79,7 @@ app.get("/", (req, res, next) => {
   }
 
   return res.json({
-    name: "Study Tracer API",
+    name: "Academic Tracker API",
     ok: true,
     health: "/api/health"
   });

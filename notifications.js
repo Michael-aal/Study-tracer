@@ -17,7 +17,7 @@
   let notifications = [];
 
   const contextReturn = $("notification-context-return");
-  if (contextReturn) { contextReturn.href = dashboardPath; contextReturn.textContent = "← Back to Study Tracer"; }
+  if (contextReturn) { contextReturn.href = dashboardPath; contextReturn.textContent = "← Back to Academic Tracker"; }
 
   const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   async function request(path, options = {}) {

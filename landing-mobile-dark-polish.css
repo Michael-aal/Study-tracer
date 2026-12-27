@@ -83,10 +83,10 @@
     gap: 4px !important;
     margin: 0;
     padding: 10px !important;
-    border: 1px solid var(--mobile-nav-border, #3b2c50) !important;
+    border: 1px solid var(--mobile-nav-border, #101410) !important;
     border-radius: 17px !important;
-    background: var(--mobile-nav-bg, #171123) !important;
-    color: var(--mobile-nav-text, #f5f3ff) !important;
+    background: var(--mobile-nav-bg, #151A15) !important;
+    color: var(--mobile-nav-text, #FFFFFF) !important;
     box-shadow: 0 20px 50px rgba(0, 0, 0, .42) !important;
     opacity: 1 !important;
     visibility: visible !important;
@@ -107,12 +107,12 @@
     border-radius: 10px;
     white-space: normal;
     line-height: 1.35;
-    color: var(--mobile-nav-text, #f5f3ff) !important;
+    color: var(--mobile-nav-text, #FFFFFF) !important;
   }
 
   .site-header .site-nav.open > a:not(.button):hover,
   .site-header .site-nav.open > a:not(.button):focus-visible {
-    background: var(--mobile-nav-hover, #2a1e3b) !important;
+    background: var(--mobile-nav-hover, #1D241D) !important;
   }
 
   .site-header .site-nav.open > .button {
@@ -299,7 +299,7 @@
   }
 
   .value-strip > div + div {
-    border-top: 1px solid var(--mobile-divider, rgba(167,139,250,.18));
+    border-top: 1px solid var(--mobile-divider, rgba(250, 204, 21,.18));
   }
 
   .why-section,
@@ -411,31 +411,31 @@
 @media (max-width: 720px) {
 /* Dark theme: rich charcoal-plum surfaces, readable text, and one consistent purple accent. */
 html[data-theme="dark"] {
-  --mobile-nav-bg: #171123;
-  --mobile-nav-text: #f5f3ff;
-  --mobile-nav-border: rgba(167,139,250,.3);
-  --mobile-nav-hover: #2a1e3b;
-  --mobile-divider: rgba(167,139,250,.2);
+  --mobile-nav-bg: #151A15;
+  --mobile-nav-text: #FFFFFF;
+  --mobile-nav-border: rgba(250, 204, 21,.3);
+  --mobile-nav-hover: #1D241D;
+  --mobile-divider: rgba(250, 204, 21,.2);
 }
 
 html[data-theme="dark"] body {
   background:
-    radial-gradient(ellipse at 82% 0%, rgba(109,40,217,.2), transparent 34rem),
-    #0b0812 !important;
-  color: #f5f3ff;
+    radial-gradient(ellipse at 82% 0%, rgba(250, 204, 21,.2), transparent 34rem),
+    #090B09 !important;
+  color: #FFFFFF;
 }
 
 html[data-theme="dark"] .site-header {
-  background: rgba(17,13,27,.96) !important;
-  border-bottom: 1px solid rgba(167,139,250,.2) !important;
+  background: rgba(9, 11, 9,.96) !important;
+  border-bottom: 1px solid rgba(250, 204, 21,.2) !important;
   box-shadow: 0 8px 24px rgba(0,0,0,.16);
 }
 
 html[data-theme="dark"] .at-theme-toggle-landing,
 html[data-theme="dark"] .menu-toggle {
-  background: #20172f !important;
-  border: 1px solid rgba(167,139,250,.3) !important;
-  color: #f5f3ff !important;
+  background: #1D241D !important;
+  border: 1px solid rgba(250, 204, 21,.3) !important;
+  color: #FFFFFF !important;
 }
 
 html[data-theme="dark"] .hero {
@@ -452,14 +452,14 @@ html[data-theme="dark"] .hero h1,
 html[data-theme="dark"] .hero-copy h1,
 html[data-theme="dark"] .section-intro h2,
 html[data-theme="dark"] .why-heading h2 {
-  color: #f5f3ff !important;
+  color: #FFFFFF !important;
 }
 
 html[data-theme="dark"] .hero-lede,
 html[data-theme="dark"] .trust-row p,
 html[data-theme="dark"] .section-intro > p,
 html[data-theme="dark"] .why-heading > p {
-  color: #c3b8d5 !important;
+  color: #D4D4D4 !important;
 }
 
 html[data-theme="dark"] .hero-visual,
@@ -473,18 +473,18 @@ html[data-theme="dark"] .pathway-panel,
 html[data-theme="dark"] .step,
 html[data-theme="dark"] .faq-item,
 html[data-theme="dark"] .cta-panel {
-  background: linear-gradient(145deg, #1b1428, #120d1d) !important;
-  border-color: rgba(167,139,250,.2) !important;
-  color: #f5f3ff;
+  background: linear-gradient(145deg, #090B09, #090B09) !important;
+  border-color: rgba(250, 204, 21,.2) !important;
+  color: #FFFFFF;
   box-shadow: 0 14px 36px rgba(0,0,0,.2);
 }
 
 html[data-theme="dark"] .how-section {
-  background: #100c19 !important;
+  background: #090B09 !important;
 }
 
 html[data-theme="dark"] .gradient-text {
-  background: linear-gradient(100deg, #f5f3ff 0%, #d3c2ff 52%, #a78bfa 100%) !important;
+  background: linear-gradient(100deg, #FFFFFF 0%, #D4D4D4 52%, #FACC15 100%) !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   -webkit-background-clip: text !important;
@@ -493,20 +493,20 @@ html[data-theme="dark"] .gradient-text {
 
 html[data-theme="dark"] .hero-actions > .button,
 html[data-theme="dark"] .site-nav.open > .button {
-  background: linear-gradient(120deg, #8b5cf6, #6d28d9) !important;
+  background: linear-gradient(120deg, #FACC15, #FACC15) !important;
   border-color: transparent !important;
   color: #fff !important;
-  box-shadow: 0 10px 26px rgba(109,40,217,.25);
+  box-shadow: 0 10px 26px rgba(250, 204, 21,.25);
 }
 
 html[data-theme="dark"] .text-link {
-  color: #d8c5ff !important;
+  color: #D4D4D4 !important;
 }
 
 html[data-theme="dark"] .site-footer {
-  background: #090611 !important;
-  border-color: rgba(167,139,250,.18) !important;
-  color: #c3b8d5 !important;
+  background: #090B09 !important;
+  border-color: rgba(250, 204, 21,.18) !important;
+  color: #D4D4D4 !important;
 }
 
 }
@@ -525,26 +525,26 @@ html[data-theme="dark"] .site-footer {
   background: #ffffff !important;
   background-color: #ffffff !important;
   background-image: none !important;
-  border: 1px solid #e3d8f3 !important;
-  color: #35224f !important;
+  border: 1px solid #D4D4D4 !important;
+  color: #1D241D !important;
   opacity: 1 !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 html[data-theme="dark"] .site-header .site-nav.open {
-  background: #171123 !important;
-  background-color: #171123 !important;
+  background: #151A15 !important;
+  background-color: #151A15 !important;
   background-image: none !important;
-  border: 1px solid #302440 !important;
-  color: #f5f3ff !important;
+  border: 1px solid #293129 !important;
+  color: #FFFFFF !important;
   opacity: 1 !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 html[data-theme="dark"] .site-header .site-nav.open > a:not(.button) {
-  color: #f5f3ff !important;
+  color: #FFFFFF !important;
 }
 html[data-theme="dark"] .site-header .site-nav.open > a:not(.button):is(:hover, :focus-visible) {
-  background: #2a1e3b !important;
-  color: #f5f3ff !important;
+  background: #1D241D !important;
+  color: #FFFFFF !important;
 }

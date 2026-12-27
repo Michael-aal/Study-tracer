@@ -1,4 +1,4 @@
-/* Purpose-led, lazy-loaded video backgrounds for Study Tracer tools. */
+/* Purpose-led, lazy-loaded video backgrounds for Academic Tracker tools. */
 (() => {
   "use strict";
 
@@ -27,7 +27,7 @@
 
   const poster = new URL(clip.poster, document.baseURI).href;
   hero.classList.add("tool-video-hero");
-  hero.style.backgroundImage = `linear-gradient(90deg,rgba(11,8,18,.76),rgba(11,8,18,.36)),url("${poster}")`;
+  hero.style.backgroundImage = `linear-gradient(90deg,rgba(9, 11, 9,.76),rgba(9, 11, 9,.36)),url("${poster}")`;
 
   const media = document.createElement("div");
   media.className = "tool-video-media";

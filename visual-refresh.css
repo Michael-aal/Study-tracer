@@ -1,15 +1,15 @@
 /* Academic Tracker — shared visual system
    Loaded after page-specific styles to keep the app visually consistent. */
 :root {
-  --ui-bg: #071426;
-  --ui-surface: #071426;
-  --ui-surface-raised: #071426;
-  --ui-surface-soft: #071426;
-  --ui-border: rgba(163,170,221,.15);
-  --ui-text: #b69cff;
-  --ui-muted: #a0a6c2;
-  --ui-accent: #b69cff;
-  --ui-accent-strong: #28213f;
+  --ui-bg: #090B09;
+  --ui-surface: #090B09;
+  --ui-surface-raised: #090B09;
+  --ui-surface-soft: #090B09;
+  --ui-border: rgba(41, 49, 41,.15);
+  --ui-text: #FACC15;
+  --ui-muted: #9CA39C;
+  --ui-accent: #FACC15;
+  --ui-accent-strong: #293129;
   --ui-radius: 20px;
   --ui-shadow: 0 18px 48px rgba(0, 0, 0, .20);
 }
@@ -32,8 +32,8 @@ a { text-underline-offset: 4px; }
   transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
 }
 :where(input, select, textarea):focus {
-  border-color: rgba(182,156,255,.65) !important;
-  box-shadow: 0 0 0 3px rgba(128,87,245,.10);
+  border-color: rgba(250, 204, 21,.65) !important;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21,.10);
 }
 :where(button, .button) { transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease; }
 :where(button, .button):active { transform: translateY(1px); }
@@ -80,8 +80,8 @@ a { text-underline-offset: 4px; }
 .app-shell .eyebrow { letter-spacing: .12em; }
 .auth-side {
   background:
-    radial-gradient(ellipse at 18% 20%, rgba(128,87,245,.17), transparent 42%),
-    linear-gradient(155deg, #071426, #071426 75%);
+    radial-gradient(ellipse at 18% 20%, rgba(250, 204, 21,.17), transparent 42%),
+    linear-gradient(155deg, #090B09, #090B09 75%);
 }
 .auth-card {
   border: 1px solid var(--ui-border);
@@ -141,7 +141,7 @@ a { text-underline-offset: 4px; }
 }
 .mm-stat {
   padding: 22px;
-  background: linear-gradient(145deg, rgba(20,38,74,.96), rgba(13,27,53,.96));
+  background: linear-gradient(145deg, rgba(16, 20, 16,.96), rgba(9, 11, 9,.96));
   box-shadow: var(--ui-shadow);
 }
 .mm-stat strong { letter-spacing: -.04em; }
@@ -157,10 +157,10 @@ a { text-underline-offset: 4px; }
   .app-shell .card:hover,
   .mm-stat:hover,
   .ev-video-card:hover {
-    border-color: rgba(182,156,255,.24);
+    border-color: rgba(250, 204, 21,.24);
   }
   .ai-topbar nav a:hover, .mm-topbar nav a:hover, .ev-topbar nav a:hover {
-    background: rgba(128,87,245,.08);
+    background: rgba(250, 204, 21,.08);
   }
 }
 @media (max-width: 900px) {
@@ -196,62 +196,62 @@ a { text-underline-offset: 4px; }
 /* Final theme-consistency pass: navy surfaces + violet accents across legacy pages. */
 :root {
   color-scheme: dark;
-  --bg: #071426;
-  --panel: #0D1B35;
-  --panel2: #14264A;
-  --line: rgba(163,170,221,.15);
-  --text: #f5f5ff;
-  --muted: #a0a6c2;
-  --mint: #b69cff;
-  --green: #b69cff;
-  --green2: #8057f5;
-  --purple: #b69cff;
-  --ui-bg: #071426;
-  --ui-surface: #0D1B35;
-  --ui-surface-raised: #14264A;
-  --ui-surface-soft: #1B2C50;
-  --ui-border: rgba(163,170,221,.15);
-  --ui-text: #f5f5ff;
-  --ui-muted: #a0a6c2;
-  --ui-accent: #b69cff;
-  --ui-accent-strong: #8057f5;
+  --bg: #090B09;
+  --panel: #151A15;
+  --panel2: #1D241D;
+  --line: rgba(41, 49, 41,.15);
+  --text: #FFFFFF;
+  --muted: #9CA39C;
+  --mint: #FACC15;
+  --green: #FACC15;
+  --green2: #FACC15;
+  --purple: #FACC15;
+  --ui-bg: #090B09;
+  --ui-surface: #151A15;
+  --ui-surface-raised: #1D241D;
+  --ui-surface-soft: #1D241D;
+  --ui-border: rgba(41, 49, 41,.15);
+  --ui-text: #FFFFFF;
+  --ui-muted: #9CA39C;
+  --ui-accent: #FACC15;
+  --ui-accent-strong: #FACC15;
 }
 body { background-color: var(--ui-bg); color: var(--ui-text); }
 :where(.auth-side, .admin-card, .admin-card .setup-note, .setup-note, .status-row, .admin-actions a, .admin-actions button) {
   border-color: var(--ui-border);
 }
 .auth-side {
-  background: radial-gradient(ellipse at 18% 20%, rgba(128,87,245,.20), transparent 42%), linear-gradient(155deg,#0D1B35,#071426 75%);
+  background: radial-gradient(ellipse at 18% 20%, rgba(250, 204, 21,.20), transparent 42%), linear-gradient(155deg,#151A15,#090B09 75%);
 }
 :where(.app-shell .sidebar, .app-shell .topbar, .ai-topbar, .mm-topbar, .ev-topbar) { border-color: var(--ui-border); }
 :where(.app-shell .card, .auth-card, .profile-card, .profile-hero, .ai-hero, .workspace, .task-picker, .mm-stat, .ev-search-panel, .ev-video-card, .admin-card) {
   border-color: var(--ui-border);
 }
 :where(.app-shell .nav-link.active, .app-shell .dropdown-item:hover, .mobile-nav button.active, .mobile-nav .mobile-profile-link:focus-visible) {
-  color: #d9ceff;
-  background: rgba(128,87,245,.16);
+  color: #16A34A;
+  background: rgba(250, 204, 21,.16);
 }
 :where(.app-shell button, .app-shell .button, .auth-main .button, .ai-shell button, .mm-shell button, .ev-shell button, .admin-actions a, .admin-actions button) {
-  accent-color: #8057f5;
+  accent-color: #FACC15;
 }
 :where(.app-shell input, .app-shell select, .app-shell textarea, .auth-form input, .ev-search-row input) {
-  background-color: #0d1225;
+  background-color: #090B09;
   color: var(--ui-text);
   border-color: var(--ui-border);
 }
 :where(.app-shell input, .app-shell select, .app-shell textarea, .auth-form input, .ev-search-row input):focus {
-  border-color: rgba(182,156,255,.72) !important;
-  box-shadow: 0 0 0 3px rgba(128,87,245,.14);
+  border-color: rgba(250, 204, 21,.72) !important;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21,.14);
 }
 :where(.ai-topbar nav a:hover, .mm-topbar nav a:hover, .ev-topbar nav a:hover, .app-shell .card:hover, .mm-stat:hover, .ev-video-card:hover) {
-  border-color: rgba(182,156,255,.3);
+  border-color: rgba(250, 204, 21,.3);
 }
-:where(.admin-card, .admin-actions a, .admin-actions button) { background-color: #0D1B35; }
+:where(.admin-card, .admin-actions a, .admin-actions button) { background-color: #151A15; }
 .admin-card .status-row { border-bottom-color: var(--ui-border); }
 .admin-card .status-row span { color: var(--ui-muted); }
-.admin-card .status-value.good { color: #b69cff; }
+.admin-card .status-value.good { color: #FACC15; }
 .admin-card .status-value.bad, .admin-card .admin-error { color: #ffaaa5; }
-.admin-card .setup-note { background: #14264A; color: var(--ui-text); }
+.admin-card .setup-note { background: #1D241D; color: var(--ui-text); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
@@ -259,26 +259,26 @@ body { background-color: var(--ui-bg); color: var(--ui-text); }
 
 /* Higher-specificity fixes for legacy inline admin styles. */
 .admin-wrap .admin-card {
-  background: linear-gradient(145deg,#141a31,#0D1B35);
+  background: linear-gradient(145deg,#090B09,#151A15);
   border-color: var(--ui-border);
   color: var(--ui-text);
 }
 .admin-wrap .admin-card .admin-actions a,
 .admin-wrap .admin-card .admin-actions button {
-  background: #1B2C50;
-  color: #f5f5ff;
-  border-color: rgba(163,170,221,.2);
+  background: #1D241D;
+  color: #FFFFFF;
+  border-color: rgba(41, 49, 41,.2);
 }
 .admin-wrap .admin-card .admin-actions a:hover,
 .admin-wrap .admin-card .admin-actions button:hover {
-  background: #2a2450;
-  border-color: rgba(182,156,255,.5);
+  background: #101410;
+  border-color: rgba(250, 204, 21,.5);
 }
-.admin-wrap .admin-card .status-value.good { color: #b69cff; }
+.admin-wrap .admin-card .status-value.good { color: #FACC15; }
 .admin-wrap .admin-card .status-value.bad,
 .admin-wrap .admin-card .admin-error { color: #ffaaa5; }
 .admin-wrap .admin-card .setup-note {
-  background: #14264A;
+  background: #1D241D;
   border-color: var(--ui-border);
   color: var(--ui-text);
 }

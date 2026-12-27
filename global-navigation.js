@@ -1,7 +1,7 @@
-/* Shared navigation for all Study Tracer app routes. */
+/* Shared navigation for all Academic Tracker app routes. */
 (() => {
   "use strict";
-  // Enforce dark mode exclusively across all Study Tracer routes.
+  // Enforce dark mode exclusively across all Academic Tracker routes.
   document.documentElement.dataset.theme = "dark";
   document.documentElement.style.colorScheme = "dark";
   if (document.body.classList.contains("at-has-global-navigation")) return;
@@ -69,13 +69,13 @@
   if (file.startsWith("admin-")) routes.push(["Admin AI","admin-ai.html","more"],["Admin setup","admin-setup.html","more"],["Admin support","admin-support.html","more"]);
   const authPage = file === "login.html" || file === "register.html";
   const brandMarkSvg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 9.5 10.5 13.5 13 20 6.5"/><circle cx="20" cy="6.5" r="1.4" fill="currentColor" stroke="none"/></svg>';
-  const currentTitle = (document.title || "Study Tracer").replace(/^(?:Study Tracer|Academic Tracker)\s*[·|—-]\s*/i, "").replace(/\s*[·|—-]\s*(?:Study Tracer|Academic Tracker).*$/i, "").trim() || "Workspace";
+  const currentTitle = (document.title || "Academic Tracker").replace(/^(?:Academic Tracker|Academic Tracker)\s*[·|—-]\s*/i, "").replace(/\s*[·|—-]\s*(?:Academic Tracker|Academic Tracker).*$/i, "").trim() || "Workspace";
   const header = document.createElement("header");
   header.className = "at-global-header";
-  header.setAttribute("aria-label","Study Tracer navigation");
+  header.setAttribute("aria-label","Academic Tracker navigation");
   header.innerHTML = `
-    <a class="at-nav-brand" href="${isHigherTrack ? "university-dashboard.html" : "dashboard.html"}" aria-label="Study Tracer home">
-      <span class="at-nav-brand-mark" aria-hidden="true">${brandMarkSvg}</span><span class="at-nav-brand-name">Study <span>Tracer</span></span>
+    <a class="at-nav-brand" href="${isHigherTrack ? "university-dashboard.html" : "dashboard.html"}" aria-label="Academic Tracker home">
+      <span class="at-nav-brand-mark" aria-hidden="true">${brandMarkSvg}</span><span class="at-nav-brand-name">Academic <span>Tracker</span></span>
     </a>
     <p class="at-nav-page-title" aria-current="page"></p>
     <div class="at-nav-actions">
@@ -406,7 +406,7 @@
     appSidebar = document.createElement('aside');
     appSidebar.id = 'at-app-sidebar';
     appSidebar.className = 'at-app-sidebar';
-    appSidebar.setAttribute('aria-label', file.startsWith('admin-') ? 'Administrator navigation' : 'Study Tracer navigation');
+    appSidebar.setAttribute('aria-label', file.startsWith('admin-') ? 'Administrator navigation' : 'Academic Tracker navigation');
     const links = [...menu.querySelectorAll('a[data-at-route]')].filter(a => !file.startsWith('admin-') || a.getAttribute('href').startsWith('admin-'));
     const nav = document.createElement('nav');
     nav.className = 'at-app-sidebar-nav';

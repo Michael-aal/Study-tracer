@@ -1,4 +1,4 @@
-# Study Tracer
+# Academic Tracker
 
 A calm, dark-mode-only academic productivity Progressive Web App (PWA) for secondary school and university students.
 
@@ -19,4 +19,4 @@ A calm, dark-mode-only academic productivity Progressive Web App (PWA) for secon
 Serve the repository root over HTTP/HTTPS (for service worker and PWA installation). Backend setup instructions live in `backend/README.md`.
 
 ## Naming note
-Domain availability and trademark clearance for **Study Tracer** should be verified separately before public commercial launch.
+Domain availability and trademark clearance for **Academic Tracker** should be verified separately before public commercial launch.

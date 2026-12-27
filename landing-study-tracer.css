@@ -1,4 +1,4 @@
-/* Study Tracer — clean, calm, dark-mode-only landing page styles */
+/* Academic Tracker — clean, calm, dark-mode-only landing page styles */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -8,8 +8,8 @@ body.st-landing {
   min-height: 100vh;
   background-color: var(--st-bg);
   background-image:
-    radial-gradient(ellipse 68% 42% at 72% -4%, rgba(139, 92, 246, 0.14), transparent 70%),
-    radial-gradient(ellipse 46% 36% at 10% 38%, rgba(109, 40, 217, 0.08), transparent 70%);
+    radial-gradient(ellipse 68% 42% at 72% -4%, rgba(250, 204, 21, 0.14), transparent 70%),
+    radial-gradient(ellipse 46% 36% at 10% 38%, rgba(250, 204, 21, 0.08), transparent 70%);
   color: var(--st-text);
   font-family: "Inter", "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.6;
@@ -26,7 +26,7 @@ body.st-landing {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(11, 8, 18, 0.86);
+  background: rgba(9, 11, 9, 0.86);
   border-bottom: 1px solid var(--st-border-hairline);
   backdrop-filter: blur(14px);
 }
@@ -123,9 +123,9 @@ body.st-landing {
 
 .st-btn-primary {
   background: linear-gradient(135deg, var(--st-accent), var(--st-accent-deep));
-  border-color: rgba(167, 139, 250, 0.36);
+  border-color: rgba(250, 204, 21, 0.36);
   color: #ffffff;
-  box-shadow: 0 10px 26px rgba(109, 40, 217, 0.24);
+  box-shadow: 0 10px 26px rgba(250, 204, 21, 0.24);
 }
 
 .st-btn-primary:hover {
@@ -178,12 +178,12 @@ body.st-landing {
   height: 6px;
   border-radius: 50%;
   background: var(--st-accent);
-  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.18);
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.18);
 }
 
 .st-gradient-text {
   color: var(--st-accent-soft);
-  background: linear-gradient(120deg, #ffffff 10%, #a78bfa 55%, #8b5cf6 100%);
+  background: linear-gradient(120deg, #ffffff 10%, #FACC15 55%, #FACC15 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -450,7 +450,7 @@ body.st-landing {
   grid-column: 1 / -1;
   height: 6px;
   border-radius: 999px;
-  background: #251b36;
+  background: #101410;
   overflow: hidden;
 }
 
@@ -612,7 +612,7 @@ body.st-landing {
   border-radius: var(--st-radius-xl);
   border: 1px solid var(--st-border-strong);
   background:
-    radial-gradient(ellipse 70% 80% at 50% 0%, rgba(139, 92, 246, 0.16), transparent 72%),
+    radial-gradient(ellipse 70% 80% at 50% 0%, rgba(250, 204, 21, 0.16), transparent 72%),
     var(--st-surface);
   text-align: center;
 }
@@ -772,10 +772,10 @@ body.st-landing {
   align-items: center;
   min-height: clamp(570px, 68vw, 720px);
   overflow: hidden;
-  border: 1px solid rgba(196, 181, 253, 0.24);
+  border: 1px solid rgba(212, 212, 212, 0.24);
   border-radius: 28px;
-  background: #100b1d;
-  box-shadow: 0 34px 100px rgba(0, 0, 0, 0.42), 0 0 90px rgba(109, 40, 217, 0.12);
+  background: #090B09;
+  box-shadow: 0 34px 100px rgba(0, 0, 0, 0.42), 0 0 90px rgba(250, 204, 21, 0.12);
 }
 
 .st-hero-image {
@@ -794,8 +794,8 @@ body.st-landing {
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(8, 6, 14, 0.96) 0%, rgba(8, 6, 14, 0.88) 35%, rgba(8, 6, 14, 0.46) 66%, rgba(8, 6, 14, 0.12) 100%),
-    linear-gradient(0deg, rgba(8, 6, 14, 0.74) 0%, transparent 38%);
+    linear-gradient(90deg, rgba(9, 11, 9, 0.96) 0%, rgba(9, 11, 9, 0.88) 35%, rgba(9, 11, 9, 0.46) 66%, rgba(9, 11, 9, 0.12) 100%),
+    linear-gradient(0deg, rgba(9, 11, 9, 0.74) 0%, transparent 38%);
 }
 
 .st-hero-image-led .st-hero-copy {
@@ -813,17 +813,17 @@ body.st-landing {
 
 .st-hero-image-led .st-hero-lede {
   max-width: 54ch;
-  color: rgba(245, 243, 255, 0.82);
+  color: rgba(255, 255, 255, 0.82);
   font-size: clamp(15px, 1.45vw, 17px);
   line-height: 1.75;
 }
 
 .st-hero-image-led .st-eyebrow {
-  color: #d4c5ff;
+  color: #D4D4D4;
 }
 
 .st-hero-image-led .st-hero-note {
-  color: rgba(237, 233, 254, 0.68);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .st-btn-glass {
@@ -832,9 +832,9 @@ body.st-landing {
   justify-content: center;
   min-height: 44px;
   padding: 0 20px;
-  border: 1px solid rgba(237, 233, 254, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   border-radius: var(--st-radius-md);
-  background: rgba(18, 13, 29, 0.44);
+  background: rgba(9, 11, 9, 0.44);
   color: #fff;
   font-size: 14px;
   font-weight: 600;
@@ -844,8 +844,8 @@ body.st-landing {
 }
 
 .st-btn-glass:hover {
-  background: rgba(40, 29, 62, 0.72);
-  border-color: rgba(237, 233, 254, 0.62);
+  background: rgba(16, 20, 16, 0.72);
+  border-color: rgba(255, 255, 255, 0.62);
   transform: translateY(-1px);
 }
 
@@ -857,10 +857,10 @@ body.st-landing {
   align-items: center;
   gap: 10px;
   padding: 11px 15px;
-  border: 1px solid rgba(237, 233, 254, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 999px;
-  background: rgba(12, 8, 20, 0.54);
-  color: rgba(245, 243, 255, 0.82);
+  background: rgba(9, 11, 9, 0.54);
+  color: rgba(255, 255, 255, 0.82);
   font-size: 11px;
   backdrop-filter: blur(14px);
 }
@@ -869,22 +869,22 @@ body.st-landing {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #a78bfa;
-  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.16);
+  background: #FACC15;
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.16);
 }
 
 .st-hero-index {
   position: absolute;
   top: 28px;
   right: 30px;
-  color: rgba(245, 243, 255, 0.88);
+  color: rgba(255, 255, 255, 0.88);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
 
 .st-hero-index span {
-  color: rgba(245, 243, 255, 0.56);
+  color: rgba(255, 255, 255, 0.56);
   font-size: 9px;
 }
 
@@ -905,8 +905,8 @@ body.st-landing {
 
   .st-hero-shade {
     background:
-      linear-gradient(180deg, rgba(8, 6, 14, 0.24) 0%, rgba(8, 6, 14, 0.72) 32%, rgba(8, 6, 14, 0.96) 74%),
-      linear-gradient(90deg, rgba(8, 6, 14, 0.38), rgba(8, 6, 14, 0.08));
+      linear-gradient(180deg, rgba(9, 11, 9, 0.24) 0%, rgba(9, 11, 9, 0.72) 32%, rgba(9, 11, 9, 0.96) 74%),
+      linear-gradient(90deg, rgba(9, 11, 9, 0.38), rgba(9, 11, 9, 0.08));
   }
 
   .st-hero-image-led .st-hero-copy {
@@ -952,9 +952,9 @@ body.st-landing {
   min-width: 0;
   margin: 0;
   overflow: hidden;
-  border: 1px solid rgba(196, 181, 253, 0.18);
+  border: 1px solid rgba(212, 212, 212, 0.18);
   border-radius: 18px;
-  background: #171123;
+  background: #151A15;
   isolation: isolate;
 }
 .st-photo-card-featured {
@@ -974,7 +974,7 @@ body.st-landing {
   position: absolute;
   z-index: 0;
   inset: 25% 0 0;
-  background: linear-gradient(180deg, transparent 0%, rgba(8, 6, 14, .88) 100%);
+  background: linear-gradient(180deg, transparent 0%, rgba(9, 11, 9, .88) 100%);
   pointer-events: none;
 }
 .st-photo-card figcaption {
@@ -993,7 +993,7 @@ body.st-landing {
   letter-spacing: -.01em;
 }
 .st-photo-card figcaption span {
-  color: rgba(245, 243, 255, .76);
+  color: rgba(255, 255, 255, .76);
   font-size: 12px;
 }
 .st-photo-card:hover img {

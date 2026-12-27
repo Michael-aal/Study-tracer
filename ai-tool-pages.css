@@ -1,18 +1,18 @@
 /* Focused AI learning hub and consistent AI tool page navigation. */
-:root{--ai-bg:#0B0812;--ai-panel:#110D1B;--ai-card:#171123;--ai-raised:#20172F;--ai-purple:#8B5CF6;--ai-lilac:#A78BFA;--ai-border:#302440;--ai-text:#F5F3FF;--ai-muted:#B8AEC9;--ai-subtle:#887D9B}
+:root{--ai-bg:#090B09;--ai-panel:#101410;--ai-card:#151A15;--ai-raised:#1D241D;--ai-purple:#FACC15;--ai-lilac:#FACC15;--ai-border:#293129;--ai-text:#FFFFFF;--ai-muted:#D4D4D4;--ai-subtle:#9CA39C}
 body.ai-hub-page,body.ai-tool-page{background:var(--ai-bg)!important;color:var(--ai-text)}
-.ai-topbar{position:relative;z-index:20;max-width:1180px;height:74px;padding:0 22px;gap:20px;border-color:var(--ai-border);background:rgba(11,8,18,.94)}
+.ai-topbar{position:relative;z-index:20;max-width:1180px;height:74px;padding:0 22px;gap:20px;border-color:var(--ai-border);background:rgba(9, 11, 9,.94)}
 .ai-global-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,2vw,24px);min-width:0}
 .ai-global-nav>a,.ai-global-nav>button,.ai-more-wrap>button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;white-space:nowrap;font-size:12px;color:var(--ai-muted);background:transparent;border:0;text-decoration:none;cursor:pointer}
 .ai-global-nav>a:hover,.ai-global-nav>a.current{color:var(--ai-lilac)}
 .ai-global-nav>button#signout{padding:8px 13px;border:1px solid var(--ai-border);border-radius:10px;background:var(--ai-raised);color:var(--ai-text)}
 .ai-more-wrap{position:relative}
 .ai-more-wrap>button{gap:7px;padding:8px 10px;border:1px solid var(--ai-border);border-radius:10px}
-.ai-more-menu,.ai-mobile-menu,.ai-tools-menu{position:absolute;z-index:50;min-width:210px;padding:7px;border:1px solid var(--ai-border);border-radius:14px;background:#171123;box-shadow:0 18px 50px rgba(0,0,0,.42)}
+.ai-more-menu,.ai-mobile-menu,.ai-tools-menu{position:absolute;z-index:50;min-width:210px;padding:7px;border:1px solid var(--ai-border);border-radius:14px;background:#151A15;box-shadow:0 18px 50px rgba(0,0,0,.42)}
 .ai-more-menu{right:0;top:calc(100% + 9px);display:grid;gap:2px}
 .ai-more-menu[hidden],.ai-mobile-menu[hidden],.ai-tools-menu[hidden]{display:none}
 .ai-more-menu a,.ai-mobile-menu a,.ai-mobile-menu button{display:flex;align-items:center;min-height:40px;padding:9px 11px;border:0;border-radius:9px;background:transparent;color:var(--ai-muted);font-size:12px;text-decoration:none;cursor:pointer}
-.ai-more-menu a:hover,.ai-mobile-menu a:hover,.ai-mobile-menu button:hover{background:rgba(139,92,246,.13);color:var(--ai-text)}
+.ai-more-menu a:hover,.ai-mobile-menu a:hover,.ai-mobile-menu button:hover{background:rgba(250, 204, 21,.13);color:var(--ai-text)}
 .ai-mobile-menu-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--ai-border);border-radius:11px;background:var(--ai-raised);color:var(--ai-text);font-size:19px}
 .ai-mobile-menu{top:calc(100% + 8px);right:12px;left:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;min-width:0}
 .ai-hub-main{max-width:1080px;padding:0 22px;margin:0 auto}
@@ -27,12 +27,12 @@ body.ai-hub-page,body.ai-tool-page{background:var(--ai-bg)!important;color:var(-
 #ai-tools-toggle>span:first-child{display:grid;gap:4px}#ai-tools-toggle strong{font-size:13px}#ai-tools-toggle small{font-size:11px;color:var(--ai-muted)}.dropdown-chevron{color:var(--ai-lilac);font-size:20px}
 .ai-tools-menu{top:calc(100% + 8px);left:0;right:0;display:grid;gap:3px;width:100%}
 .ai-tools-menu>a{display:flex;align-items:center;gap:11px;padding:10px;border-radius:10px;text-decoration:none;color:var(--ai-text)}
-.ai-tools-menu>a:hover{background:rgba(139,92,246,.13)}
-.ai-tool-menu-icon,.ai-tool-card-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(167,139,250,.18);border-radius:11px;background:rgba(139,92,246,.12);color:var(--ai-lilac);font-size:18px}
+.ai-tools-menu>a:hover{background:rgba(250, 204, 21,.13)}
+.ai-tool-menu-icon,.ai-tool-card-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(250, 204, 21,.18);border-radius:11px;background:rgba(250, 204, 21,.12);color:var(--ai-lilac);font-size:18px}
 .ai-tools-menu>a>span:last-child{display:grid;gap:3px}.ai-tools-menu strong{font-size:12px}.ai-tools-menu small{color:var(--ai-muted);font-size:10px}
 .ai-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.ai-tool-card{display:flex;flex-direction:column;align-items:flex-start;min-height:228px;padding:22px;border:1px solid var(--ai-border);border-radius:17px;background:linear-gradient(145deg,#171123,#110D1B);text-decoration:none;color:var(--ai-text);transition:transform .16s ease,border-color .16s ease}
-.ai-tool-card:hover{transform:translateY(-2px);border-color:rgba(167,139,250,.55)}
+.ai-tool-card{display:flex;flex-direction:column;align-items:flex-start;min-height:228px;padding:22px;border:1px solid var(--ai-border);border-radius:17px;background:linear-gradient(145deg,#151A15,#101410);text-decoration:none;color:var(--ai-text);transition:transform .16s ease,border-color .16s ease}
+.ai-tool-card:hover{transform:translateY(-2px);border-color:rgba(250, 204, 21,.55)}
 .ai-tool-card-label{margin-top:20px;color:var(--ai-lilac);font-size:9px;font-weight:800;letter-spacing:.15em}
 .ai-tool-card h2{margin:7px 0;font-size:20px;letter-spacing:-.03em}.ai-tool-card p{margin:0;color:var(--ai-muted);font-size:12px;line-height:1.7}
 .ai-tool-card-link{display:flex;gap:7px;align-items:center;margin-top:auto;padding-top:18px;color:var(--ai-lilac);font-size:12px;font-weight:750}
@@ -56,17 +56,17 @@ body.ai-tool-page .panel-heading h2{color:var(--ai-text)}
 @media(prefers-reduced-motion:reduce){.ai-tool-card{transition:none}.ai-tool-card:hover{transform:none}}
 
 /* Icon-only return affordance on focused AI tool pages. */
-.ai-tool-page-hero .back-link{display:inline-grid;place-items:center;width:42px;height:42px;margin:0 0 2px;padding:0;border:1px solid rgba(167,139,250,.22);border-radius:13px;background:linear-gradient(145deg,#8B5CF6,#6D28D9);color:#fff!important;box-shadow:0 7px 20px rgba(109,40,217,.18);font-size:0}
+.ai-tool-page-hero .back-link{display:inline-grid;place-items:center;width:42px;height:42px;margin:0 0 2px;padding:0;border:1px solid rgba(250, 204, 21,.22);border-radius:13px;background:linear-gradient(145deg,#FACC15,#FACC15);color:#fff!important;box-shadow:0 7px 20px rgba(250, 204, 21,.18);font-size:0}
 .ai-tool-page-hero .back-link svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ai-tool-page-hero .back-link:hover{transform:translateX(-2px);color:#fff}
 
 
 /* Conversational tutor messages and recommended video action. */
-.tutor-message{padding:16px 17px;margin:0 0 14px;border:1px solid rgba(167,139,250,.18);border-radius:16px;background:rgba(30,23,44,.72)}
-.tutor-message-student{margin-left:clamp(0px,7vw,72px);background:rgba(109,40,217,.14);border-color:rgba(167,139,250,.28)}
-.tutor-message-label{margin:0 0 9px;color:#b9a3ff;font-size:10px;font-weight:800;letter-spacing:.13em}
+.tutor-message{padding:16px 17px;margin:0 0 14px;border:1px solid rgba(250, 204, 21,.18);border-radius:16px;background:rgba(9, 11, 9,.72)}
+.tutor-message-student{margin-left:clamp(0px,7vw,72px);background:rgba(250, 204, 21,.14);border-color:rgba(250, 204, 21,.28)}
+.tutor-message-label{margin:0 0 9px;color:#16A34A;font-size:10px;font-weight:800;letter-spacing:.13em}
 .tutor-message-body>*:first-child{margin-top:0}.tutor-message-body>*:last-child{margin-bottom:0}.tutor-message-body p{line-height:1.7}.tutor-message-body ul,.tutor-message-body ol{padding-left:22px;line-height:1.7}
-.tutor-video-link{display:inline-flex;align-items:center;gap:8px;margin-top:13px;padding:11px 14px;border:1px solid rgba(167,139,250,.32);border-radius:12px;color:#fff;background:linear-gradient(135deg,#6d28d9,#8b5cf6);font-weight:700;text-decoration:none}
+.tutor-video-link{display:inline-flex;align-items:center;gap:8px;margin-top:13px;padding:11px 14px;border:1px solid rgba(250, 204, 21,.32);border-radius:12px;color:#fff;background:linear-gradient(135deg,#FACC15,#FACC15);font-weight:700;text-decoration:none}
 .tutor-video-link:hover{filter:brightness(1.1)}
 
  

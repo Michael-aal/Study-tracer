@@ -1,5 +1,5 @@
-/* Study Tracer — Admin Console (Dark Mode Only)
-   Built on site-design-system.css tokens: #0B0812 / #110D1B / #171123 / #8B5CF6 / #A78BFA */
+/* Academic Tracker — Admin Console (Dark Mode Only)
+   Built on site-design-system.css tokens: #090B09 / #101410 / #151A15 / #FACC15 / #FACC15 */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -11,12 +11,12 @@
   --ad-danger: #f87171;
   --ad-danger-bg: rgba(248, 113, 113, 0.12);
   --ad-danger-border: rgba(248, 113, 113, 0.30);
-  --ad-warn: #fbbf24;
-  --ad-warn-bg: rgba(251, 191, 36, 0.12);
-  --ad-warn-border: rgba(251, 191, 36, 0.30);
-  --ad-violet-bg: rgba(139, 92, 246, 0.14);
-  --ad-violet-border: rgba(167, 139, 250, 0.34);
-  --ad-neutral-bg: rgba(184, 173, 201, 0.08);
+  --ad-warn: #FACC15;
+  --ad-warn-bg: rgba(250, 204, 21, 0.12);
+  --ad-warn-border: rgba(250, 204, 21, 0.30);
+  --ad-violet-bg: rgba(250, 204, 21, 0.14);
+  --ad-violet-border: rgba(250, 204, 21, 0.34);
+  --ad-neutral-bg: rgba(41, 49, 41, 0.08);
   --ad-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -32,8 +32,8 @@ html, body {
 
 body.admin-console {
   background-image:
-    radial-gradient(ellipse 65% 42% at 88% -8%, rgba(139, 92, 246, 0.12), transparent 68%),
-    radial-gradient(ellipse 40% 34% at 0% 100%, rgba(109, 40, 217, 0.06), transparent 70%);
+    radial-gradient(ellipse 65% 42% at 88% -8%, rgba(250, 204, 21, 0.12), transparent 68%),
+    radial-gradient(ellipse 40% 34% at 0% 100%, rgba(250, 204, 21, 0.06), transparent 70%);
 }
 
 button, input, select, textarea {
@@ -239,7 +239,7 @@ button, input, select, textarea {
 
 .ad-nav-item.is-active {
   color: var(--st-text);
-  background: linear-gradient(90deg, rgba(139, 92, 246, 0.20), rgba(139, 92, 246, 0.08));
+  background: linear-gradient(90deg, rgba(250, 204, 21, 0.20), rgba(250, 204, 21, 0.08));
   border-color: var(--ad-violet-border);
   font-weight: 600;
 }
@@ -374,7 +374,7 @@ button, input, select, textarea {
   justify-content: space-between;
   gap: 16px;
   padding: 10px clamp(16px, 3vw, 32px);
-  background: rgba(11, 8, 18, 0.88);
+  background: rgba(9, 11, 9, 0.88);
   border-bottom: 1px solid var(--st-border-hairline);
   backdrop-filter: blur(12px);
 }
@@ -457,7 +457,7 @@ button, input, select, textarea {
 .ad-banner.is-success {
   border-color: var(--ad-violet-border);
   background: var(--ad-violet-bg);
-  color: #ede9fe;
+  color: #16A34A;
 }
 
 .ad-banner[hidden] {
@@ -594,7 +594,7 @@ button, input, select, textarea {
 .ad-textarea:focus {
   outline: none;
   border-color: var(--st-accent-soft);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.16);
 }
 
 .ad-textarea {
@@ -640,7 +640,7 @@ button, input, select, textarea {
 
 .ad-btn-primary {
   background: linear-gradient(135deg, var(--st-accent), var(--st-accent-deep));
-  border-color: rgba(167, 139, 250, 0.36);
+  border-color: rgba(250, 204, 21, 0.36);
   color: #fff;
 }
 
@@ -724,7 +724,7 @@ button, input, select, textarea {
 .ad-badge.is-published,
 .ad-badge.is-approved {
   background: var(--ad-violet-bg);
-  color: #ddd6fe;
+  color: #D4D4D4;
   border-color: var(--ad-violet-border);
 }
 
@@ -738,7 +738,7 @@ button, input, select, textarea {
 .ad-badge.is-pending,
 .ad-badge.is-maintenance {
   background: var(--ad-warn-bg);
-  color: #fde68a;
+  color: #FACC15;
   border-color: var(--ad-warn-border);
 }
 
@@ -771,7 +771,7 @@ button, input, select, textarea {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--st-text-muted);
-  background: rgba(23, 17, 35, 0.72);
+  background: rgba(9, 11, 9, 0.72);
   border-bottom: 1px solid var(--st-border-hairline);
   white-space: nowrap;
 }
@@ -791,7 +791,7 @@ button, input, select, textarea {
 }
 
 .ad-table tbody tr:hover {
-  background: rgba(139, 92, 246, 0.04);
+  background: rgba(250, 204, 21, 0.04);
 }
 
 .ad-cell-main {
@@ -898,7 +898,7 @@ button, input, select, textarea {
 }
 
 .ad-bar-fill.is-muted {
-  background: #6e6383;
+  background: #FACC15;
 }
 
 /* Timeline / Audit feed */
@@ -1071,7 +1071,7 @@ button, input, select, textarea {
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(5, 3, 10, 0.78);
+  background: rgba(9, 11, 9, 0.78);
   backdrop-filter: blur(4px);
 }
 
@@ -1130,7 +1130,7 @@ button, input, select, textarea {
   position: fixed;
   inset: 0;
   z-index: 35;
-  background: rgba(5, 3, 10, 0.72);
+  background: rgba(9, 11, 9, 0.72);
 }
 
 .ad-scrim.is-open {

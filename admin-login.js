@@ -30,7 +30,7 @@
       localStorage.setItem("academic-tracker-user",JSON.stringify(data.user));
       password.value="";
       location.replace("admin-dashboard.html");
-    }catch(err){error.textContent=err instanceof TypeError?"Could not reach the Study Tracer API. Check your connection.":err.message;}
+    }catch(err){error.textContent=err instanceof TypeError?"Could not reach the Academic Tracker API. Check your connection.":err.message;}
     finally{submit.disabled=false;submit.querySelector("span").textContent="Sign in to Admin Console";}
   });
 })();
