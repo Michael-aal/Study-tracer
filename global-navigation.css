@@ -616,3 +616,22 @@ html[data-theme="dark"] body :is(a,button,[role="button"],input[type="button"],i
   color: #c4b5fd !important;
   -webkit-text-fill-color: #c4b5fd !important;
 }
+
+/* Student dashboard parity: use the same generated sidebar shell as tool pages.
+   The legacy dashboard sidebar stays inert for compatibility, but no longer
+   controls layout or competes with the shared navigation. */
+body.at-has-generated-sidebar .app-shell {
+  display: block !important;
+  min-height: 100vh;
+}
+body.at-has-generated-sidebar .app-shell > .main {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+@media (max-width: 1199px) {
+  body.at-has-generated-sidebar .app-shell > .main {
+    width: auto !important;
+    margin: 0 !important;
+  }
+}
