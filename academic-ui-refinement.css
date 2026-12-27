@@ -67,7 +67,14 @@ html[data-theme="dark"] body :is(.card, .panel, .auth-card, .auth-side, .uni-car
   .quiz-loading-card, .quiz-result-stat, .quiz-review-card, .ai-tool-card,
   .tutor-side-card, .tutor-composer-panel, .tutor-welcome, .account-data-panel,
   .planner-sessions-card, .planner-form-card, .admin-card, .admin-panel, .admin-auth-card,
-  .ad-panel, .ad-kpi, .ad-modal) {
+  .ad-panel, .ad-kpi, .ad-modal, .at-chart-card, .content-card, .current-topic-card,
+  .dashboard-feature-card, .dashboard-snapshot-card, .dashboard-streak-card,
+  .dashboard-video-card, .english-activity-card, .english-word-card, .faq-card,
+  .form-card, .hero-card, .level-progress-card, .list-card, .notification-admin-card,
+  .people-card, .profile-info-card, .quiz-result-card, .result-card, .section-card,
+  .settings-card, .story-card, .study-planner-card, .table-card, .tutor-tip-card,
+  .uni-chart-card, .uni-result-card, .uni-stat, .why-card, .st-feature-card,
+  .st-preview-card, .uni-course-row) {
   color: var(--st-text) !important;
   background-color: var(--st-raised) !important;
   border-color: var(--st-border) !important;
@@ -89,7 +96,14 @@ html[data-theme="dark"] body :is(.card, .panel, .auth-card, .auth-side, .uni-car
   .quiz-loading-card, .quiz-result-stat, .quiz-review-card, .ai-tool-card,
   .tutor-side-card, .tutor-composer-panel, .tutor-welcome, .account-data-panel,
   .planner-sessions-card, .planner-form-card, .admin-card, .admin-panel, .admin-auth-card,
-  .ad-panel, .ad-kpi, .ad-modal, .dashboard-feature-card, .dashboard-video-card):hover {
+  .ad-panel, .ad-kpi, .ad-modal, .at-chart-card, .content-card, .current-topic-card,
+  .dashboard-feature-card, .dashboard-snapshot-card, .dashboard-streak-card,
+  .dashboard-video-card, .english-activity-card, .english-word-card, .faq-card,
+  .form-card, .hero-card, .level-progress-card, .list-card, .notification-admin-card,
+  .people-card, .profile-info-card, .quiz-result-card, .result-card, .section-card,
+  .settings-card, .story-card, .study-planner-card, .table-card, .tutor-tip-card,
+  .uni-chart-card, .uni-result-card, .uni-stat, .why-card, .st-feature-card,
+  .st-photo-card, .st-preview-card, .uni-course-row):hover {
   border-color: rgba(var(--st-accent-rgb), .52) !important;
 }
 body :is(.card, .panel, .uni-card, .tool-card, .resource-card, .support-card,
