@@ -74,10 +74,11 @@ html[data-theme="dark"] body :is(.card, .panel, .auth-card, .auth-side, .uni-car
   .people-card, .profile-info-card, .quiz-result-card, .result-card, .section-card,
   .settings-card, .story-card, .study-planner-card, .table-card, .tutor-tip-card,
   .uni-chart-card, .uni-result-card, .uni-stat, .why-card, .st-feature-card,
-  .st-preview-card, .uni-course-row) {
+  .st-preview-card, .uni-course-row, .notice-card, .popover-card, .popup-card,
+  .quiz-error-card, .st-photo-card) {
   color: var(--st-text) !important;
   background-color: var(--st-raised) !important;
-  border-color: var(--st-border) !important;
+  border-color: rgba(var(--st-accent-rgb), .38) !important;
   border-radius: var(--st-radius-lg) !important;
   box-shadow: 0 14px 36px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(212, 212, 212, .035);
 }
@@ -103,8 +104,9 @@ html[data-theme="dark"] body :is(.card, .panel, .auth-card, .auth-side, .uni-car
   .people-card, .profile-info-card, .quiz-result-card, .result-card, .section-card,
   .settings-card, .story-card, .study-planner-card, .table-card, .tutor-tip-card,
   .uni-chart-card, .uni-result-card, .uni-stat, .why-card, .st-feature-card,
-  .st-photo-card, .st-preview-card, .uni-course-row):hover {
-  border-color: rgba(var(--st-accent-rgb), .52) !important;
+  .st-preview-card, .uni-course-row, .notice-card, .popover-card, .popup-card,
+  .quiz-error-card, .st-photo-card):hover {
+  border-color: rgba(var(--st-accent-rgb), .72) !important;
 }
 body :is(.card, .panel, .uni-card, .tool-card, .resource-card, .support-card,
   .profile-card, .task-picker, .chart-card, .question-card, .quiz-card, .note-card,
