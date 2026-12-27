@@ -612,7 +612,7 @@ body.at-app-sidebar-open{overflow:hidden}
 
 /* Site-wide hover rule: use the Academic Tracker lavender accent, never white hover text.
    Primary gradient actions retain their designed foreground for contrast. */
-html[data-theme="dark"] body :is(a,button,[role="button"],input[type="button"],input[type="submit"]):hover:not(.button-primary):not(.primary):not(.submit-button):not(.cta-button):not(.quiz-submit):not(.quiz-finish):not([disabled]) {
+html[data-theme="dark"] body :is(a,button,[role="button"],input[type="button"],input[type="submit"]):hover:not(.button-primary):not(.primary):not(.submit-button):not(.cta-button):not(.quiz-submit):not(.quiz-finish):not(.at-notes-launcher):not([disabled]) {
   color: var(--st-accent) !important;
   -webkit-text-fill-color: var(--st-accent) !important;
 }

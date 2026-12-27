@@ -214,8 +214,8 @@ html[data-theme="dark"] #at-nav-menu #at-nav-install-app:focus-visible {
   }
 }
 html[data-theme="dark"] .at-notes-launcher {
-  color: var(--st-text) !important;
-  -webkit-text-fill-color: var(--st-text) !important;
+  color: var(--st-text-on-brand) !important;
+  -webkit-text-fill-color: var(--st-text-on-brand) !important;
   background: linear-gradient(135deg,var(--st-accent),var(--st-accent)) !important;
   background-color: var(--st-accent) !important;
   border-color: var(--st-accent) !important;

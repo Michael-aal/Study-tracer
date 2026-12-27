@@ -184,7 +184,7 @@ html[data-theme="dark"] :is(
   -webkit-text-fill-color: var(--st-interactive) !important;
 }
 
-/* Explicit branded primary actions: purple background + white foreground. */
+/* Explicit branded primary actions: yellow background + dark readable foreground. */
 html[data-theme="dark"] :is(
   .button,.btn,.button-primary,.button.primary,.primary,.submit-button,
   .cta-button,.btn-primary,.button-small,.notes-create-btn,.notes-save-btn,
@@ -193,8 +193,8 @@ html[data-theme="dark"] :is(
   .tutor-composer-bottom button,.submit-row button,.quiz-submit,.quiz-finish,
   .focus-controls .button,.planner-apply,.planner-save,.planner-submit
 ) {
-  color: var(--st-text) !important;
-  -webkit-text-fill-color: var(--st-text) !important;
+  color: var(--st-text-on-brand) !important;
+  -webkit-text-fill-color: var(--st-text-on-brand) !important;
   background: linear-gradient(135deg,var(--st-accent),var(--st-accent)) !important;
   background-color: var(--st-accent) !important;
   border-color: var(--st-accent) !important;

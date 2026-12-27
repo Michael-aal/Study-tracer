@@ -30,22 +30,22 @@ html[data-theme="dark"] .at-notes-drawer{--at-notes-bg:rgba(var(--st-bg-rgb), .8
    Explicit theme selectors prevent generic button rules from turning it white. */
 html[data-theme="dark"] button.at-notes-launcher,
 html[data-theme="dark"] .at-notes-launcher {
-  color: var(--st-text) !important;
+  color: var(--st-text-on-brand) !important;
   background: linear-gradient(135deg,var(--st-accent),var(--st-accent)) !important;
   background-color: var(--st-accent) !important;
   background-image: linear-gradient(135deg,var(--st-accent),var(--st-accent)) !important;
   border: 1px solid var(--st-accent) !important;
-  -webkit-text-fill-color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text-on-brand) !important;
 }
 html[data-theme="dark"] button.at-notes-launcher:hover,
 html[data-theme="dark"] button.at-notes-launcher:focus-visible{
-  color: var(--st-text) !important;
+  color: var(--st-text-on-brand) !important;
   background: linear-gradient(135deg,var(--st-accent),var(--st-accent)) !important;
   background-color: var(--st-accent) !important;
   border-color: var(--st-accent) !important;
 }
 .at-notes-launcher svg {
-  stroke: var(--st-text) !important;
+  stroke: var(--st-text-on-brand) !important;
 }
 
 /* Movable Quick Notes launcher: pointer-drag on touch and desktop, keyboard focus remains visible. */
