@@ -36,7 +36,7 @@
   max-width:none;
   object-fit:cover;
   object-position:center;
-  filter:brightness(.43) saturate(.78) blur(1px);
+  filter:brightness(.66) saturate(.88) blur(.5px);
   transform:scale(1.025);
   opacity:0;
   transition:opacity .7s ease;
@@ -47,8 +47,8 @@
   z-index:1;
   inset:0;
   background:
-    linear-gradient(90deg,rgba(var(--st-bg-rgb), .88) 0%,rgba(var(--st-bg-rgb), .76) 48%,rgba(var(--st-bg-rgb), .62) 100%),
-    linear-gradient(0deg,rgba(var(--st-bg-rgb), .72),rgba(var(--st-bg-rgb), .34));
+    linear-gradient(90deg,rgba(var(--st-bg-rgb), .68) 0%,rgba(var(--st-bg-rgb), .52) 48%,rgba(var(--st-bg-rgb), .42) 100%),
+    linear-gradient(0deg,rgba(var(--st-bg-rgb), .5),rgba(var(--st-bg-rgb), .24));
 }
 .tool-video-hero h1,
 .tool-video-hero h2,
@@ -89,11 +89,11 @@
 }
 @media(max-width:640px){
   .tool-video-hero{min-height:190px;border-radius:16px}
-  .tool-video-media video{filter:brightness(.38) saturate(.72) blur(1px)}
+  .tool-video-media video{filter:brightness(.58) saturate(.84) blur(.5px)}
   .tool-video-scrim{
     background:
-      linear-gradient(90deg,rgba(var(--st-bg-rgb), .9),rgba(var(--st-bg-rgb), .76)),
-      linear-gradient(0deg,rgba(var(--st-bg-rgb), .72),rgba(var(--st-bg-rgb), .38));
+      linear-gradient(90deg,rgba(var(--st-bg-rgb), .72),rgba(var(--st-bg-rgb), .56)),
+      linear-gradient(0deg,rgba(var(--st-bg-rgb), .56),rgba(var(--st-bg-rgb), .28));
   }
   .tool-video-hero .tool-video-purpose{font-size:9px!important;padding:6px 9px;white-space:normal}
 }
