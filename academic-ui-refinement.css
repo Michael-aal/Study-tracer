@@ -52,7 +52,7 @@ body :is(.muted, .caption, .meta, .timestamp, .stat-label, .notice, .description
   color: var(--st-text-secondary);
 }
 
-/* Keep cards distinct from the page canvas and use the same restrained edge. */
+/* Keep cards visibly above the page canvas with a quiet, consistent edge. */
 html[data-theme="dark"] body :is(.card, .panel, .auth-card, .auth-side, .uni-card, .tool-card, .resource-card,
   .support-card, .profile-card, .task-picker, .chat-card, .calculator-card, .feature-card,
   .step-card, .faq-item, .testimonial-card, .stat-card, .cta-panel, .chart-card,
@@ -69,10 +69,28 @@ html[data-theme="dark"] body :is(.card, .panel, .auth-card, .auth-side, .uni-car
   .planner-sessions-card, .planner-form-card, .admin-card, .admin-panel, .admin-auth-card,
   .ad-panel, .ad-kpi, .ad-modal) {
   color: var(--st-text) !important;
-  background-color: var(--st-surface) !important;
+  background-color: var(--st-raised) !important;
   border-color: var(--st-border) !important;
   border-radius: var(--st-radius-lg) !important;
-  box-shadow: 0 12px 34px rgba(0, 0, 0, .14);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(212, 212, 212, .035);
+}
+/* Card hover edges share one brand response across dashboards and learning tools. */
+html[data-theme="dark"] body :is(.card, .panel, .auth-card, .auth-side, .uni-card, .tool-card, .resource-card,
+  .support-card, .profile-card, .task-picker, .chat-card, .calculator-card, .feature-card,
+  .step-card, .faq-item, .testimonial-card, .stat-card, .cta-panel, .chart-card,
+  .question-card, .quiz-card, .note-card, .planner-card, .summary-card, .flashcard,
+  .chat-container, .tutor-workspace, .modal-content, .result-panel, .tutor-chat-panel,
+  .profile-hero, .workspace-card, .report-card, .subject-card, .score-card, .study-card,
+  .tool-panel, .learning-card, .video-card, .memory-card, .university-card, .track-card,
+  .focus-panel, .focus-setup-card, .focus-reset-card, .notes-library, .notes-editor-panel,
+  .mm-panel, .mm-stat, .mm-empty, .mm-flashcard, .mm-library-card, .ev-search-panel,
+  .ev-player-panel, .ev-list-panel, .ev-other-sources, .ev-library-panel, .ev-video-card,
+  .ev-saved-card, .quiz-question-card, .quiz-overview-row, .quiz-finish-panel,
+  .quiz-loading-card, .quiz-result-stat, .quiz-review-card, .ai-tool-card,
+  .tutor-side-card, .tutor-composer-panel, .tutor-welcome, .account-data-panel,
+  .planner-sessions-card, .planner-form-card, .admin-card, .admin-panel, .admin-auth-card,
+  .ad-panel, .ad-kpi, .ad-modal, .dashboard-feature-card, .dashboard-video-card):hover {
+  border-color: rgba(var(--st-accent-rgb), .52) !important;
 }
 body :is(.card, .panel, .uni-card, .tool-card, .resource-card, .support-card,
   .profile-card, .task-picker, .chart-card, .question-card, .quiz-card, .note-card,
