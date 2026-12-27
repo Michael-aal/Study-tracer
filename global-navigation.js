@@ -433,7 +433,7 @@
     const brand = document.createElement('a');
     brand.className = 'at-app-sidebar-brand';
     brand.href = file.startsWith('admin-') ? 'admin-dashboard.html' : (isHigherTrack ? 'university-dashboard.html' : 'dashboard.html');
-    brand.innerHTML = '<span class="at-nav-brand-mark">S</span><span>Study <b>Tracer</b></span>';
+    brand.innerHTML = '<span class="at-nav-brand-mark">A</span><span>Academic <b>Tracker</b></span>';
     const footer = document.createElement('div');
     footer.className = 'at-app-sidebar-footer';
     footer.innerHTML = '<a href="profile.html">' + icon('user') + '<span>Profile &amp; settings</span></a><a href="index.html">' + icon('home') + '<span>Website home</span></a>';

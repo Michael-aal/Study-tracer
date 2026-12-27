@@ -1,5 +1,5 @@
 /* Academic Tracker — Admin Console (Dark Mode Only)
-   Built on site-design-system.css tokens: #090B09 / #101410 / #151A15 / #FACC15 / #FACC15 */
+   Built on site-design-system.css tokens: var(--st-bg) / var(--st-surface) / var(--st-raised) / var(--st-accent) / var(--st-accent) */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -11,12 +11,12 @@
   --ad-danger: #f87171;
   --ad-danger-bg: rgba(248, 113, 113, 0.12);
   --ad-danger-border: rgba(248, 113, 113, 0.30);
-  --ad-warn: #FACC15;
-  --ad-warn-bg: rgba(250, 204, 21, 0.12);
-  --ad-warn-border: rgba(250, 204, 21, 0.30);
-  --ad-violet-bg: rgba(250, 204, 21, 0.14);
-  --ad-violet-border: rgba(250, 204, 21, 0.34);
-  --ad-neutral-bg: rgba(41, 49, 41, 0.08);
+  --ad-warn: var(--st-accent);
+  --ad-warn-bg: rgba(var(--st-accent-rgb), 0.12);
+  --ad-warn-border: rgba(var(--st-accent-rgb), 0.30);
+  --ad-violet-bg: rgba(var(--st-accent-rgb), 0.14);
+  --ad-violet-border: rgba(var(--st-accent-rgb), 0.34);
+  --ad-neutral-bg: rgba(var(--st-border-rgb), 0.08);
   --ad-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -32,8 +32,8 @@ html, body {
 
 body.admin-console {
   background-image:
-    radial-gradient(ellipse 65% 42% at 88% -8%, rgba(250, 204, 21, 0.12), transparent 68%),
-    radial-gradient(ellipse 40% 34% at 0% 100%, rgba(250, 204, 21, 0.06), transparent 70%);
+    radial-gradient(ellipse 65% 42% at 88% -8%, rgba(var(--st-accent-rgb), 0.12), transparent 68%),
+    radial-gradient(ellipse 40% 34% at 0% 100%, rgba(var(--st-accent-rgb), 0.06), transparent 70%);
 }
 
 button, input, select, textarea {
@@ -239,7 +239,7 @@ button, input, select, textarea {
 
 .ad-nav-item.is-active {
   color: var(--st-text);
-  background: linear-gradient(90deg, rgba(250, 204, 21, 0.20), rgba(250, 204, 21, 0.08));
+  background: linear-gradient(90deg, rgba(var(--st-accent-rgb), 0.20), rgba(var(--st-accent-rgb), 0.08));
   border-color: var(--ad-violet-border);
   font-weight: 600;
 }
@@ -374,7 +374,7 @@ button, input, select, textarea {
   justify-content: space-between;
   gap: 16px;
   padding: 10px clamp(16px, 3vw, 32px);
-  background: rgba(9, 11, 9, 0.88);
+  background: rgba(var(--st-bg-rgb), 0.88);
   border-bottom: 1px solid var(--st-border-hairline);
   backdrop-filter: blur(12px);
 }
@@ -457,7 +457,7 @@ button, input, select, textarea {
 .ad-banner.is-success {
   border-color: var(--ad-violet-border);
   background: var(--ad-violet-bg);
-  color: #16A34A;
+  color: var(--st-green);
 }
 
 .ad-banner[hidden] {
@@ -594,7 +594,7 @@ button, input, select, textarea {
 .ad-textarea:focus {
   outline: none;
   border-color: var(--st-accent-soft);
-  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.16);
+  box-shadow: 0 0 0 3px rgba(var(--st-accent-rgb), 0.16);
 }
 
 .ad-textarea {
@@ -640,8 +640,8 @@ button, input, select, textarea {
 
 .ad-btn-primary {
   background: linear-gradient(135deg, var(--st-accent), var(--st-accent-deep));
-  border-color: rgba(250, 204, 21, 0.36);
-  color: #fff;
+  border-color: rgba(var(--st-accent-rgb), 0.36);
+  color: var(--st-text-on-brand);
 }
 
 .ad-btn-primary:hover:not(:disabled) {
@@ -701,7 +701,7 @@ button, input, select, textarea {
 
 .ad-segment.is-active {
   background: var(--st-accent);
-  color: #fff;
+  color: var(--st-text-on-brand);
 }
 
 /* Badges */
@@ -724,7 +724,7 @@ button, input, select, textarea {
 .ad-badge.is-published,
 .ad-badge.is-approved {
   background: var(--ad-violet-bg);
-  color: #D4D4D4;
+  color: var(--st-text-secondary);
   border-color: var(--ad-violet-border);
 }
 
@@ -738,7 +738,7 @@ button, input, select, textarea {
 .ad-badge.is-pending,
 .ad-badge.is-maintenance {
   background: var(--ad-warn-bg);
-  color: #FACC15;
+  color: var(--st-accent);
   border-color: var(--ad-warn-border);
 }
 
@@ -771,7 +771,7 @@ button, input, select, textarea {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--st-text-muted);
-  background: rgba(9, 11, 9, 0.72);
+  background: rgba(var(--st-bg-rgb), 0.72);
   border-bottom: 1px solid var(--st-border-hairline);
   white-space: nowrap;
 }
@@ -791,7 +791,7 @@ button, input, select, textarea {
 }
 
 .ad-table tbody tr:hover {
-  background: rgba(250, 204, 21, 0.04);
+  background: rgba(var(--st-accent-rgb), 0.04);
 }
 
 .ad-cell-main {
@@ -898,7 +898,7 @@ button, input, select, textarea {
 }
 
 .ad-bar-fill.is-muted {
-  background: #FACC15;
+  background: var(--st-accent);
 }
 
 /* Timeline / Audit feed */
@@ -1071,7 +1071,7 @@ button, input, select, textarea {
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(9, 11, 9, 0.78);
+  background: rgba(var(--st-bg-rgb), 0.78);
   backdrop-filter: blur(4px);
 }
 
@@ -1130,7 +1130,7 @@ button, input, select, textarea {
   position: fixed;
   inset: 0;
   z-index: 35;
-  background: rgba(9, 11, 9, 0.72);
+  background: rgba(var(--st-bg-rgb), 0.72);
 }
 
 .ad-scrim.is-open {

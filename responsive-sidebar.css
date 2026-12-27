@@ -20,12 +20,12 @@
 .dashboard-sidebar-scrim{display:none}
 @media(max-width:1199px){
   .app-shell{display:block;min-height:100vh}
-  #student-sidebar{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);height:100vh;height:100dvh;z-index:60;display:flex;flex-direction:column;gap:18px;padding:22px 14px 18px;overflow:hidden;transform:translateX(-105%);transition:transform .22s ease;background:#090B09;border-right:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+  #student-sidebar{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);height:100vh;height:100dvh;z-index:60;display:flex;flex-direction:column;gap:18px;padding:22px 14px 18px;overflow:hidden;transform:translateX(-105%);transition:transform .22s ease;background:var(--st-bg);border-right:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.5)}
   #student-sidebar.is-drawer-open{transform:translateX(0)}
   #student-sidebar .side-nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
   #student-sidebar .sidebar-note{flex:0 0 auto;margin-top:0}
   .dashboard-sidebar-toggle{display:grid;flex:0 0 42px}
-  .dashboard-sidebar-scrim{position:fixed;inset:0;z-index:55;border:0;background:rgba(9, 11, 9,.72);backdrop-filter:blur(3px)}
+  .dashboard-sidebar-scrim{position:fixed;inset:0;z-index:55;border:0;background:rgba(var(--st-bg-rgb), .72);backdrop-filter:blur(3px)}
   .dashboard-sidebar-scrim.is-visible{display:block}
   .app-shell.is-sidebar-collapsed #student-sidebar .brand>span:last-child,
   .app-shell.is-sidebar-collapsed #student-sidebar .nav-link>span,
@@ -37,7 +37,7 @@
 /* Shared dashboard sidebar behaviour */
 :root{--uni-sidebar-expanded:245px;--uni-sidebar-collapsed:76px}
 .uni-heading-group{display:flex;align-items:center;gap:14px;min-width:0}
-.uni-sidebar-toggle{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid var(--uni-line);border-radius:12px;background:#151A15;color:#D4D4D4;cursor:pointer}
+.uni-sidebar-toggle{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid var(--uni-line);border-radius:12px;background:var(--st-raised);color:var(--st-text-secondary);cursor:pointer}
 .uni-sidebar-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .uni-sidebar-scrim{display:none}
 @media(min-width:1200px){
@@ -62,7 +62,7 @@
  #uni-sidebar.is-drawer-open{transform:translateX(0)}
  #uni-sidebar .uni-nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
  #uni-sidebar .uni-sidebar-note{flex:0 0 auto}
- .uni-sidebar-scrim{position:fixed;inset:0;z-index:55;border:0;background:rgba(9, 11, 9,.72);backdrop-filter:blur(3px)}
+ .uni-sidebar-scrim{position:fixed;inset:0;z-index:55;border:0;background:rgba(var(--st-bg-rgb), .72);backdrop-filter:blur(3px)}
  .uni-sidebar-scrim.is-visible{display:block}
  .uni-main{margin:0}
 }
@@ -71,9 +71,9 @@
 
 #uni-sidebar .uni-nav a,
 #uni-sidebar .uni-nav button{display:flex;align-items:center;gap:11px;min-height:43px}
-#uni-sidebar .uni-nav-icon{display:grid;place-items:center;width:19px;height:19px;flex:0 0 19px;color:#FACC15}
+#uni-sidebar .uni-nav-icon{display:grid;place-items:center;width:19px;height:19px;flex:0 0 19px;color:var(--st-accent)}
 #uni-sidebar .uni-nav-icon svg{display:block;width:19px;height:19px}
-#uni-sidebar .uni-nav .uni-nav-active .uni-nav-icon{color:#D4D4D4}
+#uni-sidebar .uni-nav .uni-nav-active .uni-nav-icon{color:var(--st-text-secondary)}
 @media(min-width:1200px){
  .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a,
  .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav button{font-size:0;gap:0}
@@ -109,20 +109,20 @@ body.dashboard-drawer-open{overflow:hidden}
   #dashboard-sidebar-toggle,
   #uni-sidebar-toggle{
     display:grid!important;place-items:center;flex:0 0 36px;width:36px;height:36px;
-    padding:0;border:1px solid rgba(250, 204, 21,.22);border-radius:10px;
-    background:rgba(250, 204, 21,.09);color:#FACC15;
+    padding:0;border:1px solid rgba(var(--st-accent-rgb), .22);border-radius:10px;
+    background:rgba(var(--st-accent-rgb), .09);color:var(--st-accent);
     box-shadow:none;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
   }
   #dashboard-sidebar-toggle:hover,
-  #uni-sidebar-toggle:hover{background:rgba(250, 204, 21,.18);border-color:rgba(250, 204, 21,.55);color:#fff}
+  #uni-sidebar-toggle:hover{background:rgba(var(--st-accent-rgb), .18);border-color:rgba(var(--st-accent-rgb), .55);color:#fff}
   #dashboard-sidebar-toggle:focus-visible,
-  #uni-sidebar-toggle:focus-visible{outline:2px solid #FACC15;outline-offset:3px;box-shadow:0 0 0 4px rgba(250, 204, 21,.16)}
+  #uni-sidebar-toggle:focus-visible{outline:2px solid var(--st-accent);outline-offset:3px;box-shadow:0 0 0 4px rgba(var(--st-accent-rgb), .16)}
   #dashboard-sidebar-toggle svg,
   #uni-sidebar-toggle svg{width:17px;height:17px}
 }
 @media (max-width:1199px){
   #dashboard-sidebar-toggle:focus-visible,
-  #uni-sidebar-toggle:focus-visible{outline:2px solid #FACC15;outline-offset:3px}
+  #uni-sidebar-toggle:focus-visible{outline:2px solid var(--st-accent);outline-offset:3px}
 }
 
 /* Slim, low-contrast scrollbars keep navigation visually quiet. */
@@ -130,7 +130,7 @@ body.dashboard-drawer-open{overflow:hidden}
 #uni-sidebar .uni-nav,
 #ad-sidebar .ad-nav{
   scrollbar-width:thin;
-  scrollbar-color:rgba(250, 204, 21,.28) transparent;
+  scrollbar-color:rgba(var(--st-accent-rgb), .28) transparent;
   scrollbar-gutter:stable;
 }
 #student-sidebar .side-nav::-webkit-scrollbar,
@@ -141,69 +141,69 @@ body.dashboard-drawer-open{overflow:hidden}
 #ad-sidebar .ad-nav::-webkit-scrollbar-track{background:transparent}
 #student-sidebar .side-nav::-webkit-scrollbar-thumb,
 #uni-sidebar .uni-nav::-webkit-scrollbar-thumb,
-#ad-sidebar .ad-nav::-webkit-scrollbar-thumb{background:rgba(250, 204, 21,.25);border-radius:99px}
+#ad-sidebar .ad-nav::-webkit-scrollbar-thumb{background:rgba(var(--st-accent-rgb), .25);border-radius:99px}
 #student-sidebar .side-nav::-webkit-scrollbar-thumb:hover,
 #uni-sidebar .uni-nav::-webkit-scrollbar-thumb:hover,
-#ad-sidebar .ad-nav::-webkit-scrollbar-thumb:hover{background:rgba(250, 204, 21,.5)}
+#ad-sidebar .ad-nav::-webkit-scrollbar-thumb:hover{background:rgba(var(--st-accent-rgb), .5)}
 
 /* Secondary-school dashboard: bring its existing sidebar into the shared Academic Tracker visual system. */
 #student-sidebar{
-  background:linear-gradient(180deg,#101410 0%,#090B09 100%)!important;
-  border-right:1px solid rgba(250, 204, 21,.16)!important;
+  background:linear-gradient(180deg,var(--st-surface) 0%,var(--st-bg) 100%)!important;
+  border-right:1px solid rgba(var(--st-accent-rgb), .16)!important;
   box-shadow:12px 0 34px rgba(0,0,0,.16);
-  color:#FFFFFF;
+  color:var(--st-text);
 }
 #student-sidebar .brand{
   min-height:42px;padding:2px 7px;gap:11px;
-  color:#FFFFFF;font:800 15px/1.2 Manrope,"DM Sans",system-ui,sans-serif;
+  color:var(--st-text);font:800 15px/1.2 Manrope,"DM Sans",system-ui,sans-serif;
   text-decoration:none;
 }
 #student-sidebar .brand-mark{
   display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;
-  border:1px solid rgba(250, 204, 21,.3);border-radius:11px;
-  background:linear-gradient(145deg,rgba(250, 204, 21,.28),rgba(250, 204, 21,.08));
-  color:#D4D4D4;font-weight:800;
+  border:1px solid rgba(var(--st-accent-rgb), .3);border-radius:11px;
+  background:linear-gradient(145deg,rgba(var(--st-accent-rgb), .28),rgba(var(--st-accent-rgb), .08));
+  color:var(--st-text-secondary);font-weight:800;
 }
-#student-sidebar .brand .muted{color:#FACC15}
+#student-sidebar .brand .muted{color:var(--st-accent)}
 #student-sidebar .side-nav{
   display:flex;flex-direction:column;gap:5px;
   padding:3px 0 10px;scrollbar-width:thin;
-  scrollbar-color:rgba(250, 204, 21,.28) transparent;
+  scrollbar-color:rgba(var(--st-accent-rgb), .28) transparent;
 }
 #student-sidebar .side-nav .nav-link{
   display:flex;align-items:center;gap:12px;width:100%;min-height:43px;
   padding:10px 12px;border:1px solid transparent;border-radius:11px;
-  background:transparent;color:#FACC15;
+  background:transparent;color:var(--st-accent);
   font:600 12.5px/1.3 "DM Sans",system-ui,sans-serif;
   text-align:left;text-decoration:none;white-space:nowrap;
   transition:background .16s ease,color .16s ease,border-color .16s ease;
 }
 #student-sidebar .side-nav .nav-link:hover{
-  color:#fff;background:rgba(250, 204, 21,.09);border-color:rgba(250, 204, 21,.12);
+  color:#fff;background:rgba(var(--st-accent-rgb), .09);border-color:rgba(var(--st-accent-rgb), .12);
 }
 #student-sidebar .side-nav .nav-link.active,
 #student-sidebar .side-nav .nav-link[aria-current="page"]{
-  color:#fff;background:linear-gradient(100deg,rgba(250, 204, 21,.28),rgba(250, 204, 21,.08));
-  border-color:rgba(250, 204, 21,.22);box-shadow:inset 3px 0 #FACC15;
+  color:#fff;background:linear-gradient(100deg,rgba(var(--st-accent-rgb), .28),rgba(var(--st-accent-rgb), .08));
+  border-color:rgba(var(--st-accent-rgb), .22);box-shadow:inset 3px 0 var(--st-accent);
 }
 #student-sidebar .sidebar-icon{
   display:grid!important;place-items:center;width:19px;height:19px;flex:0 0 19px;
-  color:#FACC15;font-size:17px;line-height:1;
+  color:var(--st-accent);font-size:17px;line-height:1;
 }
-#student-sidebar .nav-link.active .sidebar-icon{color:#D4D4D4}
+#student-sidebar .nav-link.active .sidebar-icon{color:var(--st-text-secondary)}
 #student-sidebar .nav-label{display:inline!important;min-width:0}
 #student-sidebar .sidebar-note{
-  padding:12px 10px 2px;border-top:1px solid rgba(250, 204, 21,.14);
-  color:#FACC15;font-size:10.5px;line-height:1.6;
+  padding:12px 10px 2px;border-top:1px solid rgba(var(--st-accent-rgb), .14);
+  color:var(--st-accent);font-size:10.5px;line-height:1.6;
 }
-#student-sidebar .status-dot{background:#FACC15;box-shadow:0 0 0 3px rgba(250, 204, 21,.12)}
+#student-sidebar .status-dot{background:var(--st-accent);box-shadow:0 0 0 3px rgba(var(--st-accent-rgb), .12)}
 #student-sidebar .side-nav .nav-link:focus-visible{
-  outline:2px solid #FACC15;outline-offset:2px;
+  outline:2px solid var(--st-accent);outline-offset:2px;
 }
 #student-sidebar .side-nav::-webkit-scrollbar{width:5px}
 #student-sidebar .side-nav::-webkit-scrollbar-track{background:transparent}
-#student-sidebar .side-nav::-webkit-scrollbar-thumb{background:rgba(250, 204, 21,.25);border-radius:99px}
-#student-sidebar .side-nav::-webkit-scrollbar-thumb:hover{background:rgba(250, 204, 21,.5)}
+#student-sidebar .side-nav::-webkit-scrollbar-thumb{background:rgba(var(--st-accent-rgb), .25);border-radius:99px}
+#student-sidebar .side-nav::-webkit-scrollbar-thumb:hover{background:rgba(var(--st-accent-rgb), .5)}
 
 /* The global header owns the single responsive menu control on dashboard pages. */
 #dashboard-sidebar-toggle,#uni-sidebar-toggle{display:none!important}

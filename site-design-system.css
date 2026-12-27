@@ -2,39 +2,68 @@
 :root {
   color-scheme: dark;
 
-  /* Core surfaces */
-  --st-bg: #090B09;
-  --st-surface: #101410;
-  --st-raised: #151A15;
-  --st-interactive: #1D241D;
-  --st-interactive-hover: #293129;
+  /* Semantic brand and surface tokens */
+  --color-brand-yellow: #FACC15;
+  --color-brand-yellow-hover: #EAB308;
+  --color-brand-yellow-soft: #422F08;
+  --color-brand-green: #16A34A;
+  --color-brand-green-hover: #15803D;
+  --color-brand-green-soft: #102B1C;
+  --color-brand-white: #FFFFFF;
+  --color-brand-white-secondary: #D4D4D4;
+  --color-text-on-brand: #090B09;
+  --color-bg: #090B09;
+  --color-surface: #101410;
+  --color-card: #151A15;
+  --color-elevated: #1D241D;
+  --color-border: #293129;
+  --color-text-muted: #9CA39C;
+  --st-accent-rgb: 250, 204, 21;
+  --st-green-rgb: 22, 163, 74;
+  --st-bg-rgb: 9, 11, 9;
+  --st-surface-rgb: 16, 20, 16;
+  --st-raised-rgb: 21, 26, 21;
+  --st-interactive-rgb: 29, 36, 29;
+  --st-border-rgb: 41, 49, 41;
 
-  /* Accents */
-  --st-accent: #FACC15;
-  --st-accent-hover: #EAB308;
-  --st-accent-soft: #422F08;
-  --st-accent-deep: #EAB308;
-  --st-green: #16A34A;
-  --st-green-hover: #15803D;
-  --st-green-soft: #102B1C;
+  /* Compatibility aliases for existing page-specific components. */
+  --st-bg: var(--color-bg);
+  --st-surface: var(--color-surface);
+  --st-raised: var(--color-card);
+  --st-interactive: var(--color-elevated);
+  --st-interactive-hover: var(--color-border);
+  --st-overlay: var(--st-interactive);
+  --st-accent: var(--color-brand-yellow);
+  --st-accent-hover: var(--color-brand-yellow-hover);
+  --st-accent-soft: var(--color-brand-yellow-soft);
+  --st-accent-deep: var(--color-brand-yellow-hover);
+  --st-green: var(--color-brand-green);
+  --st-green-hover: var(--color-brand-green-hover);
+  --st-green-soft: var(--color-brand-green-soft);
   --st-accent-glow: rgba(250, 204, 21, 0.16);
   --st-accent-subtle: rgba(250, 204, 21, 0.12);
-
-  /* Typography */
-  --st-text: #ffffff;
-  --st-text-secondary: #D4D4D4;
-  --st-text-muted: #9CA39C;
-
-  /* Borders */
-  --st-border: #293129;
-  --st-border-strong: #293129;
-  --st-border-hairline: #293129;
+  --st-text: var(--color-brand-white);
+  --st-text-secondary: var(--color-brand-white-secondary);
+  --st-text-muted: var(--color-text-muted);
+  --st-text-on-brand: var(--color-text-on-brand);
+  --st-border: var(--color-border);
+  --st-border-strong: var(--color-border);
+  --st-border-hairline: var(--color-border);
 
   /* Semantic radii & spacing */
   --st-radius-sm: 10px;
   --st-radius-md: 14px;
   --st-radius-lg: 18px;
   --st-radius-xl: 22px;
+  --st-space-1: 4px;
+  --st-space-2: 8px;
+  --st-space-3: 12px;
+  --st-space-4: 16px;
+  --st-space-5: 20px;
+  --st-space-6: 24px;
+  --st-space-8: 32px;
+  --st-space-10: 40px;
+  --st-space-12: 48px;
   --st-shadow-card: 0 18px 44px rgba(0, 0, 0, 0.32);
   --st-shadow-pop: 0 24px 60px rgba(0, 0, 0, 0.52);
 
@@ -48,7 +77,7 @@
   --mint: var(--st-green);
   --green: var(--st-green);
   --green2: var(--st-green-hover);
-  --purple: var(--st-accent-soft);
+  --purple: var(--st-accent);
   --orange: var(--st-accent);
   --blue: var(--st-green);
   --radius: var(--st-radius-lg);
@@ -88,11 +117,11 @@ body {
 
 ::selection {
   background: rgba(250, 204, 21, 0.36);
-  color: #ffffff;
+  color: var(--st-text-on-brand);
 }
 
 :focus-visible {
-  outline: 2px solid var(--st-accent-soft) !important;
+  outline: 2px solid var(--st-accent) !important;
   outline-offset: 3px;
 }
 
@@ -128,7 +157,7 @@ input, select, textarea {
 
 .button-primary, .button.primary, .primary, .button-small {
   background: linear-gradient(135deg, var(--st-accent), var(--st-accent-deep));
-  color: #ffffff;
+  color: var(--st-text-on-brand);
   border-color: rgba(250, 204, 21, 0.32);
 }
 
@@ -144,7 +173,7 @@ input, select, textarea {
 
 .brand-icon, .brand-mark, .at-nav-brand-mark {
   background: linear-gradient(145deg, var(--st-accent), var(--st-accent-hover)) !important;
-  color: #ffffff !important;
+  color: var(--st-text-on-brand) !important;
   box-shadow: 0 8px 24px rgba(250, 204, 21, 0.28);
 }
 

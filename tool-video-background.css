@@ -9,10 +9,10 @@
   box-sizing:border-box;
   isolation:isolate;
   overflow:hidden;
-  border:1px solid rgba(250, 204, 21,.2);
+  border:1px solid rgba(var(--st-accent-rgb), .2);
   border-radius:22px;
-  color:#FFFFFF;
-  background-color:#101410!important;
+  color:var(--st-text);
+  background-color:var(--st-surface)!important;
   background-size:cover!important;
   background-position:center!important;
 }
@@ -25,7 +25,7 @@
   height:100%;
   overflow:hidden;
   pointer-events:none;
-  background:#101410;
+  background:var(--st-surface);
 }
 .tool-video-media video{
   position:absolute;
@@ -47,14 +47,14 @@
   z-index:1;
   inset:0;
   background:
-    linear-gradient(90deg,rgba(9, 11, 9,.88) 0%,rgba(9, 11, 9,.76) 48%,rgba(9, 11, 9,.62) 100%),
-    linear-gradient(0deg,rgba(9, 11, 9,.72),rgba(9, 11, 9,.34));
+    linear-gradient(90deg,rgba(var(--st-bg-rgb), .88) 0%,rgba(var(--st-bg-rgb), .76) 48%,rgba(var(--st-bg-rgb), .62) 100%),
+    linear-gradient(0deg,rgba(var(--st-bg-rgb), .72),rgba(var(--st-bg-rgb), .34));
 }
 .tool-video-hero h1,
 .tool-video-hero h2,
 .tool-video-hero h3,
 .tool-video-hero p{
-  color:#FFFFFF;
+  color:var(--st-text);
   text-shadow:0 1px 12px rgba(0,0,0,.42);
 }
 .tool-video-hero h1,
@@ -76,8 +76,8 @@
   padding:7px 11px;
   border:1px solid rgba(212, 212, 212,.3);
   border-radius:999px;
-  background:rgba(9, 11, 9,.82);
-  color:#D4D4D4!important;
+  background:rgba(var(--st-bg-rgb), .82);
+  color:var(--st-text-secondary)!important;
   font-size:11px!important;
   font-weight:700;
   line-height:1.45;
@@ -92,8 +92,8 @@
   .tool-video-media video{filter:brightness(.38) saturate(.72) blur(1px)}
   .tool-video-scrim{
     background:
-      linear-gradient(90deg,rgba(9, 11, 9,.9),rgba(9, 11, 9,.76)),
-      linear-gradient(0deg,rgba(9, 11, 9,.72),rgba(9, 11, 9,.38));
+      linear-gradient(90deg,rgba(var(--st-bg-rgb), .9),rgba(var(--st-bg-rgb), .76)),
+      linear-gradient(0deg,rgba(var(--st-bg-rgb), .72),rgba(var(--st-bg-rgb), .38));
   }
   .tool-video-hero .tool-video-purpose{font-size:9px!important;padding:6px 9px;white-space:normal}
 }
@@ -178,4 +178,4 @@
 
 /* Keep shared hero background footage full-bleed across the entire hero width. */
 .tool-video-media,.tool-video-media video{width:100%;height:100%}
-.tool-video-media video{object-fit:cover!important;object-position:center center!important;transform:scale(1.025);background:#090B09}
+.tool-video-media video{object-fit:cover!important;object-position:center center!important;transform:scale(1.025);background:var(--st-bg)}

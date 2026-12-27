@@ -2,27 +2,27 @@
    White text is allowed; white/light surfaces are not. */
 html[data-theme="dark"] {
   color-scheme: dark !important;
-  --bg: #090B09 !important;
-  --panel: #101410 !important;
-  --panel2: #151A15 !important;
-  --line: #293129 !important;
-  --text: #ffffff !important;
-  --muted: #D4D4D4 !important;
-  --ui-bg: #090B09 !important;
-  --ui-surface: #101410 !important;
-  --ui-surface-raised: #151A15 !important;
-  --ui-surface-soft: #1D241D !important;
-  --ui-border: #293129 !important;
-  --ui-text: #ffffff !important;
-  --ui-muted: #D4D4D4 !important;
-  --ui-accent: #FACC15 !important;
-  background: #090B09 !important;
-  color: #ffffff !important;
+  --bg: var(--st-bg) !important;
+  --panel: var(--st-surface) !important;
+  --panel2: var(--st-raised) !important;
+  --line: var(--st-border) !important;
+  --text: var(--st-text) !important;
+  --muted: var(--st-text-secondary) !important;
+  --ui-bg: var(--st-bg) !important;
+  --ui-surface: var(--st-surface) !important;
+  --ui-surface-raised: var(--st-raised) !important;
+  --ui-surface-soft: var(--st-interactive) !important;
+  --ui-border: var(--st-border) !important;
+  --ui-text: var(--st-text) !important;
+  --ui-muted: var(--st-text-secondary) !important;
+  --ui-accent: var(--st-accent) !important;
+  background: var(--st-bg) !important;
+  color: var(--st-text) !important;
 }
 html[data-theme="dark"] body {
-  background: #090B09 !important;
-  background-image: radial-gradient(ellipse at 80% -20%, #101410 0, transparent 48%) !important;
-  color: #ffffff !important;
+  background: var(--st-bg) !important;
+  background-image: radial-gradient(ellipse at 80% -20%, var(--st-surface) 0, transparent 48%) !important;
+  color: var(--st-text) !important;
 }
 /* Neutralize the common light surfaces used across page-specific stylesheets. */
 html[data-theme="dark"] :where(
@@ -46,49 +46,49 @@ html[data-theme="dark"] :where(
   .dropdown, .popover, .menu-panel, .feature, .stat, .faq-card, .step,
   .calculator-screen, .calc-display, .calc-history, .empty-state
 ) {
-  color: #ffffff !important;
-  background-color: #101410 !important;
-  border-color: #293129 !important;
+  color: var(--st-text) !important;
+  background-color: var(--st-surface) !important;
+  border-color: var(--st-border) !important;
   box-shadow: none;
 }
 html[data-theme="dark"] :where(input, select, textarea, button, [contenteditable="true"]) {
-  color: #ffffff;
-  border-color: #293129;
+  color: var(--st-text);
+  border-color: var(--st-border);
 }
 html[data-theme="dark"] :where(input, select, textarea, [contenteditable="true"]) {
-  background-color: #101410 !important;
+  background-color: var(--st-surface) !important;
 }
 html[data-theme="dark"] :where(input, textarea, select)::placeholder {
-  color: #D4D4D4 !important;
+  color: var(--st-text-secondary) !important;
   opacity: 1;
 }
 html[data-theme="dark"] :where(h1,h2,h3,h4,h5,h6,p,span,small,strong,em,label,legend,li,dt,dd,summary,figcaption,caption) {
   color: inherit;
 }
 html[data-theme="dark"] :where(.muted,.caption,.meta,.timestamp,.stat-label,.notice,.auth-subtitle,.privacy-note,.side-foot,.field,.eyebrow,.section-kicker,.menu-caption) {
-  color: #D4D4D4 !important;
+  color: var(--st-text-secondary) !important;
 }
 html[data-theme="dark"] :where(a,.form-meta a,.inline-link,.auth-switch a,.terms a,.text-link,.nav-login) {
-  color: #D4D4D4;
+  color: var(--st-text-secondary);
 }
 html[data-theme="dark"] :where(.button,.btn,.button-primary,.primary,.submit-button,.cta-button,.btn-primary,button[type="submit"]) {
-  background: linear-gradient(135deg,#FACC15,#FACC15) !important;
-  color: #ffffff !important;
-  border-color: #FACC15 !important;
+  background: linear-gradient(135deg,var(--st-accent),var(--st-accent)) !important;
+  color: var(--st-text) !important;
+  border-color: var(--st-accent) !important;
 }
 html[data-theme="dark"] :where(.secondary,.button-secondary,.icon-button,.menu-trigger,.menu-toggle,.show-password,.at-theme-toggle,.calc-key,.track-card) {
-  color: #ffffff !important;
-  background: #151A15 !important;
-  border-color: #293129 !important;
+  color: var(--st-text) !important;
+  background: var(--st-raised) !important;
+  border-color: var(--st-border) !important;
 }
 html[data-theme="dark"] :where(.brand-icon,.brand-mark,.at-nav-brand-mark,.feature-icon,.step-number,.icon-box,.subject-icon,.tool-icon,.value-icon) {
-  color: #ffffff !important;
-  background: linear-gradient(145deg,#FACC15,#FACC15) !important;
+  color: var(--st-text) !important;
+  background: linear-gradient(145deg,var(--st-accent),var(--st-accent)) !important;
 }
 html[data-theme="dark"] :where(.nav-link.active,.nav-link:hover,.dropdown-item.active,.dropdown-item:hover,.pathway-tab.active,.answer-option,.tool-choice.active) {
-  background-color: #1D241D !important;
-  color: #ffffff !important;
-  border-color: #293129 !important;
+  background-color: var(--st-interactive) !important;
+  color: var(--st-text) !important;
+  border-color: var(--st-border) !important;
 }
 /* Login/register back arrow: fixed, predictable hit target; no overlap with brand or heading. */
 body[data-mode="login"] .auth-card,
@@ -119,10 +119,10 @@ body[data-mode="register"] .icon-only-back svg { display: block; width: 21px; he
 /* Quick Notes is a glass drawer, matching the translucent global navigation.
    These theme-scoped important rules override the generic aside surface guard. */
 html[data-theme="dark"] .at-notes-drawer {
-  color: #ffffff !important;
-  background: rgba(9, 11, 9,.84) !important;
-  background-color: rgba(9, 11, 9,.84) !important;
-  border-color: rgba(250, 204, 21,.32) !important;
+  color: var(--st-text) !important;
+  background: rgba(var(--st-bg-rgb), .84) !important;
+  background-color: rgba(var(--st-bg-rgb), .84) !important;
+  border-color: rgba(var(--st-accent-rgb), .32) !important;
   -webkit-backdrop-filter: blur(24px) saturate(155%) !important;
   backdrop-filter: blur(24px) saturate(155%) !important;
 }
@@ -141,11 +141,11 @@ html[data-theme="dark"] :where(
   [class~="button-light"], [class~="surface-light"], [class~="card-light"],
   [class~="panel-light"], [class~="light-surface"]
 ) {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  background-color: #151A15 !important;
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
+  background-color: var(--st-raised) !important;
   background-image: none !important;
-  border-color: #293129 !important;
+  border-color: var(--st-border) !important;
 }
 html[data-theme="dark"] :where(
   [class~="bg-white"], [class~="bg-slate-50"], [class~="bg-gray-50"],
@@ -155,21 +155,21 @@ html[data-theme="dark"] :where(
   [class~="button-light"], [class~="surface-light"], [class~="card-light"],
   [class~="panel-light"], [class~="light-surface"]
 ) :where(h1,h2,h3,h4,h5,h6,p,span,strong,em,small,label,li,a,svg) {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
 }
 html[data-theme="dark"] :where(select option, optgroup) {
-  color: #FFFFFF !important;
-  background: #151A15 !important;
+  color: var(--st-text) !important;
+  background: var(--st-raised) !important;
 }
 html[data-theme="dark"] :where(input, textarea, select, [contenteditable="true"]) {
-  color: #FFFFFF !important;
-  caret-color: #FACC15 !important;
-  background-color: #101410 !important;
-  border-color: #293129 !important;
+  color: var(--st-text) !important;
+  caret-color: var(--st-accent) !important;
+  background-color: var(--st-surface) !important;
+  border-color: var(--st-border) !important;
 }
 html[data-theme="dark"] :where(input, textarea, select)::placeholder {
-  color: #D4D4D4 !important;
+  color: var(--st-text-secondary) !important;
   opacity: 1 !important;
 }
 
@@ -182,11 +182,11 @@ html[data-theme="dark"] #at-nav-menu button[data-at-install-app] {
   width: 100% !important;
   min-height: 44px !important;
   padding: 10px 12px !important;
-  border: 1px solid #293129 !important;
+  border: 1px solid var(--st-border) !important;
   border-radius: 11px !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  background: #1D241D !important;
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
+  background: var(--st-interactive) !important;
   background-image: none !important;
   text-align: left !important;
   opacity: 1 !important;
@@ -194,16 +194,16 @@ html[data-theme="dark"] #at-nav-menu button[data-at-install-app] {
 }
 html[data-theme="dark"] #at-nav-menu #at-nav-install-app svg,
 html[data-theme="dark"] #at-nav-menu #at-nav-install-app span {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
   stroke: currentColor !important;
   fill: none !important;
 }
 html[data-theme="dark"] #at-nav-menu #at-nav-install-app:hover,
 html[data-theme="dark"] #at-nav-menu #at-nav-install-app:focus-visible {
-  color: #ffffff !important;
-  background: #16A34A !important;
-  border-color: #FACC15 !important;
+  color: var(--st-text) !important;
+  background: var(--st-green) !important;
+  border-color: var(--st-accent) !important;
 }
 
 /* Keep the floating Quick Notes launcher from covering an open navigation menu. */
@@ -214,32 +214,32 @@ html[data-theme="dark"] #at-nav-menu #at-nav-install-app:focus-visible {
   }
 }
 html[data-theme="dark"] .at-notes-launcher {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  background: linear-gradient(135deg,#FACC15,#FACC15) !important;
-  background-color: #FACC15 !important;
-  border-color: #FACC15 !important;
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
+  background: linear-gradient(135deg,var(--st-accent),var(--st-accent)) !important;
+  background-color: var(--st-accent) !important;
+  border-color: var(--st-accent) !important;
 }
 html[data-theme="dark"] .at-nav-popover {
   z-index: 1301 !important;
-  background: #151A15 !important;
-  background-color: #151A15 !important;
-  color: #FFFFFF !important;
-  border: 1px solid #293129 !important;
+  background: var(--st-raised) !important;
+  background-color: var(--st-raised) !important;
+  color: var(--st-text) !important;
+  border: 1px solid var(--st-border) !important;
 }
 html[data-theme="dark"] :where(
   .at-nav-menu a, .at-nav-menu button, .at-nav-menu [role="menuitem"]
 ) {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
 }
 html[data-theme="dark"] :where(
   button:disabled, input:disabled, textarea:disabled, select:disabled
 ) {
-  color: #9CA39C !important;
-  -webkit-text-fill-color: #9CA39C !important;
-  background-color: #151A15 !important;
-  border-color: #293129 !important;
+  color: var(--st-text-muted) !important;
+  -webkit-text-fill-color: var(--st-text-muted) !important;
+  background-color: var(--st-raised) !important;
+  border-color: var(--st-border) !important;
   opacity: 1 !important;
 }
 
@@ -247,7 +247,7 @@ html[data-theme="dark"] :where(
 html[data-theme="dark"] :where(
   button, a, input, textarea, select, [role="button"], [tabindex]
 ):focus-visible {
-  outline: 2px solid #FACC15 !important;
+  outline: 2px solid var(--st-accent) !important;
   outline-offset: 3px !important;
 }
 
@@ -265,12 +265,12 @@ html[data-theme="dark"] :where(
   [style*="background: rgb(255, 255, 255)"],
   [style*="background-color: rgb(255, 255, 255)"]
 ) {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  background: #151A15 !important;
-  background-color: #151A15 !important;
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
+  background: var(--st-raised) !important;
+  background-color: var(--st-raised) !important;
   background-image: none !important;
-  border-color: #293129 !important;
+  border-color: var(--st-border) !important;
 }
 html[data-theme="dark"] :where(
   [class*="bg-white"],[class*="bg-slate-50"],[class*="bg-gray-50"],
@@ -283,18 +283,18 @@ html[data-theme="dark"] :where(
   [style*="background: rgb(255, 255, 255)"],
   [style*="background-color: rgb(255, 255, 255)"]
 ) :where(h1,h2,h3,h4,h5,h6,p,span,strong,em,small,label,li,a,svg) {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
 }
 html[data-theme="dark"] :where(
   .at-nav-popover,#at-nav-menu,#at-nav-profile-menu,
   .dropdown-menu,.account-menu,.menu-dropdown,.ai-tools-menu,
   .ai-more-menu,.ai-mobile-menu,[role="menu"],[role="listbox"]
 ) {
-  color: #FFFFFF !important;
-  background: #151A15 !important;
-  background-color: #151A15 !important;
-  border-color: #293129 !important;
+  color: var(--st-text) !important;
+  background: var(--st-raised) !important;
+  background-color: var(--st-raised) !important;
+  border-color: var(--st-border) !important;
   box-shadow: 0 20px 48px rgba(0,0,0,.48) !important;
 }
 html[data-theme="dark"] .at-notes-launcher {
