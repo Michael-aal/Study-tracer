@@ -386,7 +386,18 @@
   }, true);
   // Shared sidebar system: reuse the native dashboard sidebars and provide the same
   // navigation shell on every other authenticated app page.
-  const sidebarNative = document.querySelector('#student-sidebar, #uni-sidebar');
+  // Dashboard routes now use the same generated sidebar as every tool page.
+  // Keep the legacy dashboard sidebar in the DOM for compatibility with older
+  // dashboard scripts, but remove it from layout and accessibility navigation.
+  const legacyDashboardSidebar = document.querySelector('#student-sidebar, #uni-sidebar');
+  if (legacyDashboardSidebar) {
+    legacyDashboardSidebar.classList.add('at-legacy-sidebar');
+    legacyDashboardSidebar.setAttribute('aria-hidden', 'true');
+    legacyDashboardSidebar.inert = true;
+  }
+  const legacySidebarScrim = document.querySelector('#dashboard-sidebar-scrim, #uni-sidebar-scrim');
+  if (legacySidebarScrim) legacySidebarScrim.classList.add('at-legacy-sidebar');
+  const sidebarNative = null;
   const sidebarToggle = header.querySelector('#at-nav-menu-toggle');
   const sidebarDesktop = window.matchMedia('(min-width: 1200px)');
   let appSidebar = sidebarNative;
@@ -409,7 +420,14 @@
       const itemLabel = item.querySelector('span')?.textContent.trim() || link.textContent.trim();
       item.title = itemLabel;
       item.setAttribute('aria-label', itemLabel);
-      if (link.getAttribute('href').split('?')[0] === file) { item.classList.add('is-active'); item.setAttribute('aria-current', 'page'); }
+      const targetRoute = new URL(link.getAttribute('href'), location.href);
+      const currentView = new URLSearchParams(location.search).get('view') || '';
+      const targetView = targetRoute.searchParams.get('view') || '';
+      const targetFile = targetRoute.pathname.split('/').pop() || 'dashboard.html';
+      if (targetFile === file && targetView === currentView) {
+        item.classList.add('is-active');
+        item.setAttribute('aria-current', 'page');
+      }
       nav.append(item);
     });
     const brand = document.createElement('a');
