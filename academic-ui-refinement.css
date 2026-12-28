@@ -296,3 +296,28 @@ body.at-has-global-navigation .tool-video-hero {
     scroll-margin-top: 72px;
   }
 }
+
+/* Every app dropdown uses the same translucent charcoal glass surface. */
+html[data-theme="dark"] body :is(
+  .at-nav-popover, .at-nav-menu, .dropdown-menu, .navigation-menu, .account-menu,
+  .menu-dropdown, .menu-panel, .popover, .dropdown, .ai-tools-menu, .ai-more-menu,
+  .ai-mobile-menu, .site-nav.open, .st-nav.open, #at-nav-menu, #at-nav-profile-menu,
+  [role="menu"], [role="listbox"]
+) {
+  background: rgba(var(--st-bg-rgb), .78) !important;
+  background-color: rgba(var(--st-bg-rgb), .78) !important;
+  border-color: rgba(var(--st-accent-rgb), .3) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+  backdrop-filter: blur(22px) saturate(160%) !important;
+}
+@supports not ((backdrop-filter: blur(1px))) {
+  html[data-theme="dark"] body :is(
+    .at-nav-popover, .at-nav-menu, .dropdown-menu, .navigation-menu, .account-menu,
+    .menu-dropdown, .menu-panel, .popover, .dropdown, .ai-tools-menu, .ai-more-menu,
+    .ai-mobile-menu, .site-nav.open, .st-nav.open, #at-nav-menu, #at-nav-profile-menu,
+    [role="menu"], [role="listbox"]
+  ) {
+    background: var(--st-raised) !important;
+    background-color: var(--st-raised) !important;
+  }
+}
