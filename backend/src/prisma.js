@@ -1,12 +1,12 @@
 const { PrismaClient } = require("@prisma/client");
+const { runtimeDatabaseUrl } = require("./database-url");
 
 const globalForPrisma = globalThis;
 const prisma = globalForPrisma.__academicTrackerPrisma || new PrismaClient({
+  ...(process.env.DATABASE_URL ? { datasourceUrl: runtimeDatabaseUrl(process.env.DATABASE_URL) } : {}),
   log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"]
 });
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.__academicTrackerPrisma = prisma;
-}
+globalForPrisma.__academicTrackerPrisma = prisma;
 
 module.exports = { prisma };

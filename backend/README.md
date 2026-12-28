@@ -59,18 +59,19 @@ Create a **Web Service** from this GitHub repository:
 
 - **Root Directory:** `backend`
 - **Runtime:** Node
-- **Build Command:** `npm install && npx prisma generate && npx prisma migrate deploy`
+- **Build Command:** `npm install && npm run prisma:generate`
 - **Start Command:** `npm start`
 - **Health Check Path:** `/api/health`
 
 Add these environment variables in Render (never commit real values):
 
-- `DATABASE_URL` — Neon PostgreSQL connection string. Use the pooled connection string for runtime if desired; Neon’s direct connection can be used for migrations if you configure a separate migration URL.
+- `DATABASE_URL` — Neon PostgreSQL pooled connection string for API runtime queries (the host contains `-pooler`).
+- `DIRECT_URL` — optional Neon direct connection string for Prisma migrations. If omitted, the migration script derives the direct hostname from the pooled `DATABASE_URL`; when set, this value is used only by Prisma CLI migrations.
 - `JWT_SECRET` — long random secret, at least 32 characters.
 - `FRONTEND_ORIGIN` — comma-separated exact allowed origins, e.g. your production Vercel URL and any preview URL you intentionally allow.
 - `NODE_ENV` — `production`.
 
-For the simplest first deployment, use Neon's direct PostgreSQL connection string as `DATABASE_URL` so both Prisma Client and the migration command can connect. Keep the connection string private. We can add a separate direct migration URL later if you decide to use Neon's pooled URL for runtime traffic. Production CORS defaults do not include localhost; configure only the exact production and intentionally used preview origins.
+Keep `DATABASE_URL` pooled for the long-running API and use `DIRECT_URL` for migrations when available. The migration script derives Neon's direct endpoint from `DATABASE_URL` when `DIRECT_URL` is not set. The `npm start` prestart hook runs migrations before starting the API. Production CORS defaults do not include localhost; configure only the exact production and intentionally used preview origins.
 
 ## Account data categories
 

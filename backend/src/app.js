@@ -5,6 +5,7 @@ const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const { isAllowedOrigin } = require("./config");
 const { prisma } = require("./prisma");
+const { retryTransientDatabaseRead } = require("./database-retry");
 const authRoutes = require("./routes/auth");
 const subjectRoutes = require("./routes/subjects");
 const scoreRoutes = require("./routes/scores");
@@ -85,9 +86,17 @@ app.get("/", (req, res, next) => {
   });
 });
 
+async function verifyDatabaseConnection() {
+  return retryTransientDatabaseRead(async () => {
+    await prisma.$connect();
+    await prisma.$queryRaw`SELECT 1`;
+    return true;
+  });
+}
+
 app.get("/api/health", async (_req, res) => {
   try {
-    await prisma.$queryRaw`SELECT 1`;
+    await verifyDatabaseConnection();
     res.json({ ok: true, service: "academic-tracker-api", database: "connected" });
   } catch {
     res.status(503).json({ ok: false, service: "academic-tracker-api", database: "unavailable" });
@@ -169,4 +178,4 @@ async function closeDatabase() {
   await prisma.$disconnect();
 }
 
-module.exports = { app, closeDatabase };
+module.exports = { app, closeDatabase, verifyDatabaseConnection };
