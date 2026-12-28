@@ -23,12 +23,31 @@
   async function apiRequest(path, options = {}) {
     const token = apiToken();
     if (!token) throw new Error("Your session is missing. Please log in again.");
-    const response = await fetch(API_BASE + path, {
-      ...options,
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + token, ...(options.headers || {}) }
-    });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    let response;
+    try {
+      response = await fetch(API_BASE + path, {
+        ...options,
+        signal: controller.signal,
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token, ...(options.headers || {}) }
+      });
+    } catch (error) {
+      if (error.name === "AbortError") throw new Error("The account service did not respond in time. Your saved dashboard data is still available; syncing can be retried.");
+      throw error;
+    } finally {
+      clearTimeout(timeout);
+    }
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || "Could not sync your subjects. Please try again.");
+    if (!response.ok) {
+      if (response.status === 401) {
+        try { localStorage.removeItem("academic-tracker-token"); localStorage.removeItem("academic-tracker-user"); } catch {}
+        window.location.replace("login.html");
+      }
+      const error = new Error(data.error || "Could not sync your subjects. Please try again.");
+      error.status = response.status;
+      throw error;
+    }
     return data;
   }
   function remapSubjectId(oldId, newId) {
@@ -116,6 +135,9 @@
     }
   }
   async function load() {
+    if (!window.AT_DASHBOARD_AUTH_READY) throw new Error("Dashboard session verification did not start. Please reload the page.");
+    const auth = await window.AT_DASHBOARD_AUTH_READY;
+    if (!auth?.authorized) return;
     try {
       const db = await dbOpen();
       if (db) {
@@ -140,17 +162,14 @@
     }
     if (state.accountUserId && signedInUserId && state.accountUserId !== signedInUserId) state = defaults();
     if (signedInUserId) state.accountUserId = signedInUserId;
+    render();
+    let loadNotice = "";
     try {
       await syncSubjectsFromServer();
     } catch (e) {
       console.error("Could not sync academic tracker data with the account database", e);
-      if (apiToken()) {
-        const notice = document.createElement("p");
-        notice.className = "notice";
-        notice.setAttribute("role", "status");
-        notice.textContent = "Your academic records could not be synced with your account. Changes may remain only on this device until the connection is restored. " + e.message;
-        $("#app")?.prepend(notice);
-      }
+      if (e.status === 401) return;
+      if (apiToken()) loadNotice = "Your academic records could not sync with your account. Your saved dashboard data is still available on this device. " + e.message;
     }
     try {
       const focusData = await apiRequest("/api/user-data/focus-sessions");
@@ -160,8 +179,17 @@
       else if (focusSession()) await apiRequest("/api/user-data/focus-sessions/active", { method: "PUT", body: JSON.stringify({ data: focusSession() }) });
     } catch (e) {
       console.warn("Could not sync focus history with the account database", e);
+      if (e.status === 401) return;
+      if (!loadNotice && apiToken()) loadNotice = "Learning activity could not sync right now. " + e.message;
     }
     render();
+    if (loadNotice) {
+      const notice = document.createElement("p");
+      notice.className = "notice";
+      notice.setAttribute("role", "status");
+      notice.textContent = loadNotice;
+      $("#app")?.prepend(notice);
+    }
   }
   async function save(renderAfter = true) {
     state.updatedAt = new Date().toISOString();
@@ -416,9 +444,13 @@
   }
   function render() {
     const titles={dashboard:"Dashboard",scores:"Score entry",subjects:"Subjects",reports:"Reports",settings:"Backup & settings",focus:"Focus Shield"};
-    $("#page-title").textContent=titles[view]||"Dashboard";
-    $("#year-label").textContent=state.academicYear+" · "+state.term;
-    $("#app").innerHTML=({dashboard,scores:scoresView,subjects:subjectsView,reports:reportsView,settings:settingsView,focus:focusView}[view]||dashboard)();
+    const titleNode=$("#page-title") || document.querySelector(".at-nav-page-title");
+    if (titleNode) titleNode.textContent=titles[view]||"Dashboard";
+    const yearLabel=$("#year-label");
+    if (yearLabel) yearLabel.textContent=state.academicYear+" · "+state.term;
+    const appRoot=$("#app");
+    if (!appRoot) return;
+    appRoot.innerHTML=({dashboard,scores:scoresView,subjects:subjectsView,reports:reportsView,settings:settingsView,focus:focusView}[view]||dashboard)();
     renderFloatingFocusTimer();
     document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
     if(view==="dashboard") loadDashboardPreviews();
@@ -610,5 +642,23 @@
     if(t.matches("[data-target]")) {state.targets[t.dataset.target]=Number(t.value)||0;save(false);}
   });
   if("serviceWorker" in navigator && location.protocol!=="file:") window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Offline caching unavailable",e)));
-  load();
+  load().catch(error => {
+    console.error("Dashboard initialization failed", error);
+    const appRoot = $("#app");
+    if (!appRoot) return;
+    const notice = document.createElement("section");
+    notice.className = "dashboard-load-error";
+    notice.setAttribute("role", "alert");
+    const heading = document.createElement("h2");
+    heading.textContent = "Your dashboard could not load.";
+    const message = document.createElement("p");
+    message.textContent = "Your account data has not been removed. Try loading the dashboard again.";
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "button primary";
+    retry.textContent = "Try again";
+    retry.addEventListener("click", () => window.location.reload());
+    notice.append(heading, message, retry);
+    appRoot.replaceChildren(notice);
+  });
 })();
