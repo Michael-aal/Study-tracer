@@ -642,7 +642,7 @@
     if(t.matches("[data-target]")) {state.targets[t.dataset.target]=Number(t.value)||0;save(false);}
   });
   if("serviceWorker" in navigator && location.protocol!=="file:") window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Offline caching unavailable",e)));
-  load().catch(error => {
+  function showDashboardLoadError(error) {
     console.error("Dashboard initialization failed", error);
     const appRoot = $("#app");
     if (!appRoot) return;
@@ -660,5 +660,7 @@
     retry.addEventListener("click", () => window.location.reload());
     notice.append(heading, message, retry);
     appRoot.replaceChildren(notice);
-  });
+  }
+  window.AT_DASHBOARD_RETRY = () => load().catch(showDashboardLoadError);
+  load().catch(showDashboardLoadError);
 })();
