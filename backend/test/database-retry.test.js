@@ -4,6 +4,7 @@ const { isTransientDatabaseError, retryTransientDatabaseRead } = require("../src
 
 test("recognizes PostgreSQL connection reset errors as transient", () => {
   assert.equal(isTransientDatabaseError(new Error("Error in PostgreSQL connection: code 10054 connection reset")), true);
+  assert.equal(isTransientDatabaseError(new Error("Error in PostgreSQL connection: Error { kind: Closed, cause: None }")), true);
   assert.equal(isTransientDatabaseError({ code: "P1017", message: "Server has closed the connection." }), true);
 });
 
