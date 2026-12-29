@@ -258,6 +258,9 @@
   function dashboardFeatureCard(icon, eyebrow, title, description, href, actionLabel) {
     return '<a class="dashboard-feature-card" href="'+href+'"><span class="dashboard-feature-icon" aria-hidden="true">'+icon+'</span><span class="dashboard-feature-eyebrow">'+eyebrow+'</span><strong>'+title+'</strong><p>'+description+'</p><span class="dashboard-feature-action">'+actionLabel+' <span aria-hidden="true">→</span></span></a>';
   }
+  function dashboardToolTile(icon, category, title, href) {
+    return '<a class="dashboard-tool-tile" href="'+href+'"><span class="dashboard-tool-icon" aria-hidden="true">'+icon+'</span><span class="dashboard-tool-category">'+category+'</span><strong>'+title+'</strong></a>';
+  }
   function dashboard() {
     const total=state.subjects.length, withScores=state.subjects.filter(s=>getEntered(s.id)>0).length, completeSubjects=state.subjects.filter(s=>isComplete(s.id)).length;
     const pending=state.subjects.reduce((a,s)=>a+itemsFor(s.id).length-getEntered(s.id),0);
@@ -270,22 +273,23 @@
     '<section class="dashboard-streak-row" aria-label="Learning streak and weekly activity"><article class="dashboard-streak-card"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">BUILD A ROUTINE</span><h2>Learning streak</h2><p>Consistency grows through real learning activity.</p></div><span class="dashboard-streak-flame" aria-hidden="true">✦</span></div><div class="dashboard-streak-metrics"><div><strong id="dashboard-current-streak">—</strong><span>Current streak</span></div><div><strong id="dashboard-longest-streak">—</strong><span>Longest streak</span></div><div><strong id="dashboard-total-xp">—</strong><span>Total XP</span></div></div><div class="dashboard-activity-summary"><strong>Learning activity</strong><span id="dashboard-activity-total">Loading activity…</span></div><div class="dashboard-heatmap-scroll"><div class="dashboard-heatmap-months" id="dashboard-heatmap-months" aria-hidden="true"></div><div class="dashboard-heatmap-layout"><div class="dashboard-heatmap-weekdays" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div><div class="dashboard-heatmap" id="dashboard-heatmap" role="group" aria-label="Learning activity over the last 12 months"></div></div></div><div class="dashboard-heatmap-legend"><span>Less</span><i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i><span>More</span></div><p class="dashboard-streak-note" id="dashboard-streak-note" role="status">Loading your learning activity…</p><a class="dashboard-inline-link" href="level-up.html">View achievements and activity →</a></article>'+
     '<article class="dashboard-snapshot-card"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">ACADEMIC OVERVIEW</span><h2>Your study snapshot</h2><p>See what is complete and what needs attention.</p></div></div><div class="dashboard-coverage"><div><strong>'+coverage+'%</strong><span>Assessment coverage</span></div><div class="dashboard-coverage-track"><span style="width:'+coverage+'%"></span></div></div><div class="dashboard-snapshot-line"><span>Complete subjects</span><strong>'+completeSubjects+' / '+total+'</strong></div><div class="dashboard-snapshot-line"><span>Academic period</span><strong>'+esc(state.term)+' · '+esc(state.academicYear)+'</strong></div><div class="dashboard-snapshot-line"><span>Subjects with marks</span><strong>'+withScores+' / '+total+'</strong></div><div class="dashboard-snapshot-actions"><button class="button secondary" data-view="scores">Enter scores</button><button class="button secondary" data-view="reports">View report</button></div></article></section>'+
     '<section class="dashboard-video-section"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">WATCH · LEARN · UNDERSTAND</span><h2>Educational videos</h2><p>Explore lesson videos selected for your learning level and subjects.</p></div><a class="dashboard-view-all" href="educational-videos.html">Browse all videos <span aria-hidden="true">→</span></a></div><div class="dashboard-video-grid" id="dashboard-video-grid" data-query="'+esc(subjectQuery)+'"><article class="dashboard-video-placeholder"><div class="dashboard-video-placeholder-art"></div><div><strong>Finding lessons for you…</strong><span>Educational videos will appear here.</span></div></article></div><p class="dashboard-video-status" id="dashboard-video-status" role="status">Loading recommended lessons…</p></section>'+
-    '<section class="dashboard-tools-section"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">YOUR LEARNING WORKSPACE</span><h2>Explore your tools</h2><p>Every tool has a quick preview here. Open it to continue in its dedicated workspace.</p></div><a class="dashboard-view-all" href="ai-learning.html">View AI learning hub <span aria-hidden="true">→</span></a></div><div class="dashboard-feature-grid">'+
-    dashboardFeatureCard("✦","LEARN","AI Tutor","Ask questions and get concepts explained with examples.","ai-tutor.html","Open tutor")+
-    dashboardFeatureCard("✓","PRACTISE","Normal Quiz","Create an independent quiz to test your understanding.","ai-quiz-setup.html?mode=normal","Start a quiz")+
-    dashboardFeatureCard("↻","REVISE","Revision Quiz","Reinforce topics using your lesson notes and study material.","ai-quiz-setup.html?mode=revision","Start revision")+
-    dashboardFeatureCard("◷","PREPARE","Exam Simulator","Practise with timed, subject-focused examination questions.","exam-simulator.html","Open simulator")+
-    dashboardFeatureCard("Aa","IMPROVE","English Studio","Work on vocabulary, grammar, spelling and communication.","english-studio.html","Explore English")+
-    dashboardFeatureCard("≡","REVISE","Notes Summary","Turn your class notes into structured revision summaries.","notes-summary.html","Summarize notes")+
-    dashboardFeatureCard("▤","ORGANIZE","My Notes","Create, organise and revisit your personal study notes.","notes.html","Open notes")+
-    dashboardFeatureCard("▦","PLAN","Study Planner","Arrange subjects, study sessions and upcoming tasks.","study-plan.html","Plan study")+
-    dashboardFeatureCard("◇","REMEMBER","Memory Mastery","Build flashcards and practise active recall over time.","memory-mastery.html","Review memory cards")+
-    dashboardFeatureCard("↗","ACHIEVE","Level Up","Track XP, achievements and your recent learning activity.","level-up.html","View progress")+
-    dashboardFeatureCard("◎","FOCUS","Focus Shield","Set up a focused study session with a simple timer.","#focus","Start focusing")+
-    dashboardFeatureCard("▤","TRACK","Score Entry","Record assessment marks and manage your score breakdown.","#scores","Enter scores")+
-    dashboardFeatureCard("▥","ANALYSE","Academic Reports","Review subject performance and compare marks with targets.","#reports","View reports")+
-    dashboardFeatureCard("⚙","ACCOUNT","Backup & Settings","Manage your academic period and protect your tracker data.","#settings","Open settings")+
-    '</div></section>'+
+    '<section class="dashboard-tools-section">
+    <div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">YOUR LEARNING WORKSPACE</span><h2>Explore Tools</h2><p>Everything you need to learn, practise, plan and track — in one place.</p></div><a class="dashboard-view-all" href="ai-learning.html">View learning hub <span aria-hidden="true">→</span></a></div>
+    <div class="dashboard-tools-panel"><div class="dashboard-tool-grid">'+
+    dashboardToolTile("✦","AI TOOL","AI Tutor","ai-tutor.html")+
+    dashboardToolTile("✓","AI TOOL","Quiz","ai-quiz-setup.html")+
+    dashboardToolTile("Aa","ENGLISH","English Studio","english-studio.html")+
+    dashboardToolTile("≡","STUDY TOOL","Notes Summary","notes-summary.html")+
+    dashboardToolTile("▤","STUDY TOOL","My Notes","notes.html")+
+    dashboardToolTile("▦","PLANNING","Study Planner","study-plan.html")+
+    dashboardToolTile("◇","MEMORY","Memory Mastery","memory-mastery.html")+
+    dashboardToolTile("↗","PROGRESS","Level Up","level-up.html")+
+    dashboardToolTile("◎","FOCUS","Focus Shield","#focus")+
+    dashboardToolTile("▤","ACADEMIC","Score Entry","#scores")+
+    dashboardToolTile("▥","ACADEMIC","Academic Reports","#reports")+
+    dashboardToolTile("⚙","ACCOUNT","Backup & Settings","#settings")+
+    '</div></div>
+  </section>'+
     '<section class="dashboard-subject-section"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">YOUR ACADEMIC RECORDS</span><h2>Your subjects</h2><p>Track assessment marks and see how each subject is progressing.</p></div><button class="button primary" data-action="add-subject">＋ Add subject</button></div><article class="card">'+subjectRows()+'</article></section>';
   }
   async function loadDashboardPreviews() {
