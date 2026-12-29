@@ -306,7 +306,7 @@
 
       let token = "";
       try { token = localStorage.getItem("academic-tracker-token") || ""; } catch (_) {}
-      const apiBase = (window.AT_API_BASE || "https://academic-tracker-0b2q.onrender.com").replace(/\\/$/, "");
+      const apiBase = (window.AT_API_BASE || "https://academic-tracker-0b2q.onrender.com").replace(/\/$/, "");
 
       // Revoke the server session when possible, but never block local sign-out
       // indefinitely when the API is offline or slow.
