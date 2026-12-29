@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
 const { prisma } = require("../prisma");
+const { retryTransientDatabaseRead } = require("../database-retry");
 
 const ACTIVE_TOUCH_INTERVAL_MS = 5 * 60 * 1000;
 
@@ -24,10 +25,10 @@ async function requireAuth(req, res, next) {
   }
 
   try {
-    const user = await prisma.user.findUnique({
+    const user = await retryTransientDatabaseRead(() => prisma.user.findUnique({
       where: { id: payload.sub },
       select: { sessionVersion: true, status: true, role: true, lastActiveAt: true }
-    });
+    }));
     if (!user || user.sessionVersion !== payload.sv) {
       return res.status(401).json({ error: "This session has been signed out. Please log in again." });
     }
