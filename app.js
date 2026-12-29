@@ -300,8 +300,7 @@
       if(requestId!==dashboardPreviewRequest||view!=="dashboard")return;
       const progress=data.progress||{}, events=Array.isArray(progress.events)?progress.events:[];
       const dateKey=value=>{const date=new Date(value);if(Number.isNaN(date.getTime()))return null;return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");};
-      const dayXp=new Map();
-      events.forEach(event=>{const key=dateKey(event.at);if(key&&Number(event.xp)>0)dayXp.set(key,(dayXp.get(key)||0)+Number(event.xp));});
+      const dayXp=new Map((Array.isArray(progress.dailyActivity)?progress.dailyActivity:[]).map(item=>[String(item.date),Number(item.xp)||0]));
       const today=new Date();today.setHours(0,0,0,0);
       const activeDates=[...dayXp.keys()].sort(),active=new Set(activeDates);
       const stampForKey=key=>{const parts=key.split("-").map(Number);return new Date(parts[0],parts[1]-1,parts[2]).getTime();};
