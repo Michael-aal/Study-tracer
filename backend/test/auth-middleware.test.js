@@ -36,6 +36,25 @@ function token(payload = { sv: 0 }) {
   });
 }
 
+test("retries transient PostgreSQL connection-closed errors during session verification", async () => {
+  const original = prisma.user.findUnique;
+  let calls = 0;
+  prisma.user.findUnique = async () => {
+    calls += 1;
+    if (calls === 1) throw new Error("Error in PostgreSQL connection: Error { kind: Closed, cause: None }");
+    return { sessionVersion: 0 };
+  };
+  try {
+    const res = makeResponse();
+    let nextCalled = false;
+    await requireAuth(makeRequest(token()), res, () => { nextCalled = true; });
+    assert.equal(nextCalled, true);
+    assert.equal(calls, 2);
+  } finally {
+    prisma.user.findUnique = original;
+  }
+});
+
 test("accepts a correctly formatted Bearer token and applies private cache headers", async () => {
   const original = prisma.user.findUnique;
   prisma.user.findUnique = async () => ({ sessionVersion: 0 });
