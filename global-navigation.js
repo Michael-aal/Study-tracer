@@ -81,7 +81,6 @@
     <div class="at-nav-actions">
       <button class="at-nav-icon-button at-nav-notification-button" id="at-nav-notifications" type="button" aria-label="Notifications" title="Notifications"><span class="at-nav-notification-icon">${icon("notifications")}</span><span class="at-nav-notification-dot" id="at-nav-notification-dot" hidden></span></button>
       <button class="at-nav-icon-button" id="at-nav-menu-toggle" type="button" aria-label="Open page menu" aria-expanded="false" aria-controls="at-nav-menu">${icon("menu")}</button>
-      <button class="at-nav-icon-button" id="at-nav-profile-toggle" type="button" aria-label="Open account menu" aria-expanded="false" aria-controls="at-nav-profile-menu">${icon("user")}</button>
     </div>
     <div class="at-nav-popover at-nav-menu" id="at-nav-menu" hidden>
       <div class="at-nav-menu-heading">Your workspace</div>
@@ -93,12 +92,7 @@
       <a href="index.html">Website home</a>
       ${authPage ? '<a href="login.html">Log in</a><a href="register.html">Create account</a>' : ""}
     </div>
-    <div class="at-nav-popover at-nav-menu" id="at-nav-profile-menu" hidden>
-      <div class="at-nav-menu-heading">Account</div>
-      <a href="profile.html">Profile & settings</a>
-      <a href="support.html">Help & support</a>
-      ${authPage ? '<a href="login.html">Log in</a><a href="register.html">Create account</a>' : '<button type="button" id="at-nav-signout" class="at-nav-danger">Sign out</button>'}
-    </div>`;
+`;
   const titleNode = header.querySelector(".at-nav-page-title");
   titleNode.textContent = currentTitle;
   document.body.insertBefore(header, document.body.firstChild);
@@ -131,9 +125,7 @@
   document.body.appendChild(notesScript);
 
   const menuToggle = header.querySelector("#at-nav-menu-toggle");
-  const profileToggle = header.querySelector("#at-nav-profile-toggle");
   const menu = header.querySelector("#at-nav-menu");
-  const profileMenu = header.querySelector("#at-nav-profile-menu");
   const moreToggle = bottom.querySelector("#at-nav-more-toggle");
   const notificationToggle = header.querySelector("#at-nav-notifications");
   if (!localStorage.getItem("academic-tracker-token")) notificationToggle.hidden = true;
@@ -219,7 +211,6 @@
   const closeAll = () => {
     document.body.classList.remove("at-nav-menu-open");
     setOpen(menu,menuToggle,false);
-    setOpen(profileMenu,profileToggle,false);
     moreToggle.setAttribute("aria-expanded","false");
     lastMenuTrigger = null;
   };
@@ -240,12 +231,6 @@
       menu.scrollTop = 0;
     }
   });
-  profileToggle.addEventListener("click", () => {
-    const open = profileMenu.hidden;
-    closeAll();
-    setOpen(profileMenu,profileToggle,open);
-    if (open) lastMenuTrigger = profileToggle;
-  });
   installButton.addEventListener("click", () => {
     closeAll();
     if (typeof window.ATInstallApp === "function") {
@@ -260,14 +245,13 @@
     if (!header.contains(event.target) && !bottom.contains(event.target)) closeAll();
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && (!menu.hidden || !profileMenu.hidden)) {
+    if (event.key === "Escape" && !menu.hidden) {
       const trigger = lastMenuTrigger;
       closeAll();
       if (trigger && trigger.isConnected) trigger.focus();
     }
   });
   menu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeAll));
-  profileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeAll));
 
   const currentView = new URLSearchParams(location.search).get("view");
   const normalizedFile = file === "ai-tutor.html" ? "ai-learning.html" : file === "quiz.html" ? "ai-quiz-setup.html" : file;
@@ -295,45 +279,6 @@
     else selectView();
   }
 
-  // The shared account menu owns sign-out on every authenticated route.
-  // Do not hide it or depend on a legacy page-specific sign-out button.
-  const signOut = header.querySelector("#at-nav-signout");
-  if (signOut) {
-    signOut.addEventListener("click", async () => {
-      if (signOut.disabled) return;
-      signOut.disabled = true;
-      signOut.textContent = "Signing out…";
-
-      let token = "";
-      try { token = localStorage.getItem("academic-tracker-token") || ""; } catch (_) {}
-      const apiBase = (window.AT_API_BASE || "https://academic-tracker-0b2q.onrender.com").replace(/\/$/, "");
-
-      if (token) {
-        const controller = new AbortController();
-        const timeout = window.setTimeout(() => controller.abort(), 2500);
-        try {
-          await fetch(apiBase + "/api/auth/logout", {
-            method: "POST",
-            headers: { Authorization: "Bearer " + token },
-            keepalive: true,
-            signal: controller.signal
-          });
-        } catch (_) {
-          // Continue with local sign-out if the API is unavailable.
-        } finally {
-          window.clearTimeout(timeout);
-        }
-      }
-
-      try {
-        localStorage.removeItem("academic-tracker-token");
-        localStorage.removeItem("academic-tracker-user");
-        localStorage.removeItem("academic-tracker-active-quiz");
-      } catch (_) {}
-      closeAll();
-      window.location.replace("login.html");
-    });
-  }
   // Ensure theme controller is available on all application pages.
   if (!document.querySelector('script[data-global-theme], script[src$="global-theme.js"]')) {
     const themeScript = document.createElement("script");
