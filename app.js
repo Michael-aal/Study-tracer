@@ -67,8 +67,10 @@
   }
   async function syncSubjectsFromServer() {
     if (!apiToken()) return;
-    const data = await apiRequest("/api/subjects?academicYear=" + encodeURIComponent(state.academicYear) + "&term=" + encodeURIComponent(state.term));
-    const trackerData = await apiRequest("/api/user-data/secondary-tracker");
+    const [data, trackerData] = await Promise.all([
+      apiRequest("/api/subjects?academicYear=" + encodeURIComponent(state.academicYear) + "&term=" + encodeURIComponent(state.term)),
+      apiRequest("/api/user-data/secondary-tracker")
+    ]);
     const savedTracker = trackerData.records?.find(record => record.recordId === "main")?.data;
     if (savedTracker) {
       state.scores = { ...state.scores, ...(savedTracker.scores || {}) };
@@ -136,8 +138,10 @@
   }
   async function load() {
     if (!window.AT_DASHBOARD_AUTH_READY) throw new Error("Dashboard session verification did not start. Please reload the page.");
-    const auth = await window.AT_DASHBOARD_AUTH_READY;
-    if (!auth?.authorized) return;
+
+    // Load the local snapshot while session verification is in flight. This
+    // avoids making the dashboard wait for a potentially sleeping API before
+    // showing data already saved on this device.
     try {
       const db = await dbOpen();
       if (db) {
@@ -145,6 +149,17 @@
         db.close(); if (value) state = {...defaults(),...value};
       } else { const raw=localStorage.getItem(KEY); if(raw) state={...defaults(),...JSON.parse(raw)}; }
     } catch(e) { console.warn("Could not load saved records",e); }
+
+    // Never preview another account's cached records. Unowned legacy data is
+    // held back until the verified session can run the existing import flow.
+    const cachedUserId = accountUserId();
+    if (state.accountUserId && cachedUserId && state.accountUserId !== cachedUserId) state = defaults();
+    const hasCachedRecords = state.subjects.length > 0 || Object.keys(state.scores).length > 0 || Object.keys(state.assessments).length > 0;
+    const safeToPreview = !hasCachedRecords || Boolean(state.accountUserId && cachedUserId && state.accountUserId === cachedUserId);
+    if (safeToPreview) render();
+
+    const auth = await window.AT_DASHBOARD_AUTH_READY;
+    if (!auth?.authorized) return;
     const signedInUserId = accountUserId();
     const legacyFocus = (() => { try { return JSON.parse(localStorage.getItem("academic-tracker-focus-session") || "null"); } catch { return null; } })();
     const hasUnownedLegacyData = !state.accountUserId && signedInUserId && (state.subjects.length > 0 || Object.keys(state.scores).length > 0 || Boolean(legacyFocus));
