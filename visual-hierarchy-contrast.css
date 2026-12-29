@@ -1,0 +1,396 @@
+/* Study Tracer — site-wide visual hierarchy and contrast system.
+   Brand palette: black, yellow and grey only. Loaded last by global-theme.js. */
+:root {
+  color-scheme: dark !important;
+  --color-brand-yellow: #F5C542;
+  --color-brand-yellow-hover: #FFD75E;
+  --color-brand-yellow-soft: #3B3014;
+  --color-brand-green: #F5C542;
+  --color-brand-green-hover: #FFD75E;
+  --color-brand-green-soft: #3B3014;
+  --st-accent: #F5C542;
+  --st-accent-hover: #FFD75E;
+  --st-accent-deep: #E7B52E;
+  --st-accent-soft: #3B3014;
+  --st-green: #F5C542;
+  --st-green-hover: #FFD75E;
+  --st-green-soft: #3B3014;
+  --st-mint: #F5C542;
+  --st-blue: #B8B8B8;
+  --st-purple: #F5C542;
+  --st-pink: #F5C542;
+  --st-orange: #F5C542;
+  --st-bg: #080808;
+  --st-surface: #141414;
+  --st-raised: #1D1D1D;
+  --st-interactive: #282828;
+  --st-interactive-hover: #343434;
+  --st-border: #414141;
+  --st-border-strong: #555555;
+  --st-text: #F7F7F7;
+  --st-text-secondary: #D0D0D0;
+  --st-text-muted: #A6A6A6;
+  --st-text-on-brand: #101010;
+  --st-accent-rgb: 245, 197, 66;
+  --st-green-rgb: 245, 197, 66;
+  --st-bg-rgb: 8, 8, 8;
+  --st-surface-rgb: 20, 20, 20;
+  --st-raised-rgb: 29, 29, 29;
+  --st-interactive-rgb: 40, 40, 40;
+  --st-border-rgb: 65, 65, 65;
+  --st-accent-glow: rgba(245, 197, 66, .16);
+  --st-accent-subtle: rgba(245, 197, 66, .10);
+  --st-shadow-card: 0 16px 38px rgba(0, 0, 0, .34);
+}
+
+/* Establish a clear typographic ladder and readable default copy. */
+html, body {
+  background-color: var(--st-bg) !important;
+  color: var(--st-text) !important;
+}
+body {
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, .page-title, .dashboard-title, .uni-title {
+  color: var(--st-text) !important;
+  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  font-weight: 800;
+}
+h2, .section-title, .section-heading h2 {
+  color: var(--st-text) !important;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  font-weight: 750;
+}
+h3, .card-title, .panel-title {
+  color: var(--st-text) !important;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+h4, h5, h6 { color: var(--st-text) !important; }
+p, li, dd, .description, .helper-text, .muted, .caption, .meta,
+small, .stat-foot, .field-hint, .form-foot, .uni-muted {
+  color: var(--st-text-secondary);
+}
+label, legend, th, .field-label, .stat-label, .eyebrow,
+.section-kicker, .result-label, .uni-chart-heading > span {
+  color: var(--st-text-secondary);
+  font-weight: 700;
+}
+a { color: var(--st-text-secondary); }
+a:hover { color: var(--st-accent) !important; }
+::placeholder { color: #929292 !important; opacity: 1 !important; }
+
+/* Cards must be distinguishable from the black page canvas.
+   Layered charcoal gradients add depth without introducing extra brand colours. */
+:is(
+  .card, .panel, .uni-card, .tool-card, .resource-card, .support-card,
+  .profile-card, .task-picker, .learning-panel, .stat-card, .stat,
+  .uni-stat, .uni-chart-card, .chart-card, .question-card, .quiz-card,
+  .note-card, .planner-card, .summary-card, .flashcard, .chat-card,
+  .calculator-card, .feature-card, .step-card, .faq-item,
+  .testimonial-card, .cta-panel, .preview-window, .result-panel,
+  .workspace-card, .report-card, .subject-card, .score-card, .study-card,
+  .tool-panel, .learning-card, .video-card, .memory-card, .university-card,
+  .focus-panel, .focus-setup-card, .focus-reset-card, .focus-promo,
+  .notes-library, .notes-editor-panel, .mm-panel, .mm-stat, .mm-empty,
+  .mm-flashcard, .mm-library-card, .ev-search-panel, .ev-player-panel,
+  .ev-list-panel, .ev-other-sources, .ev-library-panel, .ev-video-card,
+  .ev-saved-card, .quiz-question-card, .quiz-overview-row, .quiz-finish-panel,
+  .quiz-loading-card, .quiz-result-stat, .quiz-review-card, .ai-tool-card,
+  .ai-hub-extras > div, .tutor-side-card, .tutor-composer-panel,
+  .tutor-welcome, .account-data-panel, .planner-create-option,
+  .planner-sessions-card, .planner-form-card, .hero-card,
+  .dashboard-preview, .why-card, .pathway-panel, .value-strip,
+  .at-install-banner, .at-install-help-panel, .at-chart-card,
+  .uni-course-row, .uni-result-card, .uni-add-form, .uni-note,
+  .uni-assessment-row, .st-feature-card, .st-pillar, .st-photo-card
+) {
+  color: var(--st-text) !important;
+  background-color: #171717 !important;
+  background-image:
+    radial-gradient(ellipse at 100% 0%, rgba(245,197,66,.075), transparent 48%),
+    linear-gradient(145deg, #252525 0%, #191919 52%, #111111 100%) !important;
+  border-color: #414141 !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.22);
+}
+
+/* Primary metric and hero cards get a stronger visual lead. */
+:is(.stats-grid, .uni-stats, .dashboard-stats, .stat-grid) > :is(*):first-child,
+:is(.stat-card, .uni-stat, .dashboard-stat, .hero-card, .dashboard-hero) {
+  background-image:
+    radial-gradient(ellipse at 100% 0%, rgba(245,197,66,.17), transparent 54%),
+    linear-gradient(145deg, #33302A 0%, #242321 48%, #171717 100%) !important;
+  border-color: rgba(245,197,66,.42) !important;
+}
+:is(.stats-grid, .uni-stats, .dashboard-stats, .stat-grid) > :is(*) {
+  min-width: 0;
+}
+:is(.stat-value, .stat-number, .uni-stat strong, .dashboard-stat strong,
+    .report-total, .metric-value, .gpa-value, .cgpa-value) {
+  color: var(--st-text) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.04em;
+}
+:is(.stat-value, .stat-number, .metric-value, .gpa-value, .cgpa-value) {
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+}
+:is(.stat-label, .stat-foot, .metric-label, .uni-stat span) {
+  color: var(--st-text-secondary) !important;
+}
+
+/* Yellow is the only emphasis colour. Replace legacy green, teal, blue,
+   purple and pink accents with yellow or neutral grey. */
+:is(
+  .accent, .text-green, .text-success, .success, .success-text,
+  .green, .mint, .teal, .cyan, .blue, .purple, .pink,
+  .uni-mint, .uni-credit-pill, .uni-result-grade, .uni-chart-heading span,
+  .eyebrow, .section-kicker, .result-label, .tool-choice.active,
+  .nav-link.active, .nav-link:hover, .badge, .pill, .online-pill,
+  .ai-tool-card-label, .ai-tool-card-link, .tutor-eyebrow,
+  .quiz-eyebrow, .quiz-question-meta
+) {
+  color: var(--st-accent) !important;
+}
+:is(.brand-mark, .brand-icon, .at-nav-brand-mark, .ai-brand-mark,
+    .tool-icon, .subject-icon, .quiz-answer-letter, .answer-letter,
+    .side-icon, .tutor-avatar, .welcome-orb) {
+  background: linear-gradient(145deg, #F5C542, #DFAF28) !important;
+  color: #101010 !important;
+  border-color: rgba(245,197,66,.5) !important;
+}
+:is(.progress-fill, .uni-chart-track span, .uni-grade-track i,
+    .quiz-progress-fill, .focus-progress-fill) {
+  background: linear-gradient(90deg, #DFAF28, #F5C542) !important;
+}
+
+/* Button hierarchy: primary = yellow; secondary = raised charcoal; tertiary = quiet. */
+:is(button, .button, .btn, [role="button"], input[type="submit"], input[type="button"]) {
+  color: var(--st-text) !important;
+  border-color: #555555;
+}
+:is(.primary, .button-primary, .btn-primary, .button.primary,
+    .button-primary, .st-btn-primary, .submit-row button, .submit-row button *,
+    .quiz-submit, .quiz-finish, .tutor-composer-bottom button,
+    .tutor-composer-send, .primary-action, #submit-learning) {
+  color: #101010 !important;
+  background: linear-gradient(135deg, #FFD75E 0%, #F5C542 58%, #DFAF28 100%) !important;
+  border: 1px solid rgba(255,215,94,.6) !important;
+  font-weight: 800 !important;
+  box-shadow: 0 7px 18px rgba(245,197,66,.12);
+}
+:is(.primary, .button-primary, .btn-primary, .button.primary,
+    .st-btn-primary, .submit-row button, .quiz-submit, .quiz-finish,
+    .tutor-composer-bottom button, .tutor-composer-send, .primary-action,
+    #submit-learning):hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+:is(.secondary, .button-secondary, .btn-secondary, .st-btn-secondary,
+    .quiz-nav-button, .quiz-dashboard-button, .icon-button) {
+  color: var(--st-text) !important;
+  background: linear-gradient(145deg, #303030, #202020) !important;
+  border: 1px solid #555555 !important;
+}
+:is(.ghost, .tertiary, .text-button, .back-link, .quiz-hint-button) {
+  color: var(--st-text-secondary) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+:is(button, .button, .btn, [role="button"], a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--st-accent) !important;
+  outline-offset: 3px;
+}
+button:disabled, .button:disabled, .btn:disabled {
+  opacity: .58 !important;
+}
+
+/* Fix the black-on-black and dark-on-dark control problem. */
+:is(input, select, textarea, .field input, .field select,
+    .learning-panel input, .learning-panel textarea, .learning-panel select,
+    .tutor-context input, .tutor-composer textarea) {
+  color: var(--st-text) !important;
+  background: #202020 !important;
+  border: 1px solid #555555 !important;
+  caret-color: var(--st-accent);
+}
+:is(input, select, textarea):focus {
+  border-color: var(--st-accent) !important;
+  box-shadow: 0 0 0 3px rgba(245,197,66,.15) !important;
+}
+:is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--st-accent) !important;
+}
+:is(.quiz-answer-option, .answer-option, .tool-choice, .nav-link,
+    .notes-list-item, .uni-nav a, .uni-nav button, .ai-global-nav a,
+    .ai-global-nav button, .ai-topbar nav a, .ai-topbar nav button) {
+  color: var(--st-text-secondary) !important;
+}
+:is(.quiz-answer-option, .answer-option, .notes-list-item, .uni-course-row,
+    .uni-result-card, .subject-row, .table-wrap, .table-container) {
+  border-color: #454545 !important;
+}
+:is(.quiz-answer-option:hover:not(:disabled), .answer-option:hover:not(:disabled),
+    .answer-option.selected, .tool-choice.active, .nav-link.active,
+    .notes-list-item[aria-current="true"]) {
+  color: var(--st-text) !important;
+  background: rgba(245,197,66,.10) !important;
+  border-color: rgba(245,197,66,.58) !important;
+}
+
+/* Tables, lists and separators should create structure, not visual noise. */
+table { color: var(--st-text) !important; }
+th { color: #E0E0E0 !important; background: #252525 !important; }
+td { color: #D0D0D0 !important; }
+:is(th, td, .subject-row, .uni-assessment-row) {
+  border-color: #414141 !important;
+}
+:is(.empty, .empty-state, .uni-empty, .notice, .callout, .tool-note) {
+  color: var(--st-text-secondary) !important;
+  background: linear-gradient(145deg, #222222, #171717) !important;
+  border-color: #494949 !important;
+}
+:is(.notice.error, .error, .error-text, .field-error) {
+  color: #F5C542 !important;
+}
+hr, .divider, .section-divider {
+  border-color: #414141 !important;
+}
+
+/* Landing page: preserve the photography, but make headings and CTAs legible
+   and replace violet/pink brand treatments with yellow/grey. */
+.st-gradient-text, .st-brand-word span, .st-eyebrow,
+.st-feature-icon, .st-pillar-icon, .st-hero-note {
+  color: var(--st-accent) !important;
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.st-hero-shade {
+  background: linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.76) 48%, rgba(0,0,0,.22) 100%) !important;
+}
+.st-hero-stage, .st-media-frame, .st-photo-card {
+  border-color: #414141 !important;
+}
+.st-btn-glass {
+  color: #F7F7F7 !important;
+  background: rgba(20,20,20,.82) !important;
+  border-color: #777777 !important;
+}
+
+/* Keep text readable inside cards even when older page CSS sets dark copy. */
+:is(
+  .card, .panel, .uni-card, .tool-card, .resource-card, .support-card,
+  .profile-card, .task-picker, .learning-panel, .stat-card, .uni-stat,
+  .uni-chart-card, .question-card, .quiz-card, .note-card, .planner-card,
+  .summary-card, .flashcard, .chat-card, .feature-card, .step-card,
+  .faq-item, .testimonial-card, .result-panel, .workspace-card,
+  .report-card, .subject-card, .score-card, .study-card, .tool-panel,
+  .learning-card, .video-card, .memory-card, .university-card,
+  .focus-panel, .focus-setup-card, .notes-library, .notes-editor-panel,
+  .quiz-question-card, .quiz-overview-row, .quiz-finish-panel,
+  .quiz-loading-card, .quiz-result-stat, .quiz-review-card, .ai-tool-card,
+  .tutor-side-card, .tutor-composer-panel, .tutor-welcome,
+  .planner-create-option, .planner-sessions-card, .planner-form-card
+) :is(p, li, span, small, label, strong, em, b, a) {
+  text-shadow: none;
+}
+:is(.card, .panel, .uni-card, .tool-card, .learning-panel,
+    .quiz-question-card, .quiz-review-card, .ai-tool-card) :is(p, small, li, label) {
+  color: var(--st-text-secondary);
+}
+
+
+/* Catch legacy component names that encode retired accent colours. */
+:is(
+  [class*="green"], [class*="mint"], [class*="teal"], [class*="cyan"],
+  [class*="purple"], [class*="pink"], [class*="violet"]
+) {
+  color: var(--st-accent) !important;
+  border-color: rgba(245,197,66,.48) !important;
+}
+:is(
+  .status-dot, .online-dot, .success-dot, .green-dot, .mint-dot,
+  .teal-dot, .cyan-dot, .purple-dot, .pink-dot, .progress-fill,
+  .progress-bar-fill, .level-progress-fill, .xp-progress-fill
+) {
+  background: linear-gradient(90deg, #DFAF28, #F5C542) !important;
+  box-shadow: none !important;
+}
+:is(
+  .status-pill, .success-pill, .green-pill, .mint-pill, .teal-pill,
+  .cyan-pill, .purple-pill, .pink-pill, .success-badge
+) {
+  color: var(--st-accent) !important;
+  background: rgba(245,197,66,.11) !important;
+  border-color: rgba(245,197,66,.38) !important;
+}
+:is(.error, .danger, .warning, .success, .feedback-correct, .feedback-incorrect) {
+  color: var(--st-accent) !important;
+}
+:is(.error, .danger, .warning, .success, .feedback-correct, .feedback-incorrect) :is(svg, i) {
+  color: var(--st-accent) !important;
+  fill: currentColor;
+}
+
+/* Make section hierarchy explicit: section headings lead, card headings follow,
+   metadata stays quieter, and actions remain visually distinct. */
+:is(.section-heading, .section-head, .section-header, .panel-heading,
+    .dashboard-section-heading, .uni-section-heading) {
+  margin-block: 30px 14px;
+}
+:is(.section-heading, .section-head, .section-header,
+    .dashboard-section-heading, .uni-section-heading) > :is(h2, h3) {
+  margin-bottom: 5px;
+}
+:is(.section-heading, .section-head, .section-header,
+    .dashboard-section-heading, .uni-section-heading) > p {
+  color: var(--st-text-muted) !important;
+  font-size: .875rem;
+  line-height: 1.55;
+}
+:is(.card, .panel, .uni-card, .tool-card, .learning-panel,
+    .quiz-question-card, .quiz-review-card, .ai-tool-card) :is(h1, h2, h3, h4) {
+  margin-top: 0;
+}
+:is(.card, .panel, .uni-card, .tool-card, .learning-panel,
+    .quiz-question-card, .quiz-review-card, .ai-tool-card) :is(.eyebrow, .section-kicker, .result-label) {
+  color: var(--st-accent) !important;
+  letter-spacing: .12em;
+}
+:is(.card, .panel, .uni-card, .tool-card, .learning-panel) :is(p, li, small, .description, .helper-text) {
+  line-height: 1.65;
+}
+
+
+/* Neutralize legacy colour-filled accents as well as their text colours. */
+:is(
+  [class*="green-bg"], [class*="green-"], [class*="mint-bg"], [class*="mint-"],
+  [class*="teal-bg"], [class*="teal-"], [class*="cyan-bg"], [class*="cyan-"],
+  [class*="purple-bg"], [class*="purple-"], [class*="pink-bg"], [class*="pink-"],
+  [class*="violet-bg"], [class*="violet-"]
+):not(svg):not(path) {
+  background-color: rgba(245,197,66,.10) !important;
+  background-image: none !important;
+  border-color: rgba(245,197,66,.42) !important;
+  color: var(--st-accent) !important;
+}
+:is(.st-feature-icon, .st-pillar-icon, .ai-tool-card-icon, .tool-icon,
+    .quiz-answer-letter, .answer-letter, .subject-icon) {
+  background: rgba(245,197,66,.13) !important;
+  color: var(--st-accent) !important;
+  border: 1px solid rgba(245,197,66,.28) !important;
+}
+:is([class*="dashboard-card"], [class*="dashboard-stat"],
+    [class*="dashboard-feature"], [class*="metric-card"]) {
+  background-color: #191919 !important;
+  background-image:
+    radial-gradient(ellipse at 100% 0%, rgba(245,197,66,.075), transparent 48%),
+    linear-gradient(145deg, #292929 0%, #1B1B1B 55%, #121212 100%) !important;
+  border: 1px solid #454545 !important;
+  color: var(--st-text) !important;
+}

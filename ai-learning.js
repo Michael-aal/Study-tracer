@@ -151,7 +151,7 @@
     if (action === "quiz") {
       const heading = document.querySelector(".ai-tool-page-hero h1");
       const description = document.querySelector(".ai-tool-page-hero p:not(.back-link)");
-      if (heading) heading.textContent = "Only Quiz";
+      if (heading) heading.textContent = "Quiz";
       if (description) description.textContent = "Create practice questions to test your understanding.";
       $("content-label").textContent = copy.label;
       $("content").placeholder = copy.placeholder;
@@ -516,7 +516,7 @@
       }
       localStorage.removeItem(ATTEMPT_KEY);
       if (savedAttempt.status === "COMPLETED") {
-        setNotice("Your previous Only Quiz is complete. You can start a new one now.");
+        setNotice("Your previous Quiz is complete. You can start a new one now.");
       }
     } catch (error) {
       if (/quiz attempt not found|not found|expired/i.test(error.message || "")) {
