@@ -48,7 +48,7 @@
       failureNotice.append(heading, message, retry);
       app.replaceChildren(failureNotice);
     }
-    if (failureNotice.parentNode !== app) app.replaceChildren(failureNotice);
+    if (failureNotice.parentNode !== app.parentNode) app.before(failureNotice);
     failureNotice.querySelector('[data-auth-heading]').textContent = titleText;
     failureNotice.querySelector('[data-auth-message]').textContent = messageText;
     const retry = failureNotice.querySelector('[data-auth-retry]');
@@ -60,9 +60,6 @@
   async function verifySession() {
     if (checking) return { authorized: false, unavailable: true };
     checking = true;
-    showFailure('Checking your session…', 'Contacting the account service. If it has been idle, it may need a little time to start.');
-    const button = failureNotice?.querySelector('[data-auth-retry]');
-    if (button) { button.disabled = true; button.textContent = 'Checking…'; }
     const controller = new AbortController();
     // Render free instances can take about a minute to wake after idling.
     const timeout = setTimeout(() => controller.abort(), 75000);
@@ -100,9 +97,9 @@
       return { authorized: true, user: data.user };
     } catch (error) {
       if (error.name === 'AbortError') {
-        showFailure('The account service is taking longer than expected.', 'It may still be starting. Check your connection and try verification again.');
+        showFailure('Your dashboard is available, but sign-in verification is taking longer than expected.', 'Your saved data stays on this device. Try again to reconnect and sync it.');
       } else {
-        showFailure('We could not reach the account service.', 'Check your connection and try verification again. Your session has not been cleared.');
+        showFailure('Your dashboard is open, but sign-in could not be verified.', 'Check your connection and try again. Your saved data stays on this device.');
       }
       console.warn('Dashboard session verification failed', error.name || 'Error');
       return { authorized: false, unavailable: true };
