@@ -48,6 +48,7 @@
       failureNotice.append(heading, message, retry);
       app.replaceChildren(failureNotice);
     }
+    if (failureNotice.parentNode !== app) app.replaceChildren(failureNotice);
     failureNotice.querySelector('[data-auth-heading]').textContent = titleText;
     failureNotice.querySelector('[data-auth-message]').textContent = messageText;
     const retry = failureNotice.querySelector('[data-auth-retry]');
