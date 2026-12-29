@@ -167,7 +167,7 @@ body :is(button, .button, .btn, [role="button"], input[type="submit"]) {
     box-shadow .16s ease, transform .16s ease;
 }
 body :is(.button, .btn, .primary, .button-primary, .btn-primary, button[type="submit"], input[type="submit"]) {
-  border-color: rgba(var(--st-accent-rgb), .35) !important;
+  border: 1px solid rgba(var(--st-accent-rgb), .42) !important;
   color: var(--st-bg) !important;
   background: linear-gradient(135deg, var(--st-accent), var(--st-accent)) !important;
 }
@@ -324,10 +324,6 @@ html[data-theme="dark"] body :is(
 
 
 /* Student workspace clarity pass: quiet neutral outlines, clear controls, restrained gold. */
-html[data-theme="dark"] body:is(.dashboard-page, .university-page) {
-  --student-card-edge: rgba(190, 198, 190, .20);
-  --student-control-edge: rgba(190, 198, 190, .30);
-}
 html[data-theme="dark"] body .app-shell .card,
 html[data-theme="dark"] body .app-shell .dashboard-streak-card,
 html[data-theme="dark"] body .app-shell .dashboard-snapshot-card,
@@ -343,6 +339,8 @@ html[data-theme="dark"] body .uni-main .uni-add-form,
 html[data-theme="dark"] body .uni-main .uni-assessment-row {
   border: 1px solid var(--student-card-edge, rgba(190, 198, 190, .20)) !important;
 }
+html[data-theme="dark"] body #app button,
+html[data-theme="dark"] body #app .button,
 html[data-theme="dark"] body .app-shell .button,
 html[data-theme="dark"] body .uni-main .button,
 html[data-theme="dark"] body .uni-main button:not(.uni-sidebar-toggle) {
