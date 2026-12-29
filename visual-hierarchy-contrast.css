@@ -394,3 +394,500 @@ hr, .divider, .section-divider {
   border: 1px solid #454545 !important;
   color: var(--st-text) !important;
 }
+
+
+/* Final site-wide button contrast audit.
+   These rules are deliberately last and do not reset ordinary button backgrounds. */
+html[data-theme="dark"] body :is(
+  button, [role="button"], input[type="button"], input[type="submit"],
+  .button, .btn, a.button, a.btn
+) {
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
+}
+
+/* Brand actions: dark, high-contrast copy on the yellow brand surface. */
+html[data-theme="dark"] body :is(
+  .primary, .button.primary, .button-primary, .btn-primary, .primary-button,
+  .submit-button, .cta-button, .st-btn-primary,
+  .button-small, .premium-buy, .mm-primary, .quiz-submit,
+  .quiz-next-button, .quiz-finish-button, .quiz-primary-link,
+  .primary-tool-button, .ev-library-watch, .st-pathway-tab.active,
+  .submit-row button, button[type="submit"], input[type="submit"]
+) {
+  color: #101010 !important;
+  -webkit-text-fill-color: #101010 !important;
+  background: linear-gradient(135deg, #FFD75E 0%, #F5C542 58%, #DFAF28 100%) !important;
+  background-color: #F5C542 !important;
+  border-color: rgba(255,215,94,.68) !important;
+}
+html[data-theme="dark"] body :is(
+  .primary, .button.primary, .button-primary, .btn-primary, .primary-button,
+  .submit-button, .cta-button, .st-btn-primary,
+  .button-small, .premium-buy, .mm-primary, .quiz-submit,
+  .quiz-next-button, .quiz-finish-button, .quiz-primary-link,
+  .primary-tool-button, .ev-library-watch, .st-pathway-tab.active,
+  .submit-row button, button[type="submit"], input[type="submit"]
+) :is(span, small, strong, i, svg) {
+  color: #101010 !important;
+  -webkit-text-fill-color: #101010 !important;
+}
+
+/* Neutral and secondary actions stay on charcoal with light text. */
+html[data-theme="dark"] body :is(
+  .secondary, .button.secondary, .button-secondary, .btn-secondary,
+  .st-btn-secondary, .mm-secondary, .quiz-secondary-link,
+  .quiz-nav-button, .quiz-dashboard-button, .icon-button,
+  .challenge-button.secondary
+) {
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
+}
+
+/* Destructive actions remain distinct and readable instead of inheriting dark ink. */
+html[data-theme="dark"] body :is(
+  .danger, .danger-button, .at-nav-danger, .challenge-button.danger, .ad-logout-btn
+) {
+  color: #FECACA !important;
+  -webkit-text-fill-color: #FECACA !important;
+}
+
+/* Explicitly protect answer labels and their letter tiles. */
+html[data-theme="dark"] body :is(.quiz-answer-option, .answer-option) :is(.quiz-answer-letter, .answer-letter) {
+  color: #101010 !important;
+  -webkit-text-fill-color: #101010 !important;
+}
+html[data-theme="dark"] body .challenge-option .challenge-option-key {
+  color: var(--st-accent) !important;
+  -webkit-text-fill-color: var(--st-accent) !important;
+}
+
+/* Disabled controls remain readable and clearly inactive. */
+html[data-theme="dark"] body :is(
+  button:disabled, .button:disabled, .btn:disabled,
+  [role="button"][aria-disabled="true"],
+  input[type="button"]:disabled, input[type="submit"]:disabled
+) {
+  color: var(--st-text-muted) !important;
+  -webkit-text-fill-color: var(--st-text-muted) !important;
+  background-color: #282828 !important;
+  border-color: #555555 !important;
+  opacity: .72 !important;
+}
+
+/* Final legibility audit — dark surfaces always use white foregrounds.
+   Keep existing charcoal/yellow gradients; this pass changes foregrounds,
+   not the overall card or button backgrounds. */
+html[data-theme="dark"] body :is(
+  .card, .panel, .stat-card, .stat, .uni-hero, .uni-stat,
+  .uni-course-row, .uni-result-card, .uni-add-form, .uni-note,
+  [class*="-card"], [class*="-panel"], [class*="-workspace"],
+  [class*="-library"], [class*="-session"],
+  .summary-output, .file-drop, .notification-note, .empty-sessions,
+  .notes-toolbar, .notes-empty-editor, .notes-editor-footer,
+  .ev-player-meta, .ev-study-tip, .ev-empty, .ev-source-grid a,
+  .planner-session, .planner-filters, .english-lesson, .english-answer
+),
+html[data-theme="dark"] body :is(
+  .card, .panel, .stat-card, .stat, .uni-hero, .uni-stat,
+  .uni-course-row, .uni-result-card, .uni-add-form, .uni-note,
+  [class*="-card"], [class*="-panel"], [class*="-workspace"],
+  [class*="-library"], [class*="-session"],
+  .summary-output, .file-drop, .notification-note, .empty-sessions,
+  .notes-toolbar, .notes-empty-editor, .notes-editor-footer,
+  .ev-player-meta, .ev-study-tip, .ev-empty, .ev-source-grid a,
+  .planner-session, .planner-filters, .english-lesson, .english-answer
+) * {
+  color: #F7F7F7 !important;
+  -webkit-text-fill-color: #F7F7F7 !important;
+}
+
+/* Dark buttons and icon controls: white labels and white glyphs, including
+   nested spans that older tool styles previously coloured almost black. */
+html[data-theme="dark"] body :is(
+  button, .button, .btn, [role="button"], input[type="button"], input[type="reset"]
+):not(:is(
+  .primary, .button-primary, .btn-primary, .button.primary,
+  .st-btn-primary, .primary-action, .submit-button, .cta-button,
+  .quiz-submit, .quiz-finish, .quiz-finish-button, .primary-tool-button,
+  .english-primary, .notes-create-btn, .notes-save-btn, .mm-primary,
+  .ev-library-watch, .ev-search-row button, .at-notes-launcher,
+  .at-install-primary, .at-install-help-close, .tutor-send-button,
+  .tutor-video-link, .tutor-composer-send, .tutor-icon-button.is-recording,
+  .story-generator-controls button, .story-listen, .calc-key.equals,
+  .submit-row button, .tutor-composer-bottom button, #submit-learning
+)),
+html[data-theme="dark"] body :is(
+  button, .button, .btn, [role="button"], input[type="button"], input[type="reset"]
+):not(:is(
+  .primary, .button-primary, .btn-primary, .button.primary,
+  .st-btn-primary, .primary-action, .submit-button, .cta-button,
+  .quiz-submit, .quiz-finish, .quiz-finish-button, .primary-tool-button,
+  .english-primary, .notes-create-btn, .notes-save-btn, .mm-primary,
+  .ev-library-watch, .ev-search-row button, .at-notes-launcher,
+  .at-install-primary, .at-install-help-close, .tutor-send-button,
+  .tutor-video-link, .tutor-composer-send, .tutor-icon-button.is-recording,
+  .story-generator-controls button, .story-listen, .calc-key.equals,
+  .submit-row button, .tutor-composer-bottom button, #submit-learning
+)) * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html[data-theme="dark"] body :is(
+  button, .button, .btn, [role="button"]
+):not(:is(
+  .primary, .button-primary, .btn-primary, .button.primary,
+  .st-btn-primary, .primary-action, .submit-button, .cta-button,
+  .quiz-submit, .quiz-finish, .quiz-finish-button, .primary-tool-button,
+  .english-primary, .notes-create-btn, .notes-save-btn, .mm-primary,
+  .ev-library-watch, .ev-search-row button, .at-notes-launcher,
+  .at-install-primary, .at-install-help-close, .tutor-send-button,
+  .tutor-video-link, .tutor-composer-send, .tutor-icon-button.is-recording,
+  .story-generator-controls button, .story-listen, .calc-key.equals,
+  .submit-row button, .tutor-composer-bottom button, #submit-learning
+)) svg,
+html[data-theme="dark"] body :is(
+  button, .button, .btn, [role="button"]
+):not(:is(
+  .primary, .button-primary, .btn-primary, .button.primary,
+  .st-btn-primary, .primary-action, .submit-button, .cta-button,
+  .quiz-submit, .quiz-finish, .quiz-finish-button, .primary-tool-button,
+  .english-primary, .notes-create-btn, .notes-save-btn, .mm-primary,
+  .ev-library-watch, .ev-search-row button, .at-notes-launcher,
+  .at-install-primary, .at-install-help-close, .tutor-send-button,
+  .tutor-video-link, .tutor-composer-send, .tutor-icon-button.is-recording,
+  .story-generator-controls button, .story-listen, .calc-key.equals,
+  .submit-row button, .tutor-composer-bottom button, #submit-learning
+)) svg * {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+html[data-theme="dark"] body :is(
+  button, .button, .btn, [role="button"]
+):not(:is(
+  .primary, .button-primary, .btn-primary, .button.primary,
+  .st-btn-primary, .primary-action, .submit-button, .cta-button,
+  .quiz-submit, .quiz-finish, .quiz-finish-button, .primary-tool-button,
+  .english-primary, .notes-create-btn, .notes-save-btn, .mm-primary,
+  .ev-library-watch, .ev-search-row button, .at-notes-launcher,
+  .at-install-primary, .at-install-help-close, .tutor-send-button,
+  .tutor-video-link, .tutor-composer-send, .tutor-icon-button.is-recording,
+  .story-generator-controls button, .story-listen, .calc-key.equals,
+  .submit-row button, .tutor-composer-bottom button, #submit-learning
+)) svg [fill]:not([fill="none"]) {
+  fill: #FFFFFF !important;
+}
+
+/* Yellow-gradient primary actions keep dark ink for strong contrast. */
+html[data-theme="dark"] body :is(
+  .primary, .button-primary, .btn-primary, .button.primary,
+  .st-btn-primary, .primary-action, .submit-button, .cta-button,
+  .quiz-submit, .quiz-finish, .quiz-finish-button, .primary-tool-button,
+  .english-primary, .notes-create-btn, .notes-save-btn, .mm-primary,
+  .ev-library-watch, .ev-search-row button, .at-notes-launcher,
+  .at-install-primary, .at-install-help-close, .tutor-send-button,
+  .tutor-video-link, .tutor-composer-send, .tutor-icon-button.is-recording,
+  .story-generator-controls button, .story-listen, .calc-key.equals,
+  .submit-row button, .tutor-composer-bottom button, #submit-learning
+),
+html[data-theme="dark"] body :is(
+  .primary, .button-primary, .btn-primary, .button.primary,
+  .st-btn-primary, .primary-action, .submit-button, .cta-button,
+  .quiz-submit, .quiz-finish, .quiz-finish-button, .primary-tool-button,
+  .english-primary, .notes-create-btn, .notes-save-btn, .mm-primary,
+  .ev-library-watch, .ev-search-row button, .at-notes-launcher,
+  .at-install-primary, .at-install-help-close, .tutor-send-button,
+  .tutor-video-link, .tutor-composer-send, .tutor-icon-button.is-recording,
+  .story-generator-controls button, .story-listen, .calc-key.equals,
+  .submit-row button, .tutor-composer-bottom button, #submit-learning
+) * {
+  color: #17130A !important;
+  -webkit-text-fill-color: #17130A !important;
+}
+html[data-theme="dark"] body :is(
+  .primary, .button-primary, .btn-primary, .button.primary,
+  .st-btn-primary, .primary-action, .submit-button, .cta-button,
+  .quiz-submit, .quiz-finish, .quiz-finish-button, .primary-tool-button,
+  .english-primary, .notes-create-btn, .notes-save-btn, .mm-primary,
+  .ev-library-watch, .ev-search-row button, .at-notes-launcher,
+  .at-install-primary, .at-install-help-close, .tutor-send-button,
+  .tutor-video-link, .tutor-composer-send, .tutor-icon-button.is-recording,
+  .story-generator-controls button, .story-listen, .calc-key.equals,
+  .submit-row button, .tutor-composer-bottom button, #submit-learning
+) svg,
+html[data-theme="dark"] body :is(
+  .primary, .button-primary, .btn-primary, .button.primary,
+  .st-btn-primary, .primary-action, .submit-button, .cta-button,
+  .quiz-submit, .quiz-finish, .quiz-finish-button, .primary-tool-button,
+  .english-primary, .notes-create-btn, .notes-save-btn, .mm-primary,
+  .ev-library-watch, .ev-search-row button, .at-notes-launcher,
+  .at-install-primary, .at-install-help-close, .tutor-send-button,
+  .tutor-video-link, .tutor-composer-send, .tutor-icon-button.is-recording,
+  .story-generator-controls button, .story-listen, .calc-key.equals,
+  .submit-row button, .tutor-composer-bottom button, #submit-learning
+) svg * {
+  color: #17130A !important;
+  stroke: #17130A !important;
+}
+html[data-theme="dark"] body :is(
+  .primary, .button-primary, .btn-primary, .button.primary,
+  .st-btn-primary, .primary-action, .submit-button, .cta-button,
+  .quiz-submit, .quiz-finish, .quiz-finish-button, .primary-tool-button,
+  .english-primary, .notes-create-btn, .notes-save-btn, .mm-primary,
+  .ev-library-watch, .ev-search-row button, .at-notes-launcher,
+  .at-install-primary, .at-install-help-close, .tutor-send-button,
+  .tutor-video-link, .tutor-composer-send, .tutor-icon-button.is-recording,
+  .story-generator-controls button, .story-listen, .calc-key.equals,
+  .submit-row button, .tutor-composer-bottom button, #submit-learning
+) svg [fill]:not([fill="none"]) {
+  fill: #17130A !important;
+}
+
+/* Icon tiles use a dark surface with a clearly visible white glyph. */
+html[data-theme="dark"] body :is(
+  .ai-tool-card-icon, .tool-icon, .subject-icon,
+  .quiz-answer-letter, .answer-letter, .side-icon, .tutor-avatar,
+  .welcome-orb, .file-drop-icon, .planner-clock, .notes-empty-icon
+) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: linear-gradient(145deg, #363636, #202020) !important;
+  border: 1px solid rgba(245,197,66,.38) !important;
+}
+
+/* Keep active selections dark with a yellow edge so their white text stays clear. */
+html[data-theme="dark"] body :is(
+  .nav-link.active, .uni-nav .uni-nav-active,
+  .answer-option.selected, .answer-option.answer-correct,
+  .quiz-answer-option[aria-pressed="true"], .tool-choice.active,
+  .planner-filters button.active, .english-category.active,
+  .english-lesson[aria-expanded="true"], .english-answer.correct,
+  .notes-list-item[aria-current="true"]
+) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: linear-gradient(145deg, #38311D, #24221B) !important;
+  border-color: rgba(245,197,66,.68) !important;
+}
+html[data-theme="dark"] body :is(
+  .nav-link.active, .uni-nav .uni-nav-active,
+  .answer-option.selected, .answer-option.answer-correct,
+  .quiz-answer-option[aria-pressed="true"], .tool-choice.active,
+  .planner-filters button.active, .english-category.active,
+  .english-lesson[aria-expanded="true"], .english-answer.correct,
+  .notes-list-item[aria-current="true"]
+) * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Repair known tool-specific dark-on-dark or same-colour states. */
+html[data-theme="dark"] body .summary-output :is(h1,h2,h3,h4),
+html[data-theme="dark"] body .english-secondary,
+html[data-theme="dark"] body .file-drop,
+html[data-theme="dark"] body .notification-note,
+html[data-theme="dark"] body .planner-session-actions button {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html[data-theme="dark"] body :is(.file-drop, .notification-note) {
+  background: linear-gradient(145deg, #292929, #171717) !important;
+  border-color: rgba(245,197,66,.42) !important;
+}
+html[data-theme="dark"] body :is(.session-status, .session-status.done) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: linear-gradient(145deg, #343434, #202020) !important;
+  border: 1px solid rgba(245,197,66,.4) !important;
+}
+html[data-theme="dark"] body .planner-session-actions button {
+  background: linear-gradient(145deg, #303030, #202020) !important;
+  border: 1px solid #555555 !important;
+}
+html[data-theme="dark"] body .planner-session-actions button[data-remove] {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border-color: rgba(245,197,66,.5) !important;
+}
+/* Preserve yellow brand marks: dark ink remains correct on their yellow fill. */
+html[data-theme="dark"] body :is(
+  .brand-mark, .brand-icon, .at-nav-brand-mark, .ai-brand-mark,
+  .mm-brand-mark, .ev-brand-mark
+) {
+  color: #17130A !important;
+  -webkit-text-fill-color: #17130A !important;
+}
+
+
+/* ================================================================
+   STRICT BRAND / LEGIBILITY RULES (final override)
+   - All readable text and icons are white.
+   - Grey is a background treatment only (primarily icon tiles).
+   - The page canvas stays black.
+   - Yellow is paired with black, never grey, for card gradients.
+   ================================================================ */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: #080808 !important;
+  color: #FFFFFF !important;
+}
+
+/* White is the only foreground/text colour across every page and tool.
+   This intentionally overrides muted/secondary/legacy accent text colours. */
+html[data-theme="dark"] body,
+html[data-theme="dark"] body *:not(svg):not(path):not(input):not(textarea) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html[data-theme="dark"] body svg,
+html[data-theme="dark"] body svg *,
+html[data-theme="dark"] body i,
+html[data-theme="dark"] body [class*="icon"],
+html[data-theme="dark"] body [class*="Icon"] {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  fill: currentColor;
+}
+html[data-theme="dark"] body svg [fill="none"],
+html[data-theme="dark"] body svg [stroke="none"] {
+  fill: none !important;
+  stroke: none !important;
+}
+html[data-theme="dark"] body input,
+html[data-theme="dark"] body textarea,
+html[data-theme="dark"] body select,
+html[data-theme="dark"] body option,
+html[data-theme="dark"] body ::placeholder {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  caret-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* Keep the canvas black. Cards use black-to-yellow gradients only;
+   never place yellow on a grey card surface. */
+html[data-theme="dark"] body :is(
+  .card, .panel, .uni-card, .tool-card, .resource-card, .support-card,
+  .profile-card, .task-picker, .learning-panel, .stat-card, .stat,
+  .uni-stat, .uni-chart-card, .chart-card, .question-card, .quiz-card,
+  .note-card, .planner-card, .summary-card, .flashcard, .chat-card,
+  .calculator-card, .feature-card, .step-card, .faq-item,
+  .testimonial-card, .cta-panel, .preview-window, .result-panel,
+  .workspace-card, .report-card, .subject-card, .score-card, .study-card,
+  .tool-panel, .learning-card, .video-card, .memory-card, .university-card,
+  .focus-panel, .focus-setup-card, .focus-reset-card, .focus-promo,
+  .notes-library, .notes-editor-panel, .mm-panel, .mm-stat, .mm-empty,
+  .mm-flashcard, .mm-library-card, .ev-search-panel, .ev-player-panel,
+  .ev-list-panel, .ev-other-sources, .ev-library-panel, .ev-video-card,
+  .ev-saved-card, .quiz-question-card, .quiz-overview-row, .quiz-finish-panel,
+  .quiz-loading-card, .quiz-result-stat, .quiz-review-card, .ai-tool-card,
+  .ai-hub-extras > div, .tutor-side-card, .tutor-composer-panel,
+  .tutor-welcome, .account-data-panel, .planner-create-option,
+  .planner-sessions-card, .planner-form-card, .hero-card,
+  .dashboard-preview, .why-card, .pathway-panel, .value-strip,
+  .at-install-banner, .at-install-help-panel, .at-chart-card,
+  .uni-course-row, .uni-result-card, .uni-add-form, .uni-note,
+  .uni-assessment-row, .st-feature-card, .st-pillar, .st-photo-card,
+  [class*="-card"], [class*="-panel"], [class*="-workspace"],
+  [class*="-library"], [class*="-session"]
+) {
+  background-color: #111111 !important;
+  background-image:
+    radial-gradient(ellipse at 100% 0%, rgba(245,197,66,.16), transparent 48%),
+    linear-gradient(145deg, #28220F 0%, #17140B 44%, #090909 100%) !important;
+  border-color: rgba(245,197,66,.32) !important;
+  color: #FFFFFF !important;
+}
+
+/* Grey is reserved for backgrounds, never text. Use it for icon containers. */
+html[data-theme="dark"] body :is(
+  .brand-mark, .brand-icon, .at-nav-brand-mark, .ai-brand-mark,
+  .tool-icon, .subject-icon, .quiz-answer-letter, .answer-letter,
+  .side-icon, .tutor-avatar, .welcome-orb, .file-drop-icon,
+  .planner-clock, .notes-empty-icon, .ai-tool-card-icon,
+  .st-feature-icon, .st-pillar-icon
+) {
+  background: linear-gradient(145deg, #454545, #303030) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1px solid #555555 !important;
+}
+html[data-theme="dark"] body :is(
+  .brand-mark, .brand-icon, .at-nav-brand-mark, .ai-brand-mark,
+  .tool-icon, .subject-icon, .quiz-answer-letter, .answer-letter,
+  .side-icon, .tutor-avatar, .welcome-orb, .file-drop-icon,
+  .planner-clock, .notes-empty-icon, .ai-tool-card-icon,
+  .st-feature-icon, .st-pillar-icon
+) svg,
+html[data-theme="dark"] body :is(
+  .brand-mark, .brand-icon, .at-nav-brand-mark, .ai-brand-mark,
+  .tool-icon, .subject-icon, .quiz-answer-letter, .answer-letter,
+  .side-icon, .tutor-avatar, .welcome-orb, .file-drop-icon,
+  .planner-clock, .notes-empty-icon, .ai-tool-card-icon,
+  .st-feature-icon, .st-pillar-icon
+) svg * {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+/* Buttons: dark/charcoal controls always use white text and icons.
+   Yellow emphasis is used as a border/accent on black, not yellow+grey. */
+html[data-theme="dark"] body :is(
+  button, .button, .btn, [role="button"], input[type="button"],
+  input[type="submit"], input[type="reset"], a.button, a.btn
+) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background-color: #171717 !important;
+  border-color: rgba(245,197,66,.42) !important;
+}
+html[data-theme="dark"] body :is(
+  button, .button, .btn, [role="button"], a.button, a.btn
+) svg,
+html[data-theme="dark"] body :is(
+  button, .button, .btn, [role="button"], a.button, a.btn
+) svg * {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+html[data-theme="dark"] body :is(
+  .primary, .button-primary, .btn-primary, .button.primary,
+  .primary-button, .primary-action, .submit-button, .cta-button,
+  .st-btn-primary, .quiz-submit, .quiz-finish, .quiz-finish-button,
+  .primary-tool-button, button[type="submit"], input[type="submit"]
+) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: linear-gradient(135deg, #F5C542 0%, #29210D 34%, #080808 100%) !important;
+  border: 1px solid rgba(245,197,66,.72) !important;
+}
+html[data-theme="dark"] body :is(
+  .primary, .button-primary, .btn-primary, .button.primary,
+  .primary-button, .primary-action, .submit-button, .cta-button,
+  .st-btn-primary, .quiz-submit, .quiz-finish, .quiz-finish-button,
+  .primary-tool-button, button[type="submit"], input[type="submit"]
+) * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html[data-theme="dark"] body :is(
+  button:disabled, .button:disabled, .btn:disabled,
+  [role="button"][aria-disabled="true"]
+) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: .72 !important;
+}
+
+/* Remove white surfaces and all grey/yellow text exceptions globally. */
+html[data-theme="dark"] body :is(
+  .empty, .empty-state, .uni-empty, .notice, .callout, .tool-note,
+  .file-drop, .notification-note, .session-status, .session-status.done
+) {
+  background: linear-gradient(145deg, #28220F, #090909) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border-color: rgba(245,197,66,.42) !important;
+}
+
+/* Conflict-resolution marker: reviewed against the current main stylesheet. */
