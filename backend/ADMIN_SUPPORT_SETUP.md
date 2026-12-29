@@ -29,18 +29,24 @@ curl -X POST "https://academic-tracker-0b2q.onrender.com/api/auth/admin/bootstra
 The endpoint only promotes the signed-in account if its email matches the server-configured `ADMIN_EMAIL`. The secret is checked on the server. Do not share the JWT or bootstrap secret. After promotion, the admin can open `admin-support.html` from the dashboard's **Admin messages** shortcut.
 
 #
-## 3. Use a private environment-managed owner password
+## 3. Administrator sign-in is controlled only by Render
 
-After the account has been promoted to `ADMIN`, you can switch its login password to a value managed by Render:
+The dedicated administrator login uses exactly two server-side values:
 
-1. In Render → backend service → Environment, set `ADMIN_EMAIL=academictracker@gmail.com`.
-2. Set `ADMIN_PASSWORD` to a new, unique password that you generate privately. Do not reuse a password shared in a chat.
-3. Save the environment changes and redeploy the backend.
-4. Sign in through the normal Study Track login page with the configured email and password. Successful login returns the normal signed JWT and the existing frontend routes the administrator to `admin-support.html`.
+- `ADMIN_EMAIL`: the one permitted administrator email.
+- `ADMIN_PASSWORD`: the exact password accepted by the administrator login.
 
-When the entered email matches `ADMIN_EMAIL`, the backend checks only `ADMIN_PASSWORD` and requires the matching database account to already have role `ADMIN`. A wrong password never falls back to the account's database password. If the environment password is missing, that administrator login is refused. Other users continue to authenticate with their own bcrypt-hashed database passwords.
+1. In Render → backend service → Environment, set both variables. Keep them private and do not put them in frontend variables or source control.
+2. Save the environment changes and redeploy the backend.
+3. Open the deployed `admin-login.html` page and enter those exact credentials.
 
-Keep `ADMIN_PASSWORD` only in Render's private environment settings (or an ignored local `.env` file). Never add a real password to `.env.example`, frontend code, GitHub, screenshots, or support messages. Changing `ADMIN_PASSWORD` in Render and redeploying changes the administrator's login password without changing the database password hash.
+The backend compares the submitted email and password directly against the Render environment values using a timing-safe comparison. It does not accept a database password as a fallback. The configured email is blocked from the ordinary student login route.
+
+After successful verification, the backend creates the configured administrator identity if it does not exist, or promotes the matching existing account to `ADMIN`. The database identity is retained because admin APIs, audit records and permissions are account-backed; it is not an alternate source of login credentials.
+
+Admin session tokens are bound to the current `ADMIN_PASSWORD` version. Changing that value in Render invalidates previously issued administrator tokens. The frontend never receives either environment variable.
+
+For local development only, use the ignored `backend/.env` file. Production must use Render's Environment settings. Never commit real credentials or send them in chat.
 
 ## 4. User experience
 
