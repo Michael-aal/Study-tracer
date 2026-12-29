@@ -26,26 +26,32 @@ html[data-theme="dark"] .at-notes-drawer{--at-notes-bg:rgba(var(--st-bg-rgb), .8
 @media(prefers-reduced-motion:reduce){.at-notes-drawer,.at-notes-backdrop{transition:none}}
 
 
-/* Keep the floating Quick Notes launcher on-brand across every page stylesheet.
-   Explicit theme selectors prevent generic button rules from turning it white. */
+/* Keep Quick Notes neutral on every page, even when its stylesheet loads late. */
 html[data-theme="dark"] button.at-notes-launcher,
 html[data-theme="dark"] .at-notes-launcher {
-  color: var(--st-text-on-brand) !important;
-  background: linear-gradient(135deg,var(--st-accent),var(--st-accent)) !important;
-  background-color: var(--st-accent) !important;
-  background-image: linear-gradient(135deg,var(--st-accent),var(--st-accent)) !important;
-  border: 1px solid var(--st-accent) !important;
-  -webkit-text-fill-color: var(--st-text-on-brand) !important;
+  color: #25332A !important;
+  background: #DDE3DE !important;
+  background-color: #DDE3DE !important;
+  background-image: none !important;
+  border: 1px solid #AAB8AE !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .88) !important;
+  -webkit-text-fill-color: #25332A !important;
 }
 html[data-theme="dark"] button.at-notes-launcher:hover,
-html[data-theme="dark"] button.at-notes-launcher:focus-visible{
-  color: var(--st-text-on-brand) !important;
-  background: linear-gradient(135deg,var(--st-accent),var(--st-accent)) !important;
-  background-color: var(--st-accent) !important;
-  border-color: var(--st-accent) !important;
+html[data-theme="dark"] button.at-notes-launcher:focus-visible {
+  color: #25332A !important;
+  background: #E9EFEB !important;
+  background-color: #E9EFEB !important;
+  background-image: none !important;
+  border-color: #789181 !important;
+  -webkit-text-fill-color: #25332A !important;
+}
+html[data-theme="dark"] button.at-notes-launcher:active {
+  background: #C8D4CB !important;
+  background-color: #C8D4CB !important;
 }
 .at-notes-launcher svg {
-  stroke: var(--st-text-on-brand) !important;
+  stroke: #496653 !important;
 }
 
 /* Movable Quick Notes launcher: pointer-drag on touch and desktop, keyboard focus remains visible. */

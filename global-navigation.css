@@ -717,28 +717,40 @@ body.at-has-generated-sidebar .app-shell > .main {
 }
 
 
-/* Quick Notes launcher: distinct from the page surface, with a crisp white border. */
+/* Quick Notes launcher: neutral light-grey surface with a restrained green-grey accent. */
 html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher,
 html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher:hover,
 html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher:active {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  background: linear-gradient(115deg, #6D28D9 0%, #A855F7 52%, #EC4899 100%) !important;
-  background-color: #8B5CF6 !important;
-  background-image: linear-gradient(115deg, #6D28D9 0%, #A855F7 52%, #EC4899 100%) !important;
-  border: 2px solid #FFFFFF !important;
-  box-shadow: 0 12px 32px rgba(139, 92, 246, .46), 0 0 0 1px rgba(255, 255, 255, .18) !important;
+  color: #25332A !important;
+  -webkit-text-fill-color: #25332A !important;
+  background: #DDE3DE !important;
+  background-color: #DDE3DE !important;
+  background-image: none !important;
+  border: 1px solid #AAB8AE !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .88) !important;
   opacity: 1 !important;
   filter: none !important;
-  font-weight: 800 !important;
+  font-weight: 750 !important;
 }
-html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher svg,
+html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher:hover {
+  background: #E9EFEB !important;
+  background-color: #E9EFEB !important;
+  border-color: #789181 !important;
+}
+html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher:active {
+  background: #C8D4CB !important;
+  background-color: #C8D4CB !important;
+}
+html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher svg {
+  color: #496653 !important;
+  -webkit-text-fill-color: #496653 !important;
+  stroke: #496653 !important;
+}
 html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher span {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  stroke: #FFFFFF !important;
+  color: #25332A !important;
+  -webkit-text-fill-color: #25332A !important;
 }
 html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher:focus-visible {
-  outline: 3px solid #FFFFFF !important;
+  outline: 3px solid #86A991 !important;
   outline-offset: 4px !important;
 }
