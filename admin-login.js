@@ -8,7 +8,6 @@
   const submit=document.getElementById("submit-button");
   const toggle=document.getElementById("toggle-password");
   toggle.addEventListener("click",()=>{const show=password.type==="password";password.type=show?"text":"password";toggle.textContent=show?"Hide":"Show";toggle.setAttribute("aria-pressed",String(show));toggle.setAttribute("aria-label",show?"Hide password":"Show password");});
-  const roles=new Set(["ADMIN","DEVELOPER","DEV"]);
   // Always require a fresh Render-credential check on this sign-in screen.
   form.addEventListener("submit",async event=>{
     event.preventDefault();error.textContent="";
