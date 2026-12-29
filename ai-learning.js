@@ -6,8 +6,8 @@
 
   const $ = id => document.getElementById(id);
   const ACCOUNT_KEY = (() => { try { return JSON.parse(localStorage.getItem("academic-tracker-user") || "{}").id || "account"; } catch { return "account"; } })();
-  const QUIZ_MODE = new URLSearchParams(window.location.search).get("mode") === "revision" ? "revision" : "normal";
-  const ATTEMPT_KEY = "academic-tracker-active-quiz:" + ACCOUNT_KEY + ":" + QUIZ_MODE;
+  let QUIZ_MODE = ["normal","revision","exam"].includes(new URLSearchParams(window.location.search).get("mode")) ? new URLSearchParams(window.location.search).get("mode") : "normal";
+  let ATTEMPT_KEY = "academic-tracker-active-quiz:" + ACCOUNT_KEY + ":" + QUIZ_MODE;
   const state = { action: "tutor", answer: "", conversation: [], conversationId: null, quiz: null, attemptId: null, index: 0, selected: {}, answered: {}, submitted: false, result: null };
   const taskCopy = {
     tutor: { title: "Talk to your AI tutor", description: "Ask questions, paste your class notes, and keep asking until it makes sense.", label: "What should we learn together?", placeholder: "Ask a question, paste your notes, or ask me to explain something more simply…", button: "Ask tutor", result: "Your tutoring conversation" },
@@ -140,23 +140,29 @@
     state.action = action;
     const copy = taskCopy[action];
     document.querySelectorAll("[data-action]").forEach(button => button.classList.toggle("active", button.dataset.action === action));
-    $("task-title").textContent = action === "quiz" && QUIZ_MODE === "revision" ? "Build a revision quiz" : action === "quiz" ? "Build a normal quiz" : copy.title;
-    $("task-description").textContent = action === "quiz" && QUIZ_MODE === "revision"
-      ? "Use your lesson notes and selected topics to reinforce what you have already studied."
-      : action === "quiz" ? "Create independent practice questions for your selected subject and topic." : copy.description;
+    $("task-title").textContent = action === "quiz" ? "Set up your quiz" : copy.title;
+    $("task-description").textContent = action === "quiz" ? "Choose a quiz style, then set your subject, topic, question count and difficulty." : copy.description;
     $("content-label").textContent = copy.label;
     $("content").placeholder = copy.placeholder;
     $("submit-label").textContent = copy.button;
-    $("result-title").textContent = action === "quiz" && QUIZ_MODE === "revision" ? "Your revision quiz" : action === "quiz" ? "Your normal quiz" : copy.result;
+    $("result-title").textContent = action === "quiz" ? "Your quiz" : copy.result;
     const quizOptions = $("quiz-options");
     if (quizOptions) quizOptions.hidden = action !== "quiz";
     if (action === "quiz") {
+      const modeSelect = $("quiz-mode");
+      if (modeSelect) modeSelect.value = QUIZ_MODE;
       const heading = document.querySelector(".ai-tool-page-hero h1");
       const description = document.querySelector(".ai-tool-page-hero p:not(.back-link)");
-      if (heading) heading.textContent = QUIZ_MODE === "revision" ? "Revision Quiz" : "Normal Quiz";
-      if (description) description.textContent = QUIZ_MODE === "revision"
-        ? "Turn your lesson notes and selected topics into a focused revision session."
-        : "Create an independent practice quiz for any subject or topic you want to understand better.";
+      const modeCopy = {
+        normal: "Create independent practice questions to test your understanding.",
+        revision: "Use your lesson notes and selected topics to reinforce what you have studied.",
+        exam: "Practise under exam-style conditions with timed questions and review after submission."
+      }[QUIZ_MODE];
+      if (heading) heading.textContent = "Quiz";
+      if (description) description.textContent = modeCopy;
+      $("content-label").textContent = QUIZ_MODE === "revision" ? "Paste your lesson notes or describe the topic" : QUIZ_MODE === "exam" ? "Topic or examination area" : copy.label;
+      $("content").placeholder = QUIZ_MODE === "revision" ? "Paste your class notes here so the quiz can focus on what you have studied…" : QUIZ_MODE === "exam" ? "Describe the subject area or topics you want to practise under exam conditions…" : copy.placeholder;
+      $("submit-label").textContent = QUIZ_MODE === "exam" ? "Generate exam practice" : QUIZ_MODE === "revision" ? "Generate revision quiz" : "Generate practice quiz";
     }
     $("copy-result").hidden = action === "quiz";
     $("content").value = "";
@@ -417,6 +423,14 @@
   }
 
   document.querySelectorAll("[data-action]").forEach(button => button.addEventListener("click", () => setAction(button.dataset.action)));
+  $("quiz-mode")?.addEventListener("change", () => {
+    const nextMode = $("quiz-mode").value;
+    if (!["normal","revision","exam"].includes(nextMode)) return;
+    QUIZ_MODE = nextMode;
+    ATTEMPT_KEY = "academic-tracker-active-quiz:" + ACCOUNT_KEY + ":" + QUIZ_MODE;
+    if (QUIZ_MODE === "exam" && Number($("quiz-time-limit").value) === 0) $("quiz-time-limit").value = "60";
+    setAction("quiz");
+  });
   $("content").addEventListener("input", () => { $("char-count").textContent = $("content").value.length.toLocaleString() + " / 12,000 characters"; });
   $("copy-result").addEventListener("click", async () => {
     try {
