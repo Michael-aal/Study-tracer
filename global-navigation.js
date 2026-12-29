@@ -81,6 +81,7 @@
     <div class="at-nav-actions">
       <button class="at-nav-icon-button at-nav-notification-button" id="at-nav-notifications" type="button" aria-label="Notifications" title="Notifications"><span class="at-nav-notification-icon">${icon("notifications")}</span><span class="at-nav-notification-dot" id="at-nav-notification-dot" hidden></span></button>
       <button class="at-nav-icon-button" id="at-nav-menu-toggle" type="button" aria-label="Open page menu" aria-expanded="false" aria-controls="at-nav-menu">${icon("menu")}</button>
+      <a class="at-nav-icon-button at-nav-profile-link" href="profile.html" aria-label="Open profile" title="Profile">${icon("user")}</a>
     </div>
     <div class="at-nav-popover at-nav-menu" id="at-nav-menu" hidden>
       <div class="at-nav-menu-heading">Your workspace</div>
@@ -361,20 +362,9 @@
       keepalive: true
     }).catch(error => console.warn("Server-side sign-out could not be confirmed", error));
   }, true);
-  // Shared sidebar system: reuse the native dashboard sidebars and provide the same
-  // navigation shell on every other authenticated app page.
-  // Dashboard routes now use the same generated sidebar as every tool page.
-  // Keep the legacy dashboard sidebar in the DOM for compatibility with older
-  // dashboard scripts, but remove it from layout and accessibility navigation.
-  const legacyDashboardSidebar = document.querySelector('#student-sidebar, #uni-sidebar');
-  if (legacyDashboardSidebar) {
-    legacyDashboardSidebar.classList.add('at-legacy-sidebar');
-    legacyDashboardSidebar.setAttribute('aria-hidden', 'true');
-    legacyDashboardSidebar.inert = true;
-  }
-  const legacySidebarScrim = document.querySelector('#dashboard-sidebar-scrim, #uni-sidebar-scrim');
-  if (legacySidebarScrim) legacySidebarScrim.classList.add('at-legacy-sidebar');
-  const sidebarNative = null;
+  // Reuse the original student/university dashboard sidebar. Generate a shared
+  // sidebar only on app pages that do not already provide their own navigation.
+  const sidebarNative = document.querySelector('#student-sidebar, #uni-sidebar');
   const sidebarToggle = header.querySelector('#at-nav-menu-toggle');
   const sidebarDesktop = window.matchMedia('(min-width: 1200px)');
   let appSidebar = sidebarNative;
