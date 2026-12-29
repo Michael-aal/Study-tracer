@@ -19,6 +19,7 @@ const accountRoutes = require("./routes/account");
 const notificationRoutes = require("./routes/notifications");
 const learningRoutes = require("./routes/learning").router;
 const communityRoutes = require("./routes/community");
+const challengeRoutes = require("./routes/challenges");
 
 const app = express();
 // The frontend is the existing static HTML/CSS/JavaScript application at the
@@ -130,6 +131,7 @@ app.use("/api/account", accountRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/learning", learningRoutes);
 app.use("/api/community", communityRoutes);
+app.use("/api/challenges", challengeRoutes);
 
 // Never expose the backend source, environment examples, tests, or package
 // metadata through the public static-file handler.

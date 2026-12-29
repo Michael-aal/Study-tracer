@@ -14,6 +14,23 @@
   const institutionName = document.getElementById('institution-name');
   const programme = document.getElementById('programme');
   const studyLevel = document.getElementById('study-level');
+  const safeReturnTo = (() => {
+    try {
+      const raw = new URLSearchParams(window.location.search).get('returnTo');
+      if (!raw) return '';
+      const target = new URL(raw, window.location.origin);
+      if (target.origin !== window.location.origin || target.pathname.split('/').pop() !== 'challenge.html') return '';
+      const invite = target.searchParams.get('invite') || '';
+      if (!/^[A-F0-9]{16}$/i.test(invite)) return '';
+      return 'challenge.html?invite=' + encodeURIComponent(invite);
+    } catch { return ''; }
+  })();
+  if (safeReturnTo) {
+    document.querySelectorAll('a[href="login.html"], a[href="register.html"]').forEach(link => {
+      const file = link.getAttribute('href');
+      link.href = file + '?returnTo=' + encodeURIComponent(safeReturnTo);
+    });
+  }
   const showMessage = (box, message) => { errorBox.classList.remove('show'); successBox.classList.remove('show'); box.textContent = message; box.classList.add('show'); };
   const selectedTrack = () => trackInputs.find(input => input.checked)?.value || 'SECONDARY';
   const syncTrackFields = () => {
@@ -123,7 +140,7 @@
       const role = String(data.user.role || '').trim().toUpperCase();
       const isAdmin = ['ADMIN', 'DEVELOPER', 'DEV'].includes(role) || data.user.isAdmin === true;
       const destination = isAdmin ? 'admin-dashboard.html' : String(data.user.educationTrack || 'SECONDARY').toUpperCase() === 'HIGHER' ? 'university-dashboard.html' : 'dashboard.html';
-      window.location.replace(destination);
+      window.location.replace(safeReturnTo || destination);
     } catch (error) {
       const message = error instanceof TypeError ? 'Could not reach the API. Check your connection and confirm the Render API allows this website in its CORS settings.' : error.message;
       showMessage(errorBox, message);
