@@ -267,7 +267,7 @@
     const subjectQuery=state.subjects[0]?.name||"secondary school lessons";
     return '<section class="dashboard-welcome"><div><span class="dashboard-kicker">YOUR PERSONAL LEARNING SPACE</span><h2>Make today a learning day.</h2><p>Your academic progress, study tools and learning activities — all in one place.</p><div class="dashboard-welcome-actions"><a class="button primary" href="study-plan.html">Open study planner <span aria-hidden="true">→</span></a><a class="dashboard-text-link" href="ai-learning.html">Explore AI learning</a></div></div><div class="dashboard-welcome-mark" aria-hidden="true"><span>ST</span><i></i></div></section>'+
     '<div class="grid stats-grid">'+stat("SUBJECTS",total,"In your current tracker")+stat("CURRENT AVERAGE",withScores?average()+"%":"—",withScores?"Across subjects with scores":"Enter scores to calculate")+stat("ASSESSMENTS ENTERED",enteredCount,"of "+assessmentCount+" possible entries")+stat("MISSING SCORES",pending,pending?"Missing scores are not treated as zero":"All subject assessments entered")+'</div>'+
-    '<section class="dashboard-streak-row" aria-label="Learning streak and weekly activity"><article class="dashboard-streak-card"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">BUILD A ROUTINE</span><h2>Learning streak</h2><p>Consistency grows through real learning activity.</p></div><span class="dashboard-streak-flame" aria-hidden="true">✦</span></div><div class="dashboard-streak-metrics"><div><strong id="dashboard-current-streak">—</strong><span>Current streak</span></div><div><strong id="dashboard-longest-streak">—</strong><span>Longest streak</span></div><div><strong id="dashboard-total-xp">—</strong><span>Total XP</span></div></div><div class="dashboard-week" id="dashboard-week" aria-label="Last seven days of learning activity"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><p class="dashboard-streak-note" id="dashboard-streak-note" role="status">Loading your learning activity…</p><a class="dashboard-inline-link" href="level-up.html">View achievements and activity →</a></article>'+
+    '<section class="dashboard-streak-row" aria-label="Learning streak and weekly activity"><article class="dashboard-streak-card"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">BUILD A ROUTINE</span><h2>Learning streak</h2><p>Consistency grows through real learning activity.</p></div><span class="dashboard-streak-flame" aria-hidden="true">✦</span></div><div class="dashboard-streak-metrics"><div><strong id="dashboard-current-streak">—</strong><span>Current streak</span></div><div><strong id="dashboard-longest-streak">—</strong><span>Longest streak</span></div><div><strong id="dashboard-total-xp">—</strong><span>Total XP</span></div></div><div class="dashboard-activity-summary"><strong>Learning activity</strong><span id="dashboard-activity-total">Loading activity…</span></div><div class="dashboard-heatmap-scroll"><div class="dashboard-heatmap-months" id="dashboard-heatmap-months" aria-hidden="true"></div><div class="dashboard-heatmap-layout"><div class="dashboard-heatmap-weekdays" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div><div class="dashboard-heatmap" id="dashboard-heatmap" role="group" aria-label="Learning activity over the last 12 months"></div></div></div><div class="dashboard-heatmap-legend"><span>Less</span><i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i><span>More</span></div><p class="dashboard-streak-note" id="dashboard-streak-note" role="status">Loading your learning activity…</p><a class="dashboard-inline-link" href="level-up.html">View achievements and activity →</a></article>'+
     '<article class="dashboard-snapshot-card"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">ACADEMIC OVERVIEW</span><h2>Your study snapshot</h2><p>See what is complete and what needs attention.</p></div></div><div class="dashboard-coverage"><div><strong>'+coverage+'%</strong><span>Assessment coverage</span></div><div class="dashboard-coverage-track"><span style="width:'+coverage+'%"></span></div></div><div class="dashboard-snapshot-line"><span>Complete subjects</span><strong>'+completeSubjects+' / '+total+'</strong></div><div class="dashboard-snapshot-line"><span>Academic period</span><strong>'+esc(state.term)+' · '+esc(state.academicYear)+'</strong></div><div class="dashboard-snapshot-line"><span>Subjects with marks</span><strong>'+withScores+' / '+total+'</strong></div><div class="dashboard-snapshot-actions"><button class="button secondary" data-view="scores">Enter scores</button><button class="button secondary" data-view="reports">View report</button></div></article></section>'+
     '<section class="dashboard-video-section"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">WATCH · LEARN · UNDERSTAND</span><h2>Educational videos</h2><p>Explore lesson videos selected for your learning level and subjects.</p></div><a class="dashboard-view-all" href="educational-videos.html">Browse all videos <span aria-hidden="true">→</span></a></div><div class="dashboard-video-grid" id="dashboard-video-grid" data-query="'+esc(subjectQuery)+'"><article class="dashboard-video-placeholder"><div class="dashboard-video-placeholder-art"></div><div><strong>Finding lessons for you…</strong><span>Educational videos will appear here.</span></div></article></div><p class="dashboard-video-status" id="dashboard-video-status" role="status">Loading recommended lessons…</p></section>'+
     '<section class="dashboard-tools-section"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">YOUR LEARNING WORKSPACE</span><h2>Explore your tools</h2><p>Every tool has a quick preview here. Open it to continue in its dedicated workspace.</p></div><a class="dashboard-view-all" href="ai-learning.html">View AI learning hub <span aria-hidden="true">→</span></a></div><div class="dashboard-feature-grid">'+
@@ -299,21 +299,40 @@
       if(!response.ok)throw new Error(data.error||"Learning activity is unavailable.");
       if(requestId!==dashboardPreviewRequest||view!=="dashboard")return;
       const progress=data.progress||{}, events=Array.isArray(progress.events)?progress.events:[];
-      const dayStamp=value=>{const date=new Date(value);if(Number.isNaN(date.getTime()))return null;date.setHours(0,0,0,0);return date.getTime();};
-      const dates=[...new Set(events.map(event=>dayStamp(event.at)).filter(value=>value!==null))].sort((a,b)=>a-b);
-      const today=dayStamp(new Date());
-      const active=new Set(dates);
-      const yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);
-      let streak=0,cursor=active.has(today)?today:yesterday.getTime();
-      while(active.has(cursor)){streak++;const previousDay=new Date(cursor);previousDay.setDate(previousDay.getDate()-1);cursor=previousDay.getTime();}
+      const dateKey=value=>{const date=new Date(value);if(Number.isNaN(date.getTime()))return null;return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");};
+      const dayXp=new Map();
+      events.forEach(event=>{const key=dateKey(event.at);if(key&&Number(event.xp)>0)dayXp.set(key,(dayXp.get(key)||0)+Number(event.xp));});
+      const today=new Date();today.setHours(0,0,0,0);
+      const activeDates=[...dayXp.keys()].sort(),active=new Set(activeDates);
+      const stampForKey=key=>{const parts=key.split("-").map(Number);return new Date(parts[0],parts[1]-1,parts[2]).getTime();};
+      const todayKey=dateKey(today.toISOString()),yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);
+      let streak=0,cursor=active.has(todayKey)?new Date(today):yesterday;
+      while(active.has(dateKey(cursor.toISOString()))){streak++;cursor.setDate(cursor.getDate()-1);}
       let longest=0,run=0,previous=null;
-      for(const stamp of dates){if(previous!==null){const diff=Math.round((stamp-previous)/86400000);run=diff===1?run+1:1;}else run=1;longest=Math.max(longest,run);previous=stamp;}
-      const current=$("#dashboard-current-streak"),best=$("#dashboard-longest-streak"),xp=$("#dashboard-total-xp"),week=$("#dashboard-week"),note=$("#dashboard-streak-note");
+      for(const key of activeDates){const stamp=stampForKey(key);if(previous!==null){const diff=Math.round((stamp-previous)/86400000);run=diff===1?run+1:1;}else run=1;longest=Math.max(longest,run);previous=stamp;}
+      const current=$("#dashboard-current-streak"),best=$("#dashboard-longest-streak"),xp=$("#dashboard-total-xp"),heatmap=$("#dashboard-heatmap"),months=$("#dashboard-heatmap-months"),note=$("#dashboard-streak-note"),activityTotal=$("#dashboard-activity-total");
       if(current)current.textContent=streak+" "+(streak===1?"day":"days");
       if(best)best.textContent=longest+" "+(longest===1?"day":"days");
       if(xp)xp.textContent=(Number(progress.totalXp)||0).toLocaleString()+" XP";
-      if(week){const start=new Date(today);const weekday=(start.getDay()+6)%7;start.setDate(start.getDate()-weekday);week.innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((label,index)=>{const date=new Date(start);date.setDate(start.getDate()+index);date.setHours(0,0,0,0);const activeDay=active.has(date.getTime());return '<span class="'+(activeDay?"is-active":"")+'" aria-label="'+label+(activeDay?", learning activity recorded":", no activity recorded")+'">'+label+'<i></i></span>';}).join("");}
-      if(note)note.textContent=streak?"You have recorded learning activity on "+streak+" consecutive "+(streak===1?"day":"days")+". Keep your routine manageable.": "Your streak starts when you complete a learning activity. Your history will appear here.";
+      if(activityTotal)activityTotal.textContent=(Number(progress.totalXp)||0).toLocaleString()+" XP earned · "+activeDates.length+" active days";
+      if(heatmap){
+        const endDate=new Date(today),startDate=new Date(today);startDate.setDate(startDate.getDate()-364);startDate.setDate(startDate.getDate()-((startDate.getDay()+6)%7));
+        const cells=[],monthLabels=[];let previousMonth="";
+        for(let weekIndex=0;weekIndex<53;weekIndex++){
+          const weekDate=new Date(startDate);weekDate.setDate(startDate.getDate()+weekIndex*7);
+          const monthKey=weekDate.getFullYear()+"-"+weekDate.getMonth();
+          if(monthKey!==previousMonth){monthLabels.push({week:weekIndex,label:weekDate.toLocaleDateString(undefined,{month:"short"})});previousMonth=monthKey;}
+          for(let dayIndex=0;dayIndex<7;dayIndex++){
+            const date=new Date(weekDate);date.setDate(weekDate.getDate()+dayIndex);
+            const key=dateKey(date.toISOString()),amount=dayXp.get(key)||0,level=amount<=0?0:amount<10?1:amount<20?2:amount<40?3:4;
+            const future=date>endDate,title=date.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+" · "+amount+" XP";
+            cells.push('<span class="dashboard-heatmap-day level-'+level+(future?' is-future':'')+'" role="img" aria-label="'+title+'" title="'+title+'"></span>');
+          }
+        }
+        heatmap.innerHTML=cells.join("");
+        if(months)months.innerHTML=monthLabels.map(item=>'<span style="grid-column:'+(item.week+1)+'">'+item.label+'</span>').join("");
+      }
+      if(note)note.textContent=streak?"You have recorded learning activity on "+streak+" consecutive "+(streak===1?"day":"days")+". Keep your routine manageable.":"Your streak starts when you complete a learning activity. Your history will appear here.";
     } catch(error) {
       if(requestId!==dashboardPreviewRequest)return;
       const note=$("#dashboard-streak-note");if(note)note.textContent="Learning activity could not be loaded right now.";
