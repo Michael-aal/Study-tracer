@@ -5,7 +5,7 @@
   const ACCOUNT_KEY = (() => { try { return JSON.parse(localStorage.getItem("academic-tracker-user") || "{}").id || "account"; } catch { return "account"; } })();
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(window.location.search);
-  const REQUESTED_MODE = ["normal", "revision", "exam"].includes(params.get("mode")) ? params.get("mode") : "normal";
+  const REQUESTED_MODE = "normal";
   const ATTEMPT_KEY = "academic-tracker-active-quiz:" + ACCOUNT_KEY + ":" + REQUESTED_MODE;
   let ACTIVE_ATTEMPT_KEY = ATTEMPT_KEY;
   let attemptId = params.get("attempt");
@@ -150,13 +150,8 @@
     const question = quiz.questions[index];
     const answered = Object.prototype.hasOwnProperty.call(submittedAnswers, question.id);
     const choice = answered ? submittedAnswers[question.id] : selected[question.id];
-    const mode = quiz.mode || REQUESTED_MODE;
-    $("quiz-title").textContent = mode === "exam" ? "Examination Simulator" : mode === "revision" ? "Revision Quiz" : "Normal Quiz";
-    $("quiz-subtitle").textContent = mode === "exam"
-      ? "Complete your timed examination paper. Review explanations after submission."
-      : mode === "revision"
-        ? "Strengthen your understanding and review the explanations as you go."
-        : "Work through your independent practice questions at your own pace.";
+    $("quiz-title").textContent = "Quiz";
+    $("quiz-subtitle").textContent = "Work through your practice questions at your own pace.";
     $("quiz-progress-text").textContent = "Question " + (index + 1) + " of " + quiz.questions.length;
     $("quiz-navigation-count").textContent = (index + 1) + " / " + quiz.questions.length;
     $("question-number").textContent = "QUESTION " + (index + 1);
@@ -208,9 +203,8 @@
     $("quiz-results").hidden = false;
     stopQuestionTimer();
     try { localStorage.removeItem(selectionKey()); localStorage.removeItem(timerStateKey()); } catch {}
-    const mode = quiz.mode || REQUESTED_MODE;
-    const title = el("h2", "", mode === "exam" ? "Examination results" : mode === "revision" ? "Revision results" : "Quiz results");
-    const intro = el("p", "", "You scored " + data.score + " out of " + data.totalQuestions + " (" + data.percentage + "%). " + (mode === "exam" ? "Your paper is complete. Review the explanations below." : mode === "revision" ? "Use the explanations to strengthen the topics you are revising." : "Review the explanations to check your understanding."));
+    const title = el("h2", "", "Quiz results");
+    const intro = el("p", "", "You scored " + data.score + " out of " + data.totalQuestions + " (" + data.percentage + "%). Review the explanations to check your understanding.");
     const stats = el("div", "quiz-result-summary");
     [["Score", data.score + " / " + data.totalQuestions], ["Percentage", data.percentage + "%"], ["Correct", data.correctAnswers], ["Incorrect", data.incorrectAnswers], ["Unanswered", data.unanswered]].forEach(([label, value]) => {
       const item = el("div", "quiz-result-stat");
@@ -236,11 +230,11 @@
       review.append(card);
     });
     const actions = el("div", "quiz-result-actions");
-    const retry = el("button", "quiz-primary-link", mode === "exam" ? "Start another examination" : mode === "revision" ? "Start another revision quiz" : "Create another quiz");
+    const retry = el("button", "quiz-primary-link", "Create another quiz");
     retry.type = "button";
     retry.addEventListener("click", () => {
       localStorage.removeItem(ACTIVE_ATTEMPT_KEY);
-      window.location.href = mode === "exam" ? "exam-simulator.html" : "ai-quiz-setup.html?mode=" + encodeURIComponent(mode);
+      window.location.href = "ai-quiz-setup.html";
     });
     const dashboard = el("a", "quiz-secondary-link", "Return to dashboard");
     dashboard.href = "dashboard.html";
@@ -259,7 +253,7 @@
       const data = await api("/api/ai/attempts/" + encodeURIComponent(attemptId));
       quiz = data.quiz;
       if (!quiz || !Array.isArray(quiz.questions) || !quiz.questions.length) throw new Error("The saved quiz has no valid questions.");
-      quiz.mode = ["normal", "revision", "exam"].includes(quiz.mode) ? quiz.mode : REQUESTED_MODE;
+      quiz.mode = "normal";
       ACTIVE_ATTEMPT_KEY = "academic-tracker-active-quiz:" + ACCOUNT_KEY + ":" + quiz.mode;
       try {
         if (ACTIVE_ATTEMPT_KEY !== ATTEMPT_KEY && localStorage.getItem(ATTEMPT_KEY) === attemptId) localStorage.removeItem(ATTEMPT_KEY);
