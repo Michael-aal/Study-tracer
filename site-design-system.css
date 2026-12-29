@@ -3,9 +3,9 @@
   color-scheme: dark;
 
   /* Semantic brand and surface tokens */
-  --color-brand-yellow: #FACC15;
-  --color-brand-yellow-hover: #EAB308;
-  --color-brand-yellow-soft: #422F08;
+  --color-brand-yellow: #D6B86A;
+  --color-brand-yellow-hover: #C4A457;
+  --color-brand-yellow-soft: #332A18;
   --color-brand-green: #16A34A;
   --color-brand-green-hover: #15803D;
   --color-brand-green-soft: #102B1C;
@@ -16,9 +16,9 @@
   --color-surface: #101410;
   --color-card: #151A15;
   --color-elevated: #1D241D;
-  --color-border: #293129;
+  --color-border: #343B37;
   --color-text-muted: #9CA39C;
-  --st-accent-rgb: 250, 204, 21;
+  --st-accent-rgb: 214, 184, 106;
   --st-green-rgb: 22, 163, 74;
   --st-bg-rgb: 9, 11, 9;
   --st-surface-rgb: 16, 20, 16;
@@ -40,8 +40,8 @@
   --st-green: var(--color-brand-green);
   --st-green-hover: var(--color-brand-green-hover);
   --st-green-soft: var(--color-brand-green-soft);
-  --st-accent-glow: rgba(250, 204, 21, 0.16);
-  --st-accent-subtle: rgba(250, 204, 21, 0.12);
+  --st-accent-glow: rgba(214, 184, 106, 0.10);
+  --st-accent-subtle: rgba(214, 184, 106, 0.08);
   --st-text: var(--color-brand-white);
   --st-text-secondary: var(--color-brand-white-secondary);
   --st-text-muted: var(--color-text-muted);
