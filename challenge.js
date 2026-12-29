@@ -192,7 +192,6 @@
     }
   }
   function renderRoom(challenge) {
-    stopPolling();
     currentChallenge = challenge;
     if (challenge.status === "IN_PROGRESS") return renderGame(challenge);
     if (challenge.status === "COMPLETED") return renderResults(challenge);
@@ -275,31 +274,45 @@
   async function refreshRoom(challengeId) {
     try {
       const result = await api("/api/challenges/" + encodeURIComponent(challengeId), {});
-      renderRoom(result.challenge);
-      return result.challenge;
+      const challenge = result.challenge;
+      if (challenge.status === "COMPLETED") {
+        renderResults(challenge);
+      } else if (challenge.status === "IN_PROGRESS" && (content.querySelector(".challenge-question") || content.querySelector("[data-challenge-waiting]"))) {
+        currentChallenge = challenge;
+        const progress = content.querySelector("[data-finish-progress]");
+        if (progress) progress.textContent = challenge.progress.answeredPlayers + "/" + challenge.progress.totalPlayers + " players have finished";
+        const finished = content.querySelector("[data-finish-count]");
+        if (finished) finished.textContent = challenge.progress.answeredPlayers + "/" + challenge.progress.totalPlayers;
+      } else {
+        renderRoom(challenge);
+      }
+      return challenge;
     } catch (error) {
       showToast(error.message || "Could not refresh the challenge.");
       return null;
     }
   }
   function startPolling(challengeId) {
-    stopPolling();
+    if (pollingTimer) clearInterval(pollingTimer);
     pollingTimer = setInterval(async () => {
       const result = await refreshRoom(challengeId);
-      if (result && ["IN_PROGRESS", "COMPLETED", "CANCELLED"].includes(result.status)) stopPolling();
+      if (result && ["COMPLETED", "CANCELLED"].includes(result.status)) stopPolling();
     }, 2600);
   }
   function renderGame(challenge) {
-    stopPolling();
+    if (questionTimer) clearInterval(questionTimer);
+    questionTimer = null;
     currentChallenge = challenge;
     const questions = challenge.questions || [];
     const answered = new Set(challenge.myAnsweredQuestionIndexes || []);
     const questionIndex = questions.findIndex((question, index) => !answered.has(index));
     if (questionIndex < 0 || !questions.length) {
-      api("/api/challenges/" + encodeURIComponent(challenge.id) + "/finish", { method: "POST", body: JSON.stringify({}) })
-        .then(result => renderRoom(result.challenge))
-        .catch(error => showToast(error.message));
-      content.innerHTML = '<div class="challenge-loading"><span class="challenge-spinner"></span><span>Finishing your challenge…</span></div>';
+      content.innerHTML =
+        '<section class="challenge-panel" data-challenge-waiting>' +
+          '<div class="challenge-panel-heading"><div><h2>You have finished your questions</h2><p>Your answers have been saved. The results will appear when everyone else has finished.</p></div><span class="challenge-mode-tag">WAITING</span></div>' +
+          '<div class="challenge-status"><span class="challenge-spinner"></span><span data-finish-progress>' + challenge.progress.answeredPlayers + '/' + challenge.progress.totalPlayers + ' players have finished</span></div>' +
+          '<div class="challenge-room-stats"><div class="challenge-stat"><strong>' + challenge.progress.totalPlayers + '</strong><span>Players</span></div><div class="challenge-stat"><strong>' + challenge.settings.questionCount + '</strong><span>Questions</span></div><div class="challenge-stat"><strong data-finish-count>' + challenge.progress.answeredPlayers + '/' + challenge.progress.totalPlayers + '</strong><span>Finished</span></div></div>' +
+        '</section>';
       return;
     }
     const question = questions[questionIndex];

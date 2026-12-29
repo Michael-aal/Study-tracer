@@ -37,7 +37,7 @@
 .challenge-mode-tag { padding:6px 9px; border:1px solid var(--challenge-border); border-radius:999px; color:var(--challenge-accent); background:rgba(142,108,255,.08); white-space:nowrap; font-size:10px; font-weight:850; letter-spacing:.08em; text-transform:uppercase; }
 .challenge-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 .challenge-field { display:grid; gap:7px; min-width:0; color:var(--challenge-muted); font-size:12px; font-weight:750; }
-.challenge-field input,.challenge-field select { width:100%; min-height:47px; padding:0 13px; border:1px solid var(--challenge-border); border-radius:11px; outline:none; color:var(--challenge-text); background:var(--challenge-raised); font:600 13px/1.4 inherit; }
+.challenge-field input,.challenge-field select { width:100%; min-height:47px; padding:0 13px; border:1px solid var(--challenge-border); border-radius:11px; outline:none; color:var(--challenge-text); background:var(--challenge-raised); font:inherit; font-size:13px; }
 .challenge-field input::placeholder { color:#777183; }
 .challenge-field input:focus,.challenge-field select:focus { border-color:var(--challenge-accent); box-shadow:0 0 0 3px rgba(145,112,255,.14); }
 .challenge-field select { color-scheme:dark; }
