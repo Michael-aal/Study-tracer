@@ -546,7 +546,7 @@
   }, true);
   appScrim && appScrim.addEventListener('click', () => closeAppSidebar(true));
   if (!sidebarNative) {
-    appSidebar.addEventListener('click', event => { if (!sidebarDesktop.matches && event.target.closest('a[href],button')) closeAppSidebar(false); });
+    appSidebar.addEventListener('click', event => { if (!sidebarDesktop.matches && (event.target.closest('a[href]') || event.target.closest('button:not(.at-app-sidebar-group-toggle)'))) closeAppSidebar(false); });
   }
   document.addEventListener('keydown', event => {
     if (sidebarDesktop.matches || !appSidebar.classList.contains('is-drawer-open')) return;
