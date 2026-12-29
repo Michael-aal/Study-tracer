@@ -78,7 +78,7 @@ html[data-theme="dark"] body :is(.card, .panel, .auth-card, .auth-side, .uni-car
   .quiz-error-card, .st-photo-card) {
   color: var(--st-text) !important;
   background-color: var(--st-raised) !important;
-  border-color: rgba(var(--st-accent-rgb), .38) !important;
+  border: 1px solid rgba(190, 198, 190, .18) !important;
   border-radius: var(--st-radius-lg) !important;
   box-shadow: 0 14px 36px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(212, 212, 212, .035);
 }
@@ -106,7 +106,7 @@ html[data-theme="dark"] body :is(.card, .panel, .auth-card, .auth-side, .uni-car
   .uni-chart-card, .uni-result-card, .uni-stat, .why-card, .st-feature-card,
   .st-preview-card, .uni-course-row, .notice-card, .popover-card, .popup-card,
   .quiz-error-card, .st-photo-card):hover {
-  border-color: rgba(var(--st-accent-rgb), .72) !important;
+  border-color: rgba(var(--st-accent-rgb), .34) !important;
 }
 body :is(.card, .panel, .uni-card, .tool-card, .resource-card, .support-card,
   .profile-card, .task-picker, .chart-card, .question-card, .quiz-card, .note-card,
@@ -172,8 +172,8 @@ body :is(.button, .btn, .primary, .button-primary, .btn-primary, button[type="su
   background: linear-gradient(135deg, var(--st-accent), var(--st-accent)) !important;
 }
 body :is(.button, .btn, .primary, .button-primary, .btn-primary, button[type="submit"]):hover {
-  box-shadow: 0 7px 20px rgba(var(--st-accent-rgb), .22);
-  filter: brightness(1.08);
+  box-shadow: 0 5px 14px rgba(var(--st-accent-rgb), .12);
+  filter: brightness(1.03);
 }
 body :is(.secondary, .button-secondary, .btn-secondary) {
   color: var(--st-text) !important;
@@ -319,5 +319,58 @@ html[data-theme="dark"] body :is(
   ) {
     background: var(--st-raised) !important;
     background-color: var(--st-raised) !important;
+  }
+}
+
+
+/* Student workspace clarity pass: quiet neutral outlines, clear controls, restrained gold. */
+html[data-theme="dark"] body:is(.dashboard-page, .university-page) {
+  --student-card-edge: rgba(190, 198, 190, .20);
+  --student-control-edge: rgba(190, 198, 190, .30);
+}
+html[data-theme="dark"] body .app-shell .card,
+html[data-theme="dark"] body .app-shell .dashboard-streak-card,
+html[data-theme="dark"] body .app-shell .dashboard-snapshot-card,
+html[data-theme="dark"] body .app-shell .dashboard-video-card,
+html[data-theme="dark"] body .app-shell .dashboard-feature-card,
+html[data-theme="dark"] body .uni-main .uni-stat,
+html[data-theme="dark"] body .uni-main .uni-hero,
+html[data-theme="dark"] body .uni-main .uni-course-row,
+html[data-theme="dark"] body .uni-main .uni-result-card,
+html[data-theme="dark"] body .uni-main .uni-chart-card,
+html[data-theme="dark"] body .uni-main .uni-note,
+html[data-theme="dark"] body .uni-main .uni-add-form,
+html[data-theme="dark"] body .uni-main .uni-assessment-row {
+  border: 1px solid var(--student-card-edge, rgba(190, 198, 190, .20)) !important;
+}
+html[data-theme="dark"] body .app-shell .button,
+html[data-theme="dark"] body .uni-main .button,
+html[data-theme="dark"] body .uni-main button:not(.uni-sidebar-toggle) {
+  border: 1px solid var(--student-control-edge, rgba(190, 198, 190, .30));
+}
+html[data-theme="dark"] body .app-shell .button.primary,
+html[data-theme="dark"] body .uni-main .button.primary {
+  border-color: rgba(var(--st-accent-rgb), .42) !important;
+  box-shadow: none;
+}
+html[data-theme="dark"] body .app-shell .button.secondary,
+html[data-theme="dark"] body .uni-main .button.secondary {
+  border-color: var(--student-control-edge, rgba(190, 198, 190, .30)) !important;
+  color: var(--st-text) !important;
+}
+html[data-theme="dark"] body .app-shell .button:focus-visible,
+html[data-theme="dark"] body .uni-main .button:focus-visible,
+html[data-theme="dark"] body .uni-main button:focus-visible {
+  outline: 2px solid rgba(var(--st-accent-rgb), .72) !important;
+  outline-offset: 3px;
+}
+html[data-theme="dark"] body .app-shell .card:hover,
+html[data-theme="dark"] body .uni-main :is(.uni-stat, .uni-course-row, .uni-result-card, .uni-chart-card):hover {
+  border-color: rgba(var(--st-accent-rgb), .38) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] body .app-shell *,
+  html[data-theme="dark"] body .uni-main * {
+    transition-duration: .01ms !important;
   }
 }
