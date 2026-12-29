@@ -321,7 +321,7 @@
     '<div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">YOUR LEARNING WORKSPACE</span><h2>Explore Tools</h2><p>Everything you need to learn, practise, plan and track — in one place.</p></div><a class="dashboard-view-all" href="ai-learning.html">View learning hub <span aria-hidden="true">→</span></a></div>' +
     '<div class="dashboard-tools-panel"><div class="dashboard-tool-grid">'+
     dashboardToolTile("✦","AI TOOL","AI Tutor","ai-tutor.html")+
-    dashboardToolTile("✓","AI TOOL","Quiz","ai-quiz-setup.html")+
+    dashboardToolTile("✓","AI TOOL","Only Quiz","ai-quiz-setup.html")+
     dashboardToolTile("Aa","ENGLISH","English Studio","english-studio.html")+
     dashboardToolTile("≡","STUDY TOOL","Notes Summary","notes-summary.html")+
     dashboardToolTile("▤","STUDY TOOL","My Notes","notes.html")+

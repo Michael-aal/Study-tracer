@@ -151,7 +151,7 @@
     if (action === "quiz") {
       const heading = document.querySelector(".ai-tool-page-hero h1");
       const description = document.querySelector(".ai-tool-page-hero p:not(.back-link)");
-      if (heading) heading.textContent = "Quiz";
+      if (heading) heading.textContent = "Only Quiz";
       if (description) description.textContent = "Create practice questions to test your understanding.";
       $("content-label").textContent = copy.label;
       $("content").placeholder = copy.placeholder;
@@ -508,7 +508,23 @@
   async function resumeActiveQuiz() {
     const attemptId = localStorage.getItem(ATTEMPT_KEY);
     if (!attemptId || new URLSearchParams(window.location.search).get("new") === "1") return;
-    window.location.replace("quiz.html?attempt=" + encodeURIComponent(attemptId));
+    try {
+      const savedAttempt = await api("/api/ai/attempts/" + encodeURIComponent(attemptId));
+      if (savedAttempt.status === "IN_PROGRESS" && Array.isArray(savedAttempt.quiz?.questions) && savedAttempt.quiz.questions.length) {
+        window.location.replace("quiz.html?attempt=" + encodeURIComponent(attemptId));
+        return;
+      }
+      localStorage.removeItem(ATTEMPT_KEY);
+      if (savedAttempt.status === "COMPLETED") {
+        setNotice("Your previous Only Quiz is complete. You can start a new one now.");
+      }
+    } catch (error) {
+      if (/quiz attempt not found|not found|expired/i.test(error.message || "")) {
+        localStorage.removeItem(ATTEMPT_KEY);
+        return;
+      }
+      setNotice("We couldn't check your saved quiz. Check your connection and try again.", true);
+    }
   }
 
   const initialTool = document.body.dataset.aiTool || "tutor";

@@ -16,9 +16,7 @@
     ["Reports","dashboard.html?view=reports","reports"],
     ["Focus Shield","dashboard.html?view=focus","focus"],
     ["AI Tutor","ai-tutor.html","tutor"],
-    ["Normal Quiz","ai-quiz-setup.html?mode=normal","quiz"],
-    ["Revision Quiz","ai-quiz-setup.html?mode=revision","quiz"],
-    ["Exam Simulator","exam-simulator.html","quiz"],
+    ["Only Quiz","ai-quiz-setup.html","quiz"],
     ["English Studio","english-studio.html","learn"],
     ["Memory Mastery","memory-mastery.html","memory"],
     ["Educational Videos","educational-videos.html","videos"],
@@ -120,7 +118,7 @@
     <a href="${isHigherTrack ? "university-dashboard.html" : "dashboard.html"}" data-at-bottom="home">${icon("home")}<span class="at-nav-label">Home</span></a>
     <a href="study-plan.html" data-at-bottom="planner">${icon("planner")}<span class="at-nav-label">Planner</span></a>
     <a href="ai-learning.html" data-at-bottom="learn">${icon("learn")}<span class="at-nav-label">AI Learn</span></a>
-    <a href="ai-quiz-setup.html" data-at-bottom="quiz">${icon("quiz")}<span class="at-nav-label">Quiz</span></a>
+    <a href="ai-quiz-setup.html" data-at-bottom="quiz">${icon("quiz")}<span class="at-nav-label">Only Quiz</span></a>
     <button type="button" id="at-nav-more-toggle" data-at-bottom="more" aria-label="Open more pages" aria-expanded="false" aria-controls="at-nav-menu">${icon("more")}<span class="at-nav-label">More</span></button>`;
   document.body.appendChild(bottom);
 
@@ -411,7 +409,7 @@
     const nav = document.createElement('nav');
     nav.className = 'at-app-sidebar-nav';
     nav.setAttribute('aria-label', 'Workspace pages');
-    const aiToolLabels = new Set(['AI Tutor','Normal Quiz','Revision Quiz','Exam Simulator','English Studio','Level Up','Notes Summary','Study Planner','Memory Mastery','Educational Videos']);
+    const aiToolLabels = new Set(['AI Tutor','Only Quiz','English Studio','Level Up','Notes Summary','Study Planner','Memory Mastery','Educational Videos']);
     const aiGroup = document.createElement('section');
     aiGroup.className = 'at-app-sidebar-group';
     const aiToggle = document.createElement('button');

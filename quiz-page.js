@@ -150,7 +150,7 @@
     const question = quiz.questions[index];
     const answered = Object.prototype.hasOwnProperty.call(submittedAnswers, question.id);
     const choice = answered ? submittedAnswers[question.id] : selected[question.id];
-    $("quiz-title").textContent = "Quiz";
+    $("quiz-title").textContent = "Only Quiz";
     $("quiz-subtitle").textContent = "Work through your practice questions at your own pace.";
     $("quiz-progress-text").textContent = "Question " + (index + 1) + " of " + quiz.questions.length;
     $("quiz-navigation-count").textContent = (index + 1) + " / " + quiz.questions.length;
@@ -202,8 +202,14 @@
     $("quiz-results").replaceChildren();
     $("quiz-results").hidden = false;
     stopQuestionTimer();
-    try { localStorage.removeItem(selectionKey()); localStorage.removeItem(timerStateKey()); } catch {}
-    const title = el("h2", "", "Quiz results");
+    try {
+      localStorage.removeItem(selectionKey());
+      localStorage.removeItem(timerStateKey());
+      localStorage.removeItem(ACTIVE_ATTEMPT_KEY);
+      if (ATTEMPT_KEY !== ACTIVE_ATTEMPT_KEY) localStorage.removeItem(ATTEMPT_KEY);
+      localStorage.removeItem("academic-tracker-active-quiz:" + ACCOUNT_KEY);
+    } catch {}
+    const title = el("h2", "", "Only Quiz results");
     const intro = el("p", "", "You scored " + data.score + " out of " + data.totalQuestions + " (" + data.percentage + "%). Review the explanations to check your understanding.");
     const stats = el("div", "quiz-result-summary");
     [["Score", data.score + " / " + data.totalQuestions], ["Percentage", data.percentage + "%"], ["Correct", data.correctAnswers], ["Incorrect", data.incorrectAnswers], ["Unanswered", data.unanswered]].forEach(([label, value]) => {
@@ -230,11 +236,11 @@
       review.append(card);
     });
     const actions = el("div", "quiz-result-actions");
-    const retry = el("button", "quiz-primary-link", "Create another quiz");
+    const retry = el("button", "quiz-primary-link", "Create another Only Quiz");
     retry.type = "button";
     retry.addEventListener("click", () => {
       localStorage.removeItem(ACTIVE_ATTEMPT_KEY);
-      window.location.href = "ai-quiz-setup.html";
+      window.location.href = "ai-quiz-setup.html?new=1";
     });
     const dashboard = el("a", "quiz-secondary-link", "Return to dashboard");
     dashboard.href = "dashboard.html";
