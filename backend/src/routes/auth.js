@@ -4,6 +4,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { Prisma } = require("@prisma/client");
 const { prisma } = require("../prisma");
+const { retryTransientDatabaseRead } = require("../database-retry");
 const { requireAuth } = require("../middleware/auth");
 const { cleanString, TERMS } = require("../validation");
 const { writeAuditLog } = require("../audit");
@@ -221,7 +222,7 @@ router.post("/logout", requireAuth, async (req, res, next) => {
 });
 router.get("/me", requireAuth, async (req, res, next) => {
   try {
-    const user = await prisma.user.findUnique({ where: { id: req.userId } });
+    const user = await retryTransientDatabaseRead(() => prisma.user.findUnique({ where: { id: req.userId } }));
     if (!user) return res.status(401).json({ error: "Account not found. Please log in again." });
     res.json({ user: publicUser(user) });
   } catch (error) { next(error); }
