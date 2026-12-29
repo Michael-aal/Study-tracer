@@ -7,11 +7,11 @@
 
   const themeColor = document.querySelector('meta[name="theme-color"]');
   if (themeColor) {
-    themeColor.setAttribute("content", "#090B09");
+    themeColor.setAttribute("content", "#080808");
   } else {
     const meta = document.createElement("meta");
     meta.name = "theme-color";
-    meta.content = "#090B09";
+    meta.content = "#080808";
     document.head.appendChild(meta);
   }
 
@@ -30,6 +30,8 @@
   ensureStylesheet("theme-page-overrides.css", "data-page-theme-overrides");
   ensureStylesheet("study-track-dark-overhaul.css", "data-study-track-dark-overhaul");
   ensureStylesheet("futuristic-theme.css", "data-futuristic-theme");
+  // Load last so every route uses the same black/yellow/grey contrast and hierarchy.
+  ensureStylesheet("visual-hierarchy-contrast.css", "data-visual-hierarchy-contrast");
 
   // Remove any stale theme toggle buttons from cached markup.
   const removeStaleToggles = () => {
