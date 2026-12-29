@@ -15,9 +15,9 @@
     ["Scores","dashboard.html?view=scores","scores"],
     ["Reports","dashboard.html?view=reports","reports"],
     ["Focus Shield","dashboard.html?view=focus","focus"],
-    ["AI Learning","ai-learning.html","learn"],
     ["AI Tutor","ai-tutor.html","tutor"],
-    ["AI Quiz","ai-quiz-setup.html","quiz"],
+    ["Normal Quiz","ai-quiz-setup.html?mode=normal","quiz"],
+    ["Revision Quiz","ai-quiz-setup.html?mode=revision","quiz"],
     ["Exam Simulator","exam-simulator.html","quiz"],
     ["English Studio","english-studio.html","learn"],
     ["Memory Mastery","memory-mastery.html","memory"],
@@ -411,7 +411,20 @@
     const nav = document.createElement('nav');
     nav.className = 'at-app-sidebar-nav';
     nav.setAttribute('aria-label', 'Workspace pages');
-    links.forEach(link => {
+    const aiToolLabels = new Set(['AI Tutor','Normal Quiz','Revision Quiz','Exam Simulator','English Studio','Level Up','Notes Summary','Study Planner','Memory Mastery','Educational Videos']);
+    const aiGroup = document.createElement('section');
+    aiGroup.className = 'at-app-sidebar-group';
+    const aiToggle = document.createElement('button');
+    aiToggle.type = 'button';
+    aiToggle.className = 'at-app-sidebar-link at-app-sidebar-group-toggle';
+    aiToggle.setAttribute('aria-expanded', 'false');
+    aiToggle.innerHTML = icon('learn') + '<span>AI Learning</span><svg class="at-app-sidebar-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>';
+    const aiSubnav = document.createElement('div');
+    aiSubnav.className = 'at-app-sidebar-subnav';
+    aiSubnav.id = 'at-ai-learning-subnav';
+    aiToggle.setAttribute('aria-controls', aiSubnav.id);
+    let aiGroupActive = false;
+    const makeSidebarItem = (link) => {
       const item = link.cloneNode(true);
       item.className = 'at-app-sidebar-link';
       item.removeAttribute('data-at-route');
@@ -424,11 +437,43 @@
       const currentView = new URLSearchParams(location.search).get('view') || '';
       const targetView = targetRoute.searchParams.get('view') || '';
       const targetFile = targetRoute.pathname.split('/').pop() || 'dashboard.html';
-      if (targetFile === file && targetView === currentView) {
+      const targetMode = targetRoute.searchParams.get('mode') || '';
+      const currentMode = new URLSearchParams(location.search).get('mode') || '';
+      if (targetFile === file && targetView === currentView && targetMode === currentMode) {
         item.classList.add('is-active');
         item.setAttribute('aria-current', 'page');
+        return { item, active: true };
       }
-      nav.append(item);
+      return { item, active: false };
+    };
+    links.forEach(link => {
+      const label = link.querySelector('span')?.textContent.trim() || link.textContent.trim();
+      if (aiToolLabels.has(label)) {
+        const { item, active } = makeSidebarItem(link);
+        aiSubnav.append(item);
+        aiGroupActive = aiGroupActive || active;
+      } else {
+        nav.append(makeSidebarItem(link).item);
+      }
+    });
+    aiGroup.classList.toggle('is-expanded', aiGroupActive);
+    aiToggle.classList.toggle('is-active', aiGroupActive);
+    aiToggle.setAttribute('aria-expanded', String(aiGroupActive));
+    aiSubnav.hidden = !aiGroupActive;
+    aiGroup.append(aiToggle, aiSubnav);
+    const firstAiItem = [...aiSubnav.querySelectorAll('a')];
+    if (firstAiItem.length) {
+      const firstAiLink = links.find(link => aiToolLabels.has(link.querySelector('span')?.textContent.trim() || link.textContent.trim()));
+      const insertionPoint = firstAiLink ? [...links].filter(link => link === firstAiLink)[0] : null;
+      const firstNonAiIndex = [...nav.children].findIndex(node => node.matches('.at-app-sidebar-link'));
+      if (firstNonAiIndex < 0) nav.append(aiGroup);
+      else nav.insertBefore(aiGroup, nav.children[firstNonAiIndex]);
+    }
+    aiToggle.addEventListener('click', () => {
+      const expanded = aiToggle.getAttribute('aria-expanded') === 'true';
+      aiToggle.setAttribute('aria-expanded', String(!expanded));
+      aiGroup.classList.toggle('is-expanded', !expanded);
+      aiSubnav.hidden = expanded;
     });
     const brand = document.createElement('a');
     brand.className = 'at-app-sidebar-brand';
