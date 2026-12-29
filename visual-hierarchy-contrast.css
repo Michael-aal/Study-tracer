@@ -394,3 +394,83 @@ hr, .divider, .section-divider {
   border: 1px solid #454545 !important;
   color: var(--st-text) !important;
 }
+
+
+/* Final site-wide button contrast audit.
+   These rules are deliberately last and do not reset ordinary button backgrounds. */
+html[data-theme="dark"] body :is(
+  button, [role="button"], input[type="button"], input[type="submit"],
+  .button, .btn, a.button, a.btn
+) {
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
+}
+
+/* Brand actions: dark, high-contrast copy on the yellow brand surface. */
+html[data-theme="dark"] body :is(
+  .primary, .button.primary, .button-primary, .btn-primary, .primary-button,
+  .submit-button, .cta-button, .st-btn-primary,
+  .button-small, .premium-buy, .mm-primary, .quiz-submit,
+  .quiz-next-button, .quiz-finish-button, .quiz-primary-link,
+  .primary-tool-button, .ev-library-watch, .st-pathway-tab.active,
+  .submit-row button, button[type="submit"], input[type="submit"]
+) {
+  color: #101010 !important;
+  -webkit-text-fill-color: #101010 !important;
+  background: linear-gradient(135deg, #FFD75E 0%, #F5C542 58%, #DFAF28 100%) !important;
+  background-color: #F5C542 !important;
+  border-color: rgba(255,215,94,.68) !important;
+}
+html[data-theme="dark"] body :is(
+  .primary, .button.primary, .button-primary, .btn-primary, .primary-button,
+  .submit-button, .cta-button, .st-btn-primary,
+  .button-small, .premium-buy, .mm-primary, .quiz-submit,
+  .quiz-next-button, .quiz-finish-button, .quiz-primary-link,
+  .primary-tool-button, .ev-library-watch, .st-pathway-tab.active,
+  .submit-row button, button[type="submit"], input[type="submit"]
+) :is(span, small, strong, i, svg) {
+  color: #101010 !important;
+  -webkit-text-fill-color: #101010 !important;
+}
+
+/* Neutral and secondary actions stay on charcoal with light text. */
+html[data-theme="dark"] body :is(
+  .secondary, .button.secondary, .button-secondary, .btn-secondary,
+  .st-btn-secondary, .mm-secondary, .quiz-secondary-link,
+  .quiz-nav-button, .quiz-dashboard-button, .icon-button,
+  .challenge-button.secondary
+) {
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
+}
+
+/* Destructive actions remain distinct and readable instead of inheriting dark ink. */
+html[data-theme="dark"] body :is(
+  .danger, .danger-button, .at-nav-danger, .challenge-button.danger, .ad-logout-btn
+) {
+  color: #FECACA !important;
+  -webkit-text-fill-color: #FECACA !important;
+}
+
+/* Explicitly protect answer labels and their letter tiles. */
+html[data-theme="dark"] body :is(.quiz-answer-option, .answer-option) :is(.quiz-answer-letter, .answer-letter) {
+  color: #101010 !important;
+  -webkit-text-fill-color: #101010 !important;
+}
+html[data-theme="dark"] body .challenge-option .challenge-option-key {
+  color: var(--st-accent) !important;
+  -webkit-text-fill-color: var(--st-accent) !important;
+}
+
+/* Disabled controls remain readable and clearly inactive. */
+html[data-theme="dark"] body :is(
+  button:disabled, .button:disabled, .btn:disabled,
+  [role="button"][aria-disabled="true"],
+  input[type="button"]:disabled, input[type="submit"]:disabled
+) {
+  color: var(--st-text-muted) !important;
+  -webkit-text-fill-color: var(--st-text-muted) !important;
+  background-color: #282828 !important;
+  border-color: #555555 !important;
+  opacity: .72 !important;
+}
