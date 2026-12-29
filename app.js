@@ -112,7 +112,7 @@
         body: JSON.stringify({ data: { scores: state.scores, assessments: state.assessments, targets: state.targets, academicYear: state.academicYear, term: state.term } })
       });
     }
-    await save(false);
+    await save(false, false);
   }
   async function archiveLegacyState(userId) {
     const backupKey = "legacy-backup-" + userId;
@@ -179,20 +179,32 @@
     if (signedInUserId) state.accountUserId = signedInUserId;
     render();
     let loadNotice = "";
-    try {
-      await syncSubjectsFromServer();
-    } catch (e) {
+    // These reads are independent; run them together instead of making the
+    // dashboard wait for each API round trip in sequence.
+    const [syncResult, focusResult] = await Promise.allSettled([
+      syncSubjectsFromServer(),
+      apiRequest("/api/user-data/focus-sessions")
+    ]);
+    if (syncResult.status === "rejected") {
+      const e = syncResult.reason;
       console.error("Could not sync academic tracker data with the account database", e);
       if (e.status === 401) return;
       if (apiToken()) loadNotice = "Your academic records could not sync with your account. Your saved dashboard data is still available on this device. " + e.message;
     }
-    try {
-      const focusData = await apiRequest("/api/user-data/focus-sessions");
-      focusHistory = (focusData.records || []).filter(record => record.recordId !== "active" && record.data?.status === "completed").map(record => ({ ...record.data, savedAt: record.updatedAt })).slice(0, 20);
-      const remoteFocus = focusData.records?.find(record => record.recordId === "active")?.data;
-      if (remoteFocus) localStorage.setItem(FOCUS_KEY, JSON.stringify(remoteFocus));
-      else if (focusSession()) await apiRequest("/api/user-data/focus-sessions/active", { method: "PUT", body: JSON.stringify({ data: focusSession() }) });
-    } catch (e) {
+    if (focusResult.status === "fulfilled") {
+      try {
+        const focusData = focusResult.value;
+        focusHistory = (focusData.records || []).filter(record => record.recordId !== "active" && record.data?.status === "completed").map(record => ({ ...record.data, savedAt: record.updatedAt })).slice(0, 20);
+        const remoteFocus = focusData.records?.find(record => record.recordId === "active")?.data;
+        if (remoteFocus) localStorage.setItem(FOCUS_KEY, JSON.stringify(remoteFocus));
+        else if (focusSession()) await apiRequest("/api/user-data/focus-sessions/active", { method: "PUT", body: JSON.stringify({ data: focusSession() }) });
+      } catch (e) {
+        console.warn("Could not sync focus history with the account database", e);
+        if (e.status === 401) return;
+        if (!loadNotice && apiToken()) loadNotice = "Learning activity could not sync right now. " + e.message;
+      }
+    } else {
+      const e = focusResult.reason;
       console.warn("Could not sync focus history with the account database", e);
       if (e.status === 401) return;
       if (!loadNotice && apiToken()) loadNotice = "Learning activity could not sync right now. " + e.message;
@@ -206,14 +218,14 @@
       $("#app")?.prepend(notice);
     }
   }
-  async function save(renderAfter = true) {
+  async function save(renderAfter = true, syncRemote = true) {
     state.updatedAt = new Date().toISOString();
     try {
       const db = await dbOpen();
       if (db) { await new Promise((resolve,reject) => { const tx=db.transaction(STORE,"readwrite"); tx.objectStore(STORE).put(state,KEY); tx.oncomplete=resolve; tx.onerror=()=>reject(tx.error); }); db.close(); }
       else localStorage.setItem(KEY,JSON.stringify(state));
     } catch(e) { alert("Could not save your changes on this device. Please check available storage and export a backup."); console.error(e); }
-    if (apiToken()) {
+    if (syncRemote && apiToken()) {
       try {
         await apiRequest("/api/user-data/secondary-tracker/main", {
           method: "PUT",
