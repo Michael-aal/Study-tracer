@@ -154,8 +154,27 @@ html[data-theme="dark"] body :is(
   -webkit-text-fill-color: var(--st-text-secondary) !important;
 }
 
-/* Page-specific buttons retain their own primary, secondary, active, and danger states.
-   Final text contrast is handled centrally by visual-hierarchy-contrast.css. */
+/* Neutral dark surfaces for generic buttons that inherited premium-theme's
+   blanket white button background. Branded/submit actions are styled below. */
+html[data-theme="dark"] body button:not(.button):not(.btn):not(.button-primary):not(.btn-primary):not(.primary):not(.primary-button):not(.submit-button):not(.cta-button):not(.button-small):not(.premium-buy):not(.mm-primary):not(.quiz-submit):not(.quiz-finish-button):not(.quiz-next-button):not([type="submit"]) {
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
+  background: var(--st-interactive) !important;
+  background-color: var(--st-interactive) !important;
+  background-image: none !important;
+  border-color: var(--st-border) !important;
+}
+html[data-theme="dark"] body :is(.button-small,.premium-buy,.primary-button,.cta-button,.mm-primary,.quiz-submit,.quiz-finish-button,.quiz-next-button) {
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
+  background: linear-gradient(135deg,var(--st-accent),var(--st-accent)) !important;
+  background-color: var(--st-accent) !important;
+  border-color: var(--st-accent) !important;
+}
+html[data-theme="dark"] body :is(.button-small,.premium-buy,.primary-button,.cta-button,.mm-primary,.quiz-submit,.quiz-finish-button,.quiz-next-button) :is(span,small,strong,svg,i) {
+  color: var(--st-text) !important;
+  -webkit-text-fill-color: var(--st-text) !important;
+}
 html[data-theme="dark"] body button:disabled {
   color: var(--st-accent) !important;
   -webkit-text-fill-color: var(--st-accent) !important;
