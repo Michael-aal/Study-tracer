@@ -35,7 +35,7 @@
 .at-nav-brand-name span { color:var(--at-nav-accent); }
 .at-nav-page-title { min-width:0; margin:0 auto; overflow:hidden; color:var(--at-nav-muted); font-size:13px; font-weight:600; text-overflow:ellipsis; white-space:nowrap; }
 .at-nav-actions { display:flex; align-items:center; gap:8px; }
-.at-nav-icon-button { display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; padding:0; border:1px solid var(--at-nav-border); border-radius:12px; color:var(--at-nav-text); background:var(--at-nav-elevated); cursor:pointer; }
+.at-nav-icon-button { display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; padding:0; border:1px solid var(--at-nav-border); border-radius:12px; color:var(--at-nav-text); background:var(--at-nav-elevated); cursor:pointer; text-decoration:none; }
 .at-nav-icon-button:hover, .at-nav-icon-button[aria-expanded="true"] { border-color:var(--at-nav-accent); background:var(--st-interactive); }
 .at-nav-icon-button:focus-visible, .at-nav-menu a:focus-visible, .at-nav-menu button:focus-visible, .at-mobile-nav a:focus-visible, .at-mobile-nav button:focus-visible { outline:2px solid var(--at-nav-accent)!important; outline-offset:3px; }
 .at-nav-icon-button svg, .at-mobile-nav svg, .at-nav-menu svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
@@ -595,6 +595,44 @@ html[data-theme="dark"] .at-notification-toast{--at-menu-surface:var(--st-raised
 }
 body.at-app-sidebar-open{overflow:hidden}
 
+/* Restore the original native student/university dashboard sidebar layout. */
+@media(min-width:1200px){
+  body.at-has-native-sidebar .app-shell{display:block!important;min-height:100vh}
+  body.at-has-native-sidebar .app-shell>.main{
+    width:auto!important;max-width:none!important;
+    margin:0 0 0 var(--student-sidebar-expanded)!important;
+  }
+  body.at-has-native-sidebar .app-shell.is-sidebar-collapsed>.main{
+    margin-left:var(--student-sidebar-collapsed)!important;
+  }
+  body.at-has-native-sidebar .uni-shell .uni-main{
+    max-width:none!important;margin-left:var(--uni-sidebar-expanded)!important;
+  }
+  body.at-has-native-sidebar .uni-shell.is-sidebar-collapsed .uni-main{
+    margin-left:var(--uni-sidebar-collapsed)!important;
+  }
+}
+@media(max-width:1199px){
+  body.at-has-native-sidebar .app-shell>.main{width:auto!important;max-width:none!important;margin:0!important}
+}
+
+/* Quick Notes is a compact secondary control: charcoal surface, white foreground. */
+html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher,
+html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher:hover,
+html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher:active{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:#252525!important;background-color:#252525!important;background-image:none!important;
+  border:1px solid rgba(var(--st-accent-rgb),.48)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.34)!important;
+}
+html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher:hover{background:#303030!important}
+html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher svg{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;stroke:#fff!important
+}
+html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher span{
+  color:#fff!important;-webkit-text-fill-color:#fff!important
+}
+
 /* Floating Focus Shield countdown on standalone learning-tool pages. */
 .at-global-focus-timer{position:fixed;z-index:1300;right:22px;bottom:22px;width:min(278px,calc(100vw - 28px));padding:14px;border:1px solid rgba(var(--st-accent-rgb), .4);border-radius:17px;background:linear-gradient(145deg,rgba(var(--st-bg-rgb), .98),rgba(var(--st-bg-rgb), .98));box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 28px rgba(var(--st-accent-rgb), .13);backdrop-filter:blur(18px);color:var(--st-text)}
 .at-global-focus-timer[hidden]{display:none}
@@ -717,40 +755,4 @@ body.at-has-generated-sidebar .app-shell > .main {
 }
 
 
-/* Quick Notes launcher: neutral light-grey surface with a restrained green-grey accent. */
-html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher,
-html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher:hover,
-html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher:active {
-  color: #25332A !important;
-  -webkit-text-fill-color: #25332A !important;
-  background: #DDE3DE !important;
-  background-color: #DDE3DE !important;
-  background-image: none !important;
-  border: 1px solid #AAB8AE !important;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .88) !important;
-  opacity: 1 !important;
-  filter: none !important;
-  font-weight: 750 !important;
-}
-html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher:hover {
-  background: #E9EFEB !important;
-  background-color: #E9EFEB !important;
-  border-color: #789181 !important;
-}
-html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher:active {
-  background: #C8D4CB !important;
-  background-color: #C8D4CB !important;
-}
-html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher svg {
-  color: #496653 !important;
-  -webkit-text-fill-color: #496653 !important;
-  stroke: #496653 !important;
-}
-html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher span {
-  color: #25332A !important;
-  -webkit-text-fill-color: #25332A !important;
-}
-html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher:focus-visible {
-  outline: 3px solid #86A991 !important;
-  outline-offset: 4px !important;
-}
+
