@@ -39,6 +39,7 @@ async function requireAuth(req, res, next) {
     }
     req.userId = payload.sub;
     req.userRole = user.role || "USER";
+    req.tokenPayload = payload;
     req.tokenExp = typeof payload.exp === "number" ? payload.exp : null;
     res.set("Cache-Control", "private, no-store");
     res.set("Pragma", "no-cache");
