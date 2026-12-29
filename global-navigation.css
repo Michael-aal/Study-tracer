@@ -637,33 +637,35 @@ body.at-has-generated-sidebar .app-shell > .main {
 }
 
 
-/* Blue glass sidebar shared by secondary, university, learning and admin routes. */
+/* Neutral frosted-glass sidebar shared by every authenticated route.
+   Keep the existing theme colour; make the surface dense enough to obscure
+   content behind it while the strong backdrop blur creates the glass finish. */
 .at-app-sidebar:not(.at-app-sidebar-native){
-  background:linear-gradient(180deg,rgba(20,48,91,.90) 0%,rgba(12,29,59,.88) 100%) !important;
-  border-right:1px solid rgba(119,174,255,.30) !important;
-  box-shadow:16px 0 44px rgba(0,8,24,.34),inset -1px 0 rgba(190,218,255,.07) !important;
-  -webkit-backdrop-filter:blur(28px) saturate(165%) !important;
-  backdrop-filter:blur(28px) saturate(165%) !important;
+  background:rgba(var(--st-bg-rgb),.94) !important;
+  border-right:1px solid var(--st-border) !important;
+  box-shadow:16px 0 48px rgba(0,0,0,.42),inset -1px 0 rgba(255,255,255,.035) !important;
+  -webkit-backdrop-filter:blur(48px) saturate(115%) !important;
+  backdrop-filter:blur(48px) saturate(115%) !important;
 }
 .at-app-sidebar-link,.at-app-sidebar-footer a,.at-app-sidebar-footer button{
-  color:rgba(226,237,255,.88);
+  color:var(--st-text-secondary);
 }
 .at-app-sidebar-link:hover,.at-app-sidebar-footer a:hover,.at-app-sidebar-footer button:hover{
-  color:#fff !important;
-  background:rgba(112,166,255,.15) !important;
-  border-color:rgba(144,190,255,.22) !important;
+  color:var(--st-text) !important;
+  background:rgba(var(--st-accent-rgb),.09) !important;
+  border-color:var(--st-border) !important;
 }
 .at-app-sidebar-link.is-active,.at-app-sidebar-link[aria-current=page]{
-  color:#fff !important;
-  background:linear-gradient(100deg,rgba(92,151,255,.34),rgba(65,119,211,.16)) !important;
-  border-color:rgba(151,194,255,.34) !important;
-  box-shadow:inset 3px 0 #8dbbff,0 5px 18px rgba(0,12,38,.12) !important;
+  color:var(--st-text) !important;
+  background:linear-gradient(100deg,rgba(var(--st-accent-rgb),.22),rgba(var(--st-accent-rgb),.07)) !important;
+  border-color:var(--st-border) !important;
+  box-shadow:inset 3px 0 var(--st-accent),0 5px 18px rgba(0,0,0,.12) !important;
 }
-.at-app-sidebar-brand b{color:#a9ccff !important}
+.at-app-sidebar-brand b{color:var(--st-accent) !important}
 .at-app-sidebar-brand .at-nav-brand-mark{
-  background:linear-gradient(145deg,rgba(115,171,255,.34),rgba(67,119,206,.18));
-  border:1px solid rgba(166,202,255,.30);
-  color:#eff6ff;
+  background:var(--st-interactive);
+  border:1px solid var(--st-border);
+  color:var(--st-text);
 }
 .at-app-sidebar-group{display:grid;gap:3px}
 .at-app-sidebar-group-toggle{position:relative;justify-content:flex-start;text-align:left}
@@ -674,25 +676,25 @@ body.at-has-generated-sidebar .app-shell > .main {
 }
 .at-app-sidebar-group.is-expanded .at-app-sidebar-chevron{transform:rotate(180deg)}
 .at-app-sidebar-group-toggle.is-active{
-  color:#fff !important;
-  background:rgba(91,151,255,.18) !important;
-  border-color:rgba(151,194,255,.26) !important;
+  color:var(--st-text) !important;
+  background:rgba(var(--st-accent-rgb),.12) !important;
+  border-color:var(--st-border) !important;
 }
 .at-app-sidebar-subnav{
   display:grid;gap:3px;margin:0 0 5px 13px;padding:5px 0 5px 11px;
-  border-left:1px solid rgba(157,195,255,.26);
+  border-left:1px solid var(--st-border);
   animation:at-sidebar-subnav-in .18s ease-out;
 }
 .at-app-sidebar-subnav[hidden]{display:none !important}
 .at-app-sidebar-subnav .at-app-sidebar-link{
   min-height:38px;padding:8px 10px;font-size:11.5px;
-  color:rgba(218,232,255,.82);
+  color:var(--st-text-secondary);
 }
 .at-app-sidebar-subnav .at-app-sidebar-link svg{
   width:17px;height:17px;flex-basis:17px;
 }
 .at-app-sidebar-subnav .at-app-sidebar-link.is-active{
-  background:rgba(104,160,255,.22) !important;
+  background:rgba(var(--st-accent-rgb),.14) !important;
 }
 @keyframes at-sidebar-subnav-in{
   from{opacity:0;transform:translateY(-4px)}
@@ -700,12 +702,14 @@ body.at-has-generated-sidebar .app-shell > .main {
 }
 @media(max-width:1199px){
   .at-app-sidebar:not(.at-app-sidebar-native){
-    background:linear-gradient(180deg,rgba(20,48,91,.95) 0%,rgba(12,29,59,.94) 100%) !important;
-    box-shadow:22px 0 60px rgba(0,8,24,.52) !important;
+    background:rgba(var(--st-bg-rgb),.97) !important;
+    box-shadow:22px 0 60px rgba(0,0,0,.56) !important;
+    -webkit-backdrop-filter:blur(52px) saturate(115%) !important;
+    backdrop-filter:blur(52px) saturate(115%) !important;
   }
 }
 @supports not ((backdrop-filter:blur(1px))){
-  .at-app-sidebar:not(.at-app-sidebar-native){background:#10294f !important}
+  .at-app-sidebar:not(.at-app-sidebar-native){background:var(--st-bg) !important}
 }
 @media(prefers-reduced-motion:reduce){
   .at-app-sidebar-group-toggle .at-app-sidebar-chevron,
