@@ -164,7 +164,7 @@ body.st-landing :is(a, button, summary):focus-visible {
 .st-section-head > p:last-child { color: var(--landing-muted); font-size: 15px; line-height: 1.7; }
 .st-student-gallery { padding-top: 52px; padding-bottom: 52px; }
 .st-student-gallery .st-section-head { margin-bottom: 22px; }
-.st-photo-grid {
+.st-student-gallery .st-photo-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: 154px;
   gap: 12px;
@@ -368,6 +368,15 @@ body.st-landing :is(a, button, summary):focus-visible {
   .st-footer { padding: 25px 0 30px; }
   .st-footer-inner { align-items: flex-start; flex-direction: column; }
   .st-footer-links { gap: 10px 14px; }
+}
+@media (max-width: 640px) {
+  .st-student-gallery .st-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .st-student-gallery .st-photo-card-featured {
+    grid-column: 1 / -1;
+    grid-row: span 1;
+  }
 }
 @media (max-width: 380px) {
   .st-container { width: calc(100% - 24px); }
