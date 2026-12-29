@@ -5,7 +5,7 @@ const crypto = require("node:crypto");
 function readAdminCredentials(env = process.env) {
   const email = typeof env.ADMIN_EMAIL === "string" ? env.ADMIN_EMAIL.trim().toLowerCase() : "";
   const password = typeof env.ADMIN_PASSWORD === "string" ? env.ADMIN_PASSWORD : "";
-  const validEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   return validEmail && password.length > 0 ? { email, password } : null;
 }
 
