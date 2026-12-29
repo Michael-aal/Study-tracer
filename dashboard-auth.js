@@ -46,7 +46,7 @@
       retry.textContent = 'Try again';
       retry.addEventListener('click', retryVerification);
       failureNotice.append(heading, message, retry);
-      app.replaceChildren(failureNotice);
+      app.before(failureNotice);
     }
     if (failureNotice.parentNode !== app.parentNode) app.before(failureNotice);
     failureNotice.querySelector('[data-auth-heading]').textContent = titleText;
