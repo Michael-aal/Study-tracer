@@ -890,4 +890,36 @@ html[data-theme="dark"] body :is(
   border-color: rgba(245,197,66,.42) !important;
 }
 
+
+/* Final surface contract: black page canvas; near-black cards; grey only on
+   compact controls/icon tiles. All foreground text remains white or yellow. */
+html[data-theme="dark"]{
+  --st-bg:#080808;
+  --st-surface:#080808;
+  --st-raised:#101010;
+  --st-interactive:#252525;
+  --st-interactive-hover:#303030;
+  --st-border:#333333;
+  --st-border-strong:#484848;
+  --st-text:#FFFFFF;
+  --st-text-secondary:#FFFFFF;
+  --st-text-muted:#FFFFFF;
+  --st-text-on-brand:#080808;
+  --color-bg:#080808;
+  --color-surface:#080808;
+  --color-card:#101010;
+  --color-elevated:#252525;
+  --color-text-muted:#FFFFFF;
+  --color-brand-white-secondary:#FFFFFF;
+  --bg:#080808;
+  --panel:#080808;
+  --panel2:#101010;
+  --muted:#FFFFFF;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] body.st-landing{
+  background-color:#080808!important;
+  color:#FFFFFF!important;
+}
+
 /* Conflict-resolution marker: reviewed against the current main stylesheet. */
