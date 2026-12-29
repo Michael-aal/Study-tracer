@@ -162,3 +162,9 @@ html[data-theme="dark"] :is(body.ai-hub-page,body.ai-tool-page) :is(.answer-opti
     gap: 10px;
   }
 }
+
+/* Unified quiz mode selector */
+.quiz-options{flex-wrap:wrap}
+.quiz-options label{display:inline-flex;align-items:center;gap:6px;color:var(--st-text-secondary);font-size:11px;font-weight:700}
+.quiz-options #quiz-mode{min-width:150px}
+@media(max-width:600px){.quiz-options{align-items:stretch;gap:9px}.quiz-options label{width:100%}.quiz-options select{width:100%;min-width:0}}
