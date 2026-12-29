@@ -151,6 +151,7 @@
     if (action === "quiz") {
       const modeSelect = $("quiz-mode");
       if (modeSelect) modeSelect.value = QUIZ_MODE;
+      if (QUIZ_MODE === "exam" && Number($("quiz-time-limit").value) === 0) $("quiz-time-limit").value = "60";
       const heading = document.querySelector(".ai-tool-page-hero h1");
       const description = document.querySelector(".ai-tool-page-hero p:not(.back-link)");
       const modeCopy = {
