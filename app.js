@@ -67,8 +67,10 @@
   }
   async function syncSubjectsFromServer() {
     if (!apiToken()) return;
-    const data = await apiRequest("/api/subjects?academicYear=" + encodeURIComponent(state.academicYear) + "&term=" + encodeURIComponent(state.term));
-    const trackerData = await apiRequest("/api/user-data/secondary-tracker");
+    const [data, trackerData] = await Promise.all([
+      apiRequest("/api/subjects?academicYear=" + encodeURIComponent(state.academicYear) + "&term=" + encodeURIComponent(state.term)),
+      apiRequest("/api/user-data/secondary-tracker")
+    ]);
     const savedTracker = trackerData.records?.find(record => record.recordId === "main")?.data;
     if (savedTracker) {
       state.scores = { ...state.scores, ...(savedTracker.scores || {}) };
@@ -110,7 +112,7 @@
         body: JSON.stringify({ data: { scores: state.scores, assessments: state.assessments, targets: state.targets, academicYear: state.academicYear, term: state.term } })
       });
     }
-    await save(false);
+    await save(false, false);
   }
   async function archiveLegacyState(userId) {
     const backupKey = "legacy-backup-" + userId;
@@ -136,8 +138,10 @@
   }
   async function load() {
     if (!window.AT_DASHBOARD_AUTH_READY) throw new Error("Dashboard session verification did not start. Please reload the page.");
-    const auth = await window.AT_DASHBOARD_AUTH_READY;
-    if (!auth?.authorized) return;
+
+    // Load the local snapshot while session verification is in flight. This
+    // avoids making the dashboard wait for a potentially sleeping API before
+    // showing data already saved on this device.
     try {
       const db = await dbOpen();
       if (db) {
@@ -145,6 +149,17 @@
         db.close(); if (value) state = {...defaults(),...value};
       } else { const raw=localStorage.getItem(KEY); if(raw) state={...defaults(),...JSON.parse(raw)}; }
     } catch(e) { console.warn("Could not load saved records",e); }
+
+    // Never preview another account's cached records. Unowned legacy data is
+    // held back until the verified session can run the existing import flow.
+    const cachedUserId = accountUserId();
+    if (state.accountUserId && cachedUserId && state.accountUserId !== cachedUserId) state = defaults();
+    const hasCachedRecords = state.subjects.length > 0 || Object.keys(state.scores).length > 0 || Object.keys(state.assessments).length > 0;
+    const safeToPreview = !hasCachedRecords || Boolean(state.accountUserId && cachedUserId && state.accountUserId === cachedUserId);
+    if (safeToPreview) render();
+
+    const auth = await window.AT_DASHBOARD_AUTH_READY;
+    if (!auth?.authorized) return;
     const signedInUserId = accountUserId();
     const legacyFocus = (() => { try { return JSON.parse(localStorage.getItem("academic-tracker-focus-session") || "null"); } catch { return null; } })();
     const hasUnownedLegacyData = !state.accountUserId && signedInUserId && (state.subjects.length > 0 || Object.keys(state.scores).length > 0 || Boolean(legacyFocus));
@@ -164,20 +179,32 @@
     if (signedInUserId) state.accountUserId = signedInUserId;
     render();
     let loadNotice = "";
-    try {
-      await syncSubjectsFromServer();
-    } catch (e) {
+    // These reads are independent; run them together instead of making the
+    // dashboard wait for each API round trip in sequence.
+    const [syncResult, focusResult] = await Promise.allSettled([
+      syncSubjectsFromServer(),
+      apiRequest("/api/user-data/focus-sessions")
+    ]);
+    if (syncResult.status === "rejected") {
+      const e = syncResult.reason;
       console.error("Could not sync academic tracker data with the account database", e);
       if (e.status === 401) return;
       if (apiToken()) loadNotice = "Your academic records could not sync with your account. Your saved dashboard data is still available on this device. " + e.message;
     }
-    try {
-      const focusData = await apiRequest("/api/user-data/focus-sessions");
-      focusHistory = (focusData.records || []).filter(record => record.recordId !== "active" && record.data?.status === "completed").map(record => ({ ...record.data, savedAt: record.updatedAt })).slice(0, 20);
-      const remoteFocus = focusData.records?.find(record => record.recordId === "active")?.data;
-      if (remoteFocus) localStorage.setItem(FOCUS_KEY, JSON.stringify(remoteFocus));
-      else if (focusSession()) await apiRequest("/api/user-data/focus-sessions/active", { method: "PUT", body: JSON.stringify({ data: focusSession() }) });
-    } catch (e) {
+    if (focusResult.status === "fulfilled") {
+      try {
+        const focusData = focusResult.value;
+        focusHistory = (focusData.records || []).filter(record => record.recordId !== "active" && record.data?.status === "completed").map(record => ({ ...record.data, savedAt: record.updatedAt })).slice(0, 20);
+        const remoteFocus = focusData.records?.find(record => record.recordId === "active")?.data;
+        if (remoteFocus) localStorage.setItem(FOCUS_KEY, JSON.stringify(remoteFocus));
+        else if (focusSession()) await apiRequest("/api/user-data/focus-sessions/active", { method: "PUT", body: JSON.stringify({ data: focusSession() }) });
+      } catch (e) {
+        console.warn("Could not sync focus history with the account database", e);
+        if (e.status === 401) return;
+        if (!loadNotice && apiToken()) loadNotice = "Learning activity could not sync right now. " + e.message;
+      }
+    } else {
+      const e = focusResult.reason;
       console.warn("Could not sync focus history with the account database", e);
       if (e.status === 401) return;
       if (!loadNotice && apiToken()) loadNotice = "Learning activity could not sync right now. " + e.message;
@@ -191,14 +218,14 @@
       $("#app")?.prepend(notice);
     }
   }
-  async function save(renderAfter = true) {
+  async function save(renderAfter = true, syncRemote = true) {
     state.updatedAt = new Date().toISOString();
     try {
       const db = await dbOpen();
       if (db) { await new Promise((resolve,reject) => { const tx=db.transaction(STORE,"readwrite"); tx.objectStore(STORE).put(state,KEY); tx.oncomplete=resolve; tx.onerror=()=>reject(tx.error); }); db.close(); }
       else localStorage.setItem(KEY,JSON.stringify(state));
     } catch(e) { alert("Could not save your changes on this device. Please check available storage and export a backup."); console.error(e); }
-    if (apiToken()) {
+    if (syncRemote && apiToken()) {
       try {
         await apiRequest("/api/user-data/secondary-tracker/main", {
           method: "PUT",
