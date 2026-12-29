@@ -89,6 +89,9 @@ router.post("/login", loginLimiter, async (req, res, next) => {
     if (!email || typeof password !== "string" || !password) return res.status(400).json({ error: "Enter your email and password." });
     const configuredAdminEmail = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
     const configuredAdminPassword = process.env.ADMIN_PASSWORD || "";
+    if (configuredAdminEmail && email === configuredAdminEmail) {
+      return res.status(403).json({ error: "Use the administrator sign-in page for this account.", code: "USE_ADMIN_LOGIN" });
+    }
     const user = await prisma.user.findFirst({ where: { email: { equals: email, mode: "insensitive" } } });
 
     // Database password hashes remain the primary credential for every account.
@@ -128,49 +131,90 @@ router.post("/login", loginLimiter, async (req, res, next) => {
 });
 router.post("/admin/login", loginLimiter, async (req, res, next) => {
   res.set("Cache-Control", "no-store");
+  res.set("Pragma", "no-cache");
   try {
+    const { readAdminCredentials, matchesAdminCredentials } = require("../admin-env-auth");
+    const configured = readAdminCredentials();
+    if (!configured) {
+      return res.status(503).json({
+        error: "Administrator sign-in is not configured on the API server. Check ADMIN_EMAIL and ADMIN_PASSWORD in Render.",
+        code: "ADMIN_AUTH_NOT_CONFIGURED"
+      });
+    }
+
     const email = cleanString(req.body?.email, 254).toLowerCase();
     const password = req.body?.password;
     if (!email || typeof password !== "string" || !password) {
       return res.status(400).json({ error: "Enter your administrator email and password." });
     }
 
-    const user = await prisma.user.findFirst({
-      where: { email: { equals: email, mode: "insensitive" } }
+    // Render's ADMIN_EMAIL + ADMIN_PASSWORD are the sole credential source.
+    // Do not check a database password hash or accept a different admin account.
+    if (!matchesAdminCredentials({ email, password })) {
+      return res.status(401).json({
+        error: "Administrator email or password is incorrect.",
+        code: "ADMIN_CREDENTIALS_INVALID"
+      });
+    }
+
+    // Keep the admin identity in PostgreSQL because the existing admin APIs,
+    // audit trail and authorization middleware are account-backed. The
+    // Render credentials above authorize promotion of this one configured
+    // identity; ordinary users cannot request or self-assign this role.
+    let user = await prisma.user.findFirst({
+      where: { email: { equals: configured.email, mode: "insensitive" } }
     });
-    const passwordMatches = user
-      ? await bcrypt.compare(password, user.passwordHash)
-      : false;
-    const adminRole = user && ["ADMIN", "DEVELOPER", "DEV"].includes(String(user.role || "").toUpperCase());
-    const configuredAdminEmail = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
-    const configuredAdminPassword = process.env.ADMIN_PASSWORD || "";
-    let configuredPasswordMatches = false;
 
-    // Permit the Render-configured operations credential only for the
-    // configured administrator account. The account must already exist and
-    // have an administrator role; this does not create or promote accounts.
-    if (user && adminRole && configuredAdminEmail &&
-        email === configuredAdminEmail && configuredAdminPassword) {
-      const supplied = Buffer.from(password, "utf8");
-      const expected = Buffer.from(configuredAdminPassword, "utf8");
-      configuredPasswordMatches = supplied.length === expected.length &&
-        require("node:crypto").timingSafeEqual(supplied, expected);
-    }
-
-    // Use one generic response so this endpoint does not disclose whether an
-    // email belongs to an administrator account.
-    if (!user || !adminRole || (!passwordMatches && !configuredPasswordMatches)) {
-      return res.status(401).json({ error: "Administrator email or password is incorrect." });
-    }
-    if (String(user.status || "ACTIVE").toUpperCase() !== "ACTIVE") {
-      return res.status(403).json({ error: "This administrator account is not active. Contact the system owner." });
+    if (user && String(user.status || "ACTIVE").toUpperCase() !== "ACTIVE") {
+      return res.status(403).json({
+        error: "This administrator account is not active. Contact the system owner.",
+        code: "ADMIN_ACCOUNT_INACTIVE"
+      });
     }
 
     const now = new Date();
+    if (!user) {
+      const passwordHash = await bcrypt.hash(configured.password, 12);
+      try {
+        user = await prisma.user.create({
+          data: {
+            name: cleanString(process.env.ADMIN_NAME, 80) || "Administrator",
+            email: configured.email,
+            passwordHash,
+            role: "ADMIN",
+            status: "ACTIVE",
+            lastLoginAt: now,
+            lastActiveAt: now
+          }
+        });
+      } catch (createError) {
+        // A simultaneous first sign-in may have created the unique email.
+        if (!(createError instanceof Prisma.PrismaClientKnownRequestError) || createError.code !== "P2002") {
+          throw createError;
+        }
+        user = await prisma.user.findFirst({
+          where: { email: { equals: configured.email, mode: "insensitive" } }
+        });
+        if (!user) throw createError;
+      }
+    }
+
+    if (String(user.status || "ACTIVE").toUpperCase() !== "ACTIVE") {
+      return res.status(403).json({
+        error: "This administrator account is not active. Contact the system owner.",
+        code: "ADMIN_ACCOUNT_INACTIVE"
+      });
+    }
+
     const updatedUser = await prisma.user.update({
       where: { id: user.id },
-      data: { lastLoginAt: now, lastActiveAt: now }
+      data: {
+        role: "ADMIN",
+        lastLoginAt: now,
+        lastActiveAt: now
+      }
     });
+
     return res.json({
       token: issueToken(updatedUser.id, updatedUser.sessionVersion),
       user: publicUser(updatedUser)
