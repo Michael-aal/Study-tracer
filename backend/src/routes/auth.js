@@ -45,6 +45,10 @@ const publicUser = user => ({
 function issueToken(userId, sessionVersion = 0) {
   return jwt.sign({ sv: sessionVersion }, process.env.JWT_SECRET, { subject: userId, algorithm: "HS256", issuer: "academic-tracker-api", audience: "academic-tracker-client", expiresIn: "7d" });
 }
+function issueAdminToken(userId, sessionVersion, adminPassword) {
+  const credentialVersion = require("node:crypto").createHash("sha256").update(adminPassword, "utf8").digest("hex");
+  return jwt.sign({ sv: sessionVersion, av: credentialVersion }, process.env.JWT_SECRET, { subject: userId, algorithm: "HS256", issuer: "academic-tracker-api", audience: "academic-tracker-client", expiresIn: "7d" });
+}
 router.post("/register", registrationLimiter, async (req, res, next) => {
   try {
     const name = cleanString(req.body?.name, 80);
@@ -216,7 +220,7 @@ router.post("/admin/login", loginLimiter, async (req, res, next) => {
     });
 
     return res.json({
-      token: issueToken(updatedUser.id, updatedUser.sessionVersion),
+      token: issueAdminToken(updatedUser.id, updatedUser.sessionVersion, configured.password),
       user: publicUser(updatedUser)
     });
   } catch (error) {
