@@ -303,3 +303,65 @@ hr, .divider, .section-divider {
     .quiz-question-card, .quiz-review-card, .ai-tool-card) :is(p, small, li, label) {
   color: var(--st-text-secondary);
 }
+
+
+/* Catch legacy component names that encode retired accent colours. */
+:is(
+  [class*="green"], [class*="mint"], [class*="teal"], [class*="cyan"],
+  [class*="purple"], [class*="pink"], [class*="violet"]
+) {
+  color: var(--st-accent) !important;
+  border-color: rgba(245,197,66,.48) !important;
+}
+:is(
+  .status-dot, .online-dot, .success-dot, .green-dot, .mint-dot,
+  .teal-dot, .cyan-dot, .purple-dot, .pink-dot, .progress-fill,
+  .progress-bar-fill, .level-progress-fill, .xp-progress-fill
+) {
+  background: linear-gradient(90deg, #DFAF28, #F5C542) !important;
+  box-shadow: none !important;
+}
+:is(
+  .status-pill, .success-pill, .green-pill, .mint-pill, .teal-pill,
+  .cyan-pill, .purple-pill, .pink-pill, .success-badge
+) {
+  color: var(--st-accent) !important;
+  background: rgba(245,197,66,.11) !important;
+  border-color: rgba(245,197,66,.38) !important;
+}
+:is(.error, .danger, .warning, .success, .feedback-correct, .feedback-incorrect) {
+  color: var(--st-accent) !important;
+}
+:is(.error, .danger, .warning, .success, .feedback-correct, .feedback-incorrect) :is(svg, i) {
+  color: var(--st-accent) !important;
+  fill: currentColor;
+}
+
+/* Make section hierarchy explicit: section headings lead, card headings follow,
+   metadata stays quieter, and actions remain visually distinct. */
+:is(.section-heading, .section-head, .section-header, .panel-heading,
+    .dashboard-section-heading, .uni-section-heading) {
+  margin-block: 30px 14px;
+}
+:is(.section-heading, .section-head, .section-header,
+    .dashboard-section-heading, .uni-section-heading) > :is(h2, h3) {
+  margin-bottom: 5px;
+}
+:is(.section-heading, .section-head, .section-header,
+    .dashboard-section-heading, .uni-section-heading) > p {
+  color: var(--st-text-muted) !important;
+  font-size: .875rem;
+  line-height: 1.55;
+}
+:is(.card, .panel, .uni-card, .tool-card, .learning-panel,
+    .quiz-question-card, .quiz-review-card, .ai-tool-card) :is(h1, h2, h3, h4) {
+  margin-top: 0;
+}
+:is(.card, .panel, .uni-card, .tool-card, .learning-panel,
+    .quiz-question-card, .quiz-review-card, .ai-tool-card) :is(.eyebrow, .section-kicker, .result-label) {
+  color: var(--st-accent) !important;
+  letter-spacing: .12em;
+}
+:is(.card, .panel, .uni-card, .tool-card, .learning-panel) :is(p, li, small, .description, .helper-text) {
+  line-height: 1.65;
+}
