@@ -372,3 +372,32 @@ html[data-theme="dark"] body .uni-main :is(.uni-stat, .uni-course-row, .uni-resu
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Student dashboard action contrast: never allow dark ink on dark secondary controls. */
+html[data-theme="dark"] body:is(.student-dashboard,.university-dashboard) :is(button,.button,.btn,[role="button"]),
+html[data-theme="dark"] body :is(.app-shell .main,.uni-main) :is(button,.button,.btn,[role="button"]){
+  -webkit-text-fill-color:var(--st-text) !important;
+}
+html[data-theme="dark"] body :is(.app-shell .main,.uni-main) :is(.button.primary,.button-primary,.btn-primary,.primary,button[type="submit"],input[type="submit"]){
+  color:#17130A !important;
+  -webkit-text-fill-color:#17130A !important;
+  background:linear-gradient(135deg,#F4D35E,#E7B92F) !important;
+  border:1px solid rgba(244,211,94,.68) !important;
+  font-weight:750;
+  text-shadow:none !important;
+}
+html[data-theme="dark"] body :is(.app-shell .main,.uni-main) :is(.button.secondary,.button-secondary,.btn-secondary,.secondary){
+  color:var(--st-text) !important;
+  -webkit-text-fill-color:var(--st-text) !important;
+  background:var(--st-interactive) !important;
+  border:1px solid var(--st-border-strong) !important;
+}
+html[data-theme="dark"] body :is(.app-shell .main,.uni-main) :is(button:not(.primary):not(.button-primary):not(.btn-primary):not(.secondary):not(.button-secondary):not(.btn-secondary),a.button:not(.primary):not(.button-primary):not(.btn-primary):not(.secondary):not(.button-secondary):not(.btn-secondary)){
+  color:var(--st-text) !important;
+  -webkit-text-fill-color:var(--st-text) !important;
+}
+html[data-theme="dark"] body :is(.app-shell .main,.uni-main) :is(button, .button, .btn):focus-visible{
+  outline:2px solid var(--st-accent) !important;
+  outline-offset:3px;
+}
