@@ -365,3 +365,32 @@ hr, .divider, .section-divider {
 :is(.card, .panel, .uni-card, .tool-card, .learning-panel) :is(p, li, small, .description, .helper-text) {
   line-height: 1.65;
 }
+
+
+/* Neutralize legacy colour-filled accents as well as their text colours. */
+:is(
+  [class*="green-bg"], [class*="green-"], [class*="mint-bg"], [class*="mint-"],
+  [class*="teal-bg"], [class*="teal-"], [class*="cyan-bg"], [class*="cyan-"],
+  [class*="purple-bg"], [class*="purple-"], [class*="pink-bg"], [class*="pink-"],
+  [class*="violet-bg"], [class*="violet-"]
+):not(svg):not(path) {
+  background-color: rgba(245,197,66,.10) !important;
+  background-image: none !important;
+  border-color: rgba(245,197,66,.42) !important;
+  color: var(--st-accent) !important;
+}
+:is(.st-feature-icon, .st-pillar-icon, .ai-tool-card-icon, .tool-icon,
+    .quiz-answer-letter, .answer-letter, .subject-icon) {
+  background: rgba(245,197,66,.13) !important;
+  color: var(--st-accent) !important;
+  border: 1px solid rgba(245,197,66,.28) !important;
+}
+:is([class*="dashboard-card"], [class*="dashboard-stat"],
+    [class*="dashboard-feature"], [class*="metric-card"]) {
+  background-color: #191919 !important;
+  background-image:
+    radial-gradient(ellipse at 100% 0%, rgba(245,197,66,.075), transparent 48%),
+    linear-gradient(145deg, #292929 0%, #1B1B1B 55%, #121212 100%) !important;
+  border: 1px solid #454545 !important;
+  color: var(--st-text) !important;
+}
