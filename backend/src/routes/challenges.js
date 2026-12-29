@@ -383,7 +383,7 @@ router.delete("/quick-match/:challengeId", async (req, res, next) => {
       await tx.$queryRawUnsafe('SELECT "id" FROM "challenges" WHERE "id" = $1 FOR UPDATE', req.params.challengeId);
       const challenge = await tx.challenge.findUnique({ where: { id: req.params.challengeId } });
       if (!challenge || challenge.mode !== "QUICK_MATCH" || challenge.hostUserId !== req.userId) return { status: 404 };
-      if (challenge.status !== "MATCHMAKING") return { status: 409 };
+      if (!["MATCHMAKING", "LOBBY"].includes(challenge.status)) return { status: 409 };
       await tx.challenge.update({ where: { id: challenge.id }, data: { status: "CANCELLED" } });
       return { status: 200 };
     });

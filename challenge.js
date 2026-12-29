@@ -66,6 +66,11 @@
     questionTimer = null;
   }
   function selectMode(mode) {
+    const pendingQuickMatch = currentChallenge &&
+      currentChallenge.mode === "QUICK_MATCH" &&
+      currentChallenge.isHost &&
+      ["MATCHMAKING", "LOBBY"].includes(currentChallenge.status)
+        ? currentChallenge.id : null;
     activeMode = mode;
     tabs.forEach(tab => {
       const selected = tab.dataset.mode === mode;
@@ -74,6 +79,10 @@
     });
     stopPolling();
     currentChallenge = null;
+    if (pendingQuickMatch) {
+      api("/api/challenges/quick-match/" + encodeURIComponent(pendingQuickMatch), { method: "DELETE" })
+        .catch(error => console.warn("Could not cancel the previous matchmaking room:", error.message));
+    }
     renderSetup(mode);
   }
   function renderSetup(mode) {
@@ -215,8 +224,8 @@
     const startButton = challenge.canStart
       ? '<button class="challenge-button" id="start-challenge" type="button">Start challenge →</button>'
       : "";
-    const cancelButton = waitingSearch && challenge.isHost
-      ? '<button class="challenge-button danger" id="cancel-matchmaking" type="button">Cancel search</button>'
+    const cancelButton = challenge.mode === "QUICK_MATCH" && challenge.isHost && ["MATCHMAKING", "LOBBY"].includes(challenge.status)
+      ? '<button class="challenge-button danger" id="cancel-matchmaking" type="button">' + (waitingSearch ? "Cancel search" : "Cancel match") + '</button>'
       : "";
     const hostHint = challenge.isHost && !challenge.canStart && !waitingSearch
       ? '<p class="challenge-form-note">The challenge starts when every player has joined.</p>'
