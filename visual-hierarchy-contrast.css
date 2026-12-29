@@ -889,3 +889,5 @@ html[data-theme="dark"] body :is(
   -webkit-text-fill-color: #FFFFFF !important;
   border-color: rgba(245,197,66,.42) !important;
 }
+
+/* Conflict-resolution marker: reviewed against the current main stylesheet. */
