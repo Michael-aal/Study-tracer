@@ -635,3 +635,79 @@ body.at-has-generated-sidebar .app-shell > .main {
     margin: 0 !important;
   }
 }
+
+
+/* Blue glass sidebar shared by secondary, university, learning and admin routes. */
+.at-app-sidebar:not(.at-app-sidebar-native){
+  background:linear-gradient(180deg,rgba(20,48,91,.90) 0%,rgba(12,29,59,.88) 100%) !important;
+  border-right:1px solid rgba(119,174,255,.30) !important;
+  box-shadow:16px 0 44px rgba(0,8,24,.34),inset -1px 0 rgba(190,218,255,.07) !important;
+  -webkit-backdrop-filter:blur(28px) saturate(165%) !important;
+  backdrop-filter:blur(28px) saturate(165%) !important;
+}
+.at-app-sidebar-link,.at-app-sidebar-footer a,.at-app-sidebar-footer button{
+  color:rgba(226,237,255,.88);
+}
+.at-app-sidebar-link:hover,.at-app-sidebar-footer a:hover,.at-app-sidebar-footer button:hover{
+  color:#fff !important;
+  background:rgba(112,166,255,.15) !important;
+  border-color:rgba(144,190,255,.22) !important;
+}
+.at-app-sidebar-link.is-active,.at-app-sidebar-link[aria-current=page]{
+  color:#fff !important;
+  background:linear-gradient(100deg,rgba(92,151,255,.34),rgba(65,119,211,.16)) !important;
+  border-color:rgba(151,194,255,.34) !important;
+  box-shadow:inset 3px 0 #8dbbff,0 5px 18px rgba(0,12,38,.12) !important;
+}
+.at-app-sidebar-brand b{color:#a9ccff !important}
+.at-app-sidebar-brand .at-nav-brand-mark{
+  background:linear-gradient(145deg,rgba(115,171,255,.34),rgba(67,119,206,.18));
+  border:1px solid rgba(166,202,255,.30);
+  color:#eff6ff;
+}
+.at-app-sidebar-group{display:grid;gap:3px}
+.at-app-sidebar-group-toggle{position:relative;justify-content:flex-start;text-align:left}
+.at-app-sidebar-group-toggle .at-app-sidebar-chevron{
+  width:15px;height:15px;flex:0 0 15px;margin-left:auto;
+  fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .2s ease;
+}
+.at-app-sidebar-group.is-expanded .at-app-sidebar-chevron{transform:rotate(180deg)}
+.at-app-sidebar-group-toggle.is-active{
+  color:#fff !important;
+  background:rgba(91,151,255,.18) !important;
+  border-color:rgba(151,194,255,.26) !important;
+}
+.at-app-sidebar-subnav{
+  display:grid;gap:3px;margin:0 0 5px 13px;padding:5px 0 5px 11px;
+  border-left:1px solid rgba(157,195,255,.26);
+  animation:at-sidebar-subnav-in .18s ease-out;
+}
+.at-app-sidebar-subnav[hidden]{display:none !important}
+.at-app-sidebar-subnav .at-app-sidebar-link{
+  min-height:38px;padding:8px 10px;font-size:11.5px;
+  color:rgba(218,232,255,.82);
+}
+.at-app-sidebar-subnav .at-app-sidebar-link svg{
+  width:17px;height:17px;flex-basis:17px;
+}
+.at-app-sidebar-subnav .at-app-sidebar-link.is-active{
+  background:rgba(104,160,255,.22) !important;
+}
+@keyframes at-sidebar-subnav-in{
+  from{opacity:0;transform:translateY(-4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:1199px){
+  .at-app-sidebar:not(.at-app-sidebar-native){
+    background:linear-gradient(180deg,rgba(20,48,91,.95) 0%,rgba(12,29,59,.94) 100%) !important;
+    box-shadow:22px 0 60px rgba(0,8,24,.52) !important;
+  }
+}
+@supports not ((backdrop-filter:blur(1px))){
+  .at-app-sidebar:not(.at-app-sidebar-native){background:#10294f !important}
+}
+@media(prefers-reduced-motion:reduce){
+  .at-app-sidebar-group-toggle .at-app-sidebar-chevron,
+  .at-app-sidebar-subnav{animation:none;transition:none}
+}
