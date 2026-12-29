@@ -655,9 +655,8 @@ html[data-theme="dark"] body :is(a,button,[role="button"],input[type="button"],i
   -webkit-text-fill-color: var(--st-accent) !important;
 }
 
-/* Student dashboard parity: use the same generated sidebar shell as tool pages.
-   The legacy dashboard sidebar stays inert for compatibility, but no longer
-   controls layout or competes with the shared navigation. */
+/* Generated sidebars on tool pages use the same layout rules; dashboards retain
+   their original native sidebars and responsive drawer behavior. */
 body.at-has-generated-sidebar .app-shell {
   display: block !important;
   min-height: 100vh;
