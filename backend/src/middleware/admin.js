@@ -5,7 +5,7 @@ const { prisma } = require("../prisma");
 const { readAdminCredentials, safeEqual } = require("../admin-env-auth");
 
 function adminCredentialVersion(password) {
-  return crypto.createHash("sha256").update(password, "utf8").digest("hex");
+  return crypto.createHmac("sha256", process.env.JWT_SECRET).update(password, "utf8").digest("hex");
 }
 
 async function requireAdmin(req, res, next) {
