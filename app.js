@@ -7,6 +7,7 @@
   let state = defaults();
   let view = "dashboard";
   let focusHistory = [];
+  let dashboardSessionVerified = false;
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const num = v => Number.isFinite(Number(v)) ? Number(v) : 0;
@@ -138,6 +139,9 @@
   }
   async function load() {
     if (!window.AT_DASHBOARD_AUTH_READY) throw new Error("Dashboard session verification did not start. Please reload the page.");
+    // Paint the dashboard shell before IndexedDB or the account service responds.
+    // It contains no account-specific cached data at this point.
+    render();
 
     // Load the local snapshot while session verification is in flight. This
     // avoids making the dashboard wait for a potentially sleeping API before
@@ -150,17 +154,30 @@
       } else { const raw=localStorage.getItem(KEY); if(raw) state={...defaults(),...JSON.parse(raw)}; }
     } catch(e) { console.warn("Could not load saved records",e); }
 
-    // Never preview another account's cached records. Unowned legacy data is
-    // held back until the verified session can run the existing import flow.
+    // Never preview another account's cached records. Keep a private in-memory
+    // copy so it can be restored only after the matching session is verified.
+    let withheldState = null;
     const cachedUserId = accountUserId();
     if (state.accountUserId && cachedUserId && state.accountUserId !== cachedUserId) state = defaults();
     const hasCachedRecords = state.subjects.length > 0 || Object.keys(state.scores).length > 0 || Object.keys(state.assessments).length > 0;
     const safeToPreview = !hasCachedRecords || Boolean(state.accountUserId && cachedUserId && state.accountUserId === cachedUserId);
-    if (safeToPreview) render();
+    if (safeToPreview) {
+      render();
+    } else {
+      withheldState = state;
+      state = defaults();
+      render();
+    }
 
     const auth = await window.AT_DASHBOARD_AUTH_READY;
     if (!auth?.authorized) return;
+    dashboardSessionVerified = true;
     const signedInUserId = accountUserId();
+    if (withheldState) {
+      state = !withheldState.accountUserId || withheldState.accountUserId === signedInUserId
+        ? withheldState
+        : defaults();
+    }
     const legacyFocus = (() => { try { return JSON.parse(localStorage.getItem("academic-tracker-focus-session") || "null"); } catch { return null; } })();
     const hasUnownedLegacyData = !state.accountUserId && signedInUserId && (state.subjects.length > 0 || Object.keys(state.scores).length > 0 || Boolean(legacyFocus));
     if (hasUnownedLegacyData) {
@@ -469,6 +486,7 @@
   let focusWidgetDismissed = false;
   function renderFloatingFocusTimer() {
     let widget = document.getElementById("focus-floating-timer");
+    if (!dashboardSessionVerified) { if (widget) widget.hidden = true; return; }
     const session = focusSession();
     const active = !!session && (session.status === "running" || session.status === "paused");
     if (!active) { focusWidgetDismissed = false; if (widget) widget.hidden = true; return; }
@@ -502,7 +520,7 @@
     appRoot.innerHTML=({dashboard,scores:scoresView,subjects:subjectsView,reports:reportsView,settings:settingsView,focus:focusView}[view]||dashboard)();
     renderFloatingFocusTimer();
     document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
-    if(view==="dashboard") loadDashboardPreviews();
+    if(view==="dashboard" && dashboardSessionVerified) loadDashboardPreviews();
   }
   function openSubjectDialog() { $("#subject-name").value=""; $("#subject-target").value="75"; $("#subject-dialog").showModal(); }
   async function addSubject() {
