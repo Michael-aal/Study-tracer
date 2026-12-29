@@ -16,14 +16,17 @@ function makeResponse() {
 }
 
 function configureAdminEnv() {
-  const previous = { email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD };
+  const previous = { email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD, jwtSecret: process.env.JWT_SECRET };
   process.env.ADMIN_EMAIL = "owner@example.com";
   process.env.ADMIN_PASSWORD = "test-render-password";
+  process.env.JWT_SECRET = "test-jwt-secret-for-admin-tests";
   return () => {
     if (previous.email === undefined) delete process.env.ADMIN_EMAIL;
     else process.env.ADMIN_EMAIL = previous.email;
     if (previous.password === undefined) delete process.env.ADMIN_PASSWORD;
     else process.env.ADMIN_PASSWORD = previous.password;
+    if (previous.jwtSecret === undefined) delete process.env.JWT_SECRET;
+    else process.env.JWT_SECRET = previous.jwtSecret;
   };
 }
 
