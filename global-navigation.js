@@ -461,20 +461,17 @@
     aiToggle.setAttribute('aria-expanded', String(aiGroupActive));
     aiSubnav.hidden = !aiGroupActive;
     aiGroup.append(aiToggle, aiSubnav);
-    const firstAiItem = [...aiSubnav.querySelectorAll('a')];
-    if (firstAiItem.length) {
-      const firstAiLink = links.find(link => aiToolLabels.has(link.querySelector('span')?.textContent.trim() || link.textContent.trim()));
-      const insertionPoint = firstAiLink ? [...links].filter(link => link === firstAiLink)[0] : null;
-      const firstNonAiIndex = [...nav.children].findIndex(node => node.matches('.at-app-sidebar-link'));
-      if (firstNonAiIndex < 0) nav.append(aiGroup);
-      else nav.insertBefore(aiGroup, nav.children[firstNonAiIndex]);
+    if (aiSubnav.children.length) {
+      const focusLink = [...nav.children].find(node => node.querySelector('span')?.textContent.trim() === 'Focus Shield');
+      if (focusLink) focusLink.after(aiGroup);
+      else nav.prepend(aiGroup);
+      aiToggle.addEventListener('click', () => {
+        const expanded = aiToggle.getAttribute('aria-expanded') === 'true';
+        aiToggle.setAttribute('aria-expanded', String(!expanded));
+        aiGroup.classList.toggle('is-expanded', !expanded);
+        aiSubnav.hidden = expanded;
+      });
     }
-    aiToggle.addEventListener('click', () => {
-      const expanded = aiToggle.getAttribute('aria-expanded') === 'true';
-      aiToggle.setAttribute('aria-expanded', String(!expanded));
-      aiGroup.classList.toggle('is-expanded', !expanded);
-      aiSubnav.hidden = expanded;
-    });
     const brand = document.createElement('a');
     brand.className = 'at-app-sidebar-brand';
     brand.href = file.startsWith('admin-') ? 'admin-dashboard.html' : (isHigherTrack ? 'university-dashboard.html' : 'dashboard.html');
