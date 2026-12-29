@@ -3,7 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { prisma } = require("../src/prisma");
-const { requireAdmin } = require("../src/middleware/admin");
+const { requireAdmin, adminCredentialVersion } = require("../src/middleware/admin");
 const { sanitizeAuditMetadata } = require("../src/audit");
 
 function makeResponse() {
@@ -15,50 +15,102 @@ function makeResponse() {
   };
 }
 
-test("allows only server-verified administrator roles", async () => {
+function configureAdminEnv() {
+  const previous = { email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD };
+  process.env.ADMIN_EMAIL = "owner@example.com";
+  process.env.ADMIN_PASSWORD = "test-render-password";
+  return () => {
+    if (previous.email === undefined) delete process.env.ADMIN_EMAIL;
+    else process.env.ADMIN_EMAIL = previous.email;
+    if (previous.password === undefined) delete process.env.ADMIN_PASSWORD;
+    else process.env.ADMIN_PASSWORD = previous.password;
+  };
+}
+
+function adminRequest(userId = "admin-1") {
+  return {
+    userId,
+    tokenPayload: { av: adminCredentialVersion(process.env.ADMIN_PASSWORD) }
+  };
+}
+
+test("allows only the configured owner with a current Render-bound admin token", async () => {
   const original = prisma.user.findUnique;
+  const restoreEnv = configureAdminEnv();
   try {
     for (const role of ["ADMIN", "DEVELOPER", "DEV"]) {
-      prisma.user.findUnique = async () => ({ role });
+      prisma.user.findUnique = async () => ({ role, email: "owner@example.com" });
       const res = makeResponse();
       let nextCalled = false;
-      await requireAdmin({ userId: "admin-1" }, res, () => { nextCalled = true; });
+      await requireAdmin(adminRequest(), res, () => { nextCalled = true; });
       assert.equal(nextCalled, true, role + " should be allowed");
       assert.equal(res.statusCode, 200);
     }
   } finally {
     prisma.user.findUnique = original;
+    restoreEnv();
   }
 });
 
-test("rejects ordinary users and missing administrator accounts", async () => {
+test("rejects ordinary users, other admin emails and stale admin tokens", async () => {
   const original = prisma.user.findUnique;
+  const restoreEnv = configureAdminEnv();
   try {
-    for (const user of [{ role: "USER" }, null]) {
-      prisma.user.findUnique = async () => user;
+    const cases = [
+      { user: { role: "USER", email: "owner@example.com" }, token: true },
+      { user: { role: "ADMIN", email: "other@example.com" }, token: true },
+      { user: { role: "ADMIN", email: "owner@example.com" }, token: false },
+      { user: null, token: true }
+    ];
+    for (const item of cases) {
+      prisma.user.findUnique = async () => item.user;
       const res = makeResponse();
       let nextCalled = false;
-      await requireAdmin({ userId: "user-1" }, res, () => { nextCalled = true; });
+      const req = adminRequest("user-1");
+      if (!item.token) req.tokenPayload.av = "stale-token-version";
+      await requireAdmin(req, res, () => { nextCalled = true; });
       assert.equal(nextCalled, false);
       assert.equal(res.statusCode, 403);
       assert.match(res.body.error, /administrator access/i);
     }
   } finally {
     prisma.user.findUnique = original;
+    restoreEnv();
+  }
+});
+
+test("rejects admin access when Render credentials are missing", async () => {
+  const oldEmail = process.env.ADMIN_EMAIL;
+  const oldPassword = process.env.ADMIN_PASSWORD;
+  delete process.env.ADMIN_EMAIL;
+  delete process.env.ADMIN_PASSWORD;
+  try {
+    const res = makeResponse();
+    let nextCalled = false;
+    await requireAdmin({ userId: "admin-1" }, res, () => { nextCalled = true; });
+    assert.equal(nextCalled, false);
+    assert.equal(res.statusCode, 503);
+  } finally {
+    if (oldEmail === undefined) delete process.env.ADMIN_EMAIL;
+    else process.env.ADMIN_EMAIL = oldEmail;
+    if (oldPassword === undefined) delete process.env.ADMIN_PASSWORD;
+    else process.env.ADMIN_PASSWORD = oldPassword;
   }
 });
 
 test("forwards database errors to Express error handling", async () => {
   const original = prisma.user.findUnique;
+  const restoreEnv = configureAdminEnv();
   const failure = new Error("database unavailable");
   prisma.user.findUnique = async () => { throw failure; };
   try {
     const res = makeResponse();
     let forwarded;
-    await requireAdmin({ userId: "admin-1" }, res, error => { forwarded = error; });
+    await requireAdmin(adminRequest(), res, error => { forwarded = error; });
     assert.equal(forwarded, failure);
   } finally {
     prisma.user.findUnique = original;
+    restoreEnv();
   }
 });
 
