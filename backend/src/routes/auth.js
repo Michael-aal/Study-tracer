@@ -92,31 +92,15 @@ router.post("/login", loginLimiter, async (req, res, next) => {
     const password = req.body?.password;
     if (!email || typeof password !== "string" || !password) return res.status(400).json({ error: "Enter your email and password." });
     const configuredAdminEmail = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
-    const configuredAdminPassword = process.env.ADMIN_PASSWORD || "";
     if (configuredAdminEmail && email === configuredAdminEmail) {
       return res.status(403).json({ error: "Use the administrator sign-in page for this account.", code: "USE_ADMIN_LOGIN" });
     }
     const user = await prisma.user.findFirst({ where: { email: { equals: email, mode: "insensitive" } } });
-
-    // Database password hashes remain the primary credential for every account.
-    // For the configured, already-promoted owner account, also accept the
-    // server-only ADMIN_PASSWORD as a recovery/operations credential. Crucially,
-    // a stale or mismatched ADMIN_PASSWORD must never block the valid account
-    // password stored as a bcrypt hash.
     const databasePasswordMatches = user
       ? await bcrypt.compare(password, user.passwordHash)
       : false;
 
-    let configuredPasswordMatches = false;
-    if (user && configuredAdminEmail && email === configuredAdminEmail &&
-        user.role === "ADMIN" && configuredAdminPassword) {
-      const supplied = Buffer.from(password, "utf8");
-      const expected = Buffer.from(configuredAdminPassword, "utf8");
-      configuredPasswordMatches = supplied.length === expected.length &&
-        require("node:crypto").timingSafeEqual(supplied, expected);
-    }
-
-    if (!databasePasswordMatches && !configuredPasswordMatches) {
+    if (!databasePasswordMatches) {
       return res.status(401).json({ error: "Email or password is incorrect." });
     }
     if (String(user.status || "ACTIVE").toUpperCase() === "SUSPENDED") {
