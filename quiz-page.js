@@ -16,7 +16,6 @@
   let feedback = {};
   let result = null;
   let busy = false;
-  let lastNavDirection = null;
   let timerInterval = null;
   let timerDeadlines = {};
   let expiredQuestions = {};
@@ -195,11 +194,6 @@
     $("quiz-hint-text").textContent = question.hint || "";
     $("quiz-hint-button").textContent = "Show hint";
     $("quiz-results").hidden = true;
-    if (lastNavDirection) {
-      const card = $("quiz-workspace").querySelector(".quiz-question-card");
-      window.StudyTracerMotion?.swapClass?.(card, lastNavDirection === "prev" ? "at-question-swap-prev" : "at-question-swap-next");
-      lastNavDirection = null;
-    }
     startQuestionTimer();
   }
   function renderResults(data) {
@@ -217,13 +211,6 @@
     } catch {}
     const title = el("h2", "", "Only Quiz results");
     const intro = el("p", "", "You scored " + data.score + " out of " + data.totalQuestions + " (" + data.percentage + "%). Review the explanations to check your understanding.");
-    const hero = el("div", "quiz-results-hero");
-    const heroCopy = el("div", "");
-    heroCopy.append(title, intro);
-    if (window.StudyTracerMotion?.createProgressRing) {
-      hero.append(window.StudyTracerMotion.createProgressRing({ percent: Number(data.percentage) || 0, size: 92, strokeWidth: 7, label: data.percentage + "%", sublabel: "score" }));
-    }
-    hero.append(heroCopy);
     const stats = el("div", "quiz-result-summary");
     [["Score", data.score + " / " + data.totalQuestions], ["Percentage", data.percentage + "%"], ["Correct", data.correctAnswers], ["Incorrect", data.incorrectAnswers], ["Unanswered", data.unanswered]].forEach(([label, value]) => {
       const item = el("div", "quiz-result-stat");
@@ -258,9 +245,7 @@
     const dashboard = el("a", "quiz-secondary-link", "Return to dashboard");
     dashboard.href = "dashboard.html";
     actions.append(retry, dashboard);
-    $("quiz-results").append(hero, stats, el("h3", "", "Review your answers"), review, actions);
-    window.StudyTracerMotion?.toast?.("Quiz completed — " + data.score + " / " + data.totalQuestions + " (" + data.percentage + "%).", "accent");
-    window.StudyTracerMotion?.refresh?.();
+    $("quiz-results").append(title, intro, stats, el("h3", "", "Review your answers"), review, actions);
     $("quiz-results").scrollIntoView({behavior:"smooth",block:"start"});
     $("quiz-workspace").querySelector(".quiz-overview-row").hidden = true;
     $("quiz-workspace").querySelector(".quiz-question-card").hidden = true;
@@ -337,8 +322,8 @@
       renderQuestion();
     }
   }
-  $("quiz-previous").addEventListener("click", () => { if (index > 0 && !busy) { lastNavDirection = "prev"; index--; renderQuestion(); } });
-  $("quiz-next").addEventListener("click", () => { if (index < quiz.questions.length - 1 && !busy) { lastNavDirection = "next"; index++; renderQuestion(); } });
+  $("quiz-previous").addEventListener("click", () => { if (index > 0 && !busy) { index--; renderQuestion(); } });
+  $("quiz-next").addEventListener("click", () => { if (index < quiz.questions.length - 1 && !busy) { index++; renderQuestion(); } });
   $("quiz-finish").addEventListener("click", finishQuiz);
   $("quiz-hint-button").addEventListener("click", () => {
     const text = $("quiz-hint-text");

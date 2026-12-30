@@ -1,11 +1,11 @@
-﻿/* Universal notes workspace */
+/* Universal notes workspace */
 .at-notes-launcher{position:fixed;right:18px;bottom:calc(94px + env(safe-area-inset-bottom));z-index:1050;display:flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid var(--st-accent);border-radius:999px;background:linear-gradient(135deg,var(--st-accent),var(--st-accent));color:var(--st-text-on-brand);font:700 13px/1 system-ui,sans-serif;box-shadow:0 12px 32px rgba(var(--st-interactive-rgb), .3);cursor:pointer}
 @media(min-width:761px){.at-notes-launcher{bottom:24px}}
 .at-notes-launcher svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .at-notes-backdrop{position:fixed;inset:0;z-index:1490;background:rgba(var(--st-bg-rgb), .38);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .18s}
 .at-notes-backdrop.is-open{opacity:1;pointer-events:auto}
-.at-notes-drawer{position:fixed;z-index:1500;top:0;right:0;bottom:0;width:min(440px,100vw);padding:22px;display:flex;flex-direction:column;gap:14px;overflow:auto;background:var(--surface);color:var(--text-primary);border-left:1px solid var(--border);box-shadow:var(--st-shadow-card);transform:translateX(105%);visibility:hidden;pointer-events:none;transition:transform .22s ease,visibility 0s linear .22s}
-.at-notes-drawer.is-open{transform:translateX(0);visibility:visible;pointer-events:auto;transition:transform .22s ease,visibility 0s linear 0s}
+.at-notes-drawer{position:fixed;z-index:1500;top:0;right:0;bottom:0;width:min(440px,100vw);padding:22px;display:flex;flex-direction:column;gap:14px;overflow:auto;background:var(--at-notes-bg,rgba(255,255,255,.84));color:var(--at-notes-text,var(--st-interactive));border-left:1px solid var(--at-notes-border,var(--st-text-secondary));box-shadow:-20px 0 55px rgba(var(--st-bg-rgb), .2);-webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%);transform:translateX(105%);transition:transform .22s ease}
+.at-notes-drawer.is-open{transform:translateX(0)}
 html[data-theme="dark"] .at-notes-drawer{--at-notes-bg:rgba(var(--st-bg-rgb), .84);--at-notes-text:var(--st-text);--at-notes-muted:var(--st-text-secondary);--at-notes-border:rgba(var(--st-accent-rgb), .32);--at-notes-field:rgba(var(--st-bg-rgb), .88)}
 .at-notes-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .at-notes-head h2{margin:0;font:800 21px/1.2 system-ui,sans-serif;color:var(--at-notes-text)}
@@ -13,11 +13,11 @@ html[data-theme="dark"] .at-notes-drawer{--at-notes-bg:rgba(var(--st-bg-rgb), .8
 .at-notes-close{width:38px;height:38px;border:1px solid var(--at-notes-border);border-radius:12px;background:var(--at-notes-field);color:var(--at-notes-text);font-size:20px;cursor:pointer}
 .at-notes-drawer label{display:grid;gap:6px;color:var(--at-notes-muted);font-size:12px;font-weight:700}
 .at-notes-drawer input,.at-notes-drawer textarea{width:100%;border:1px solid var(--at-notes-border);border-radius:12px;padding:12px;background:var(--at-notes-field);color:var(--at-notes-text);font:14px/1.5 system-ui,sans-serif;outline:none}
-.at-notes-drawer input:focus,.at-notes-drawer textarea:focus{border-color:var(--st-accent-text);box-shadow:0 0 0 3px rgba(var(--st-accent-rgb), .15)}
+.at-notes-drawer input:focus,.at-notes-drawer textarea:focus{border-color:var(--st-accent);box-shadow:0 0 0 3px rgba(var(--st-accent-rgb), .15)}
 .at-notes-drawer textarea{min-height:230px;resize:vertical;flex:1}
 .at-notes-actions{display:flex;gap:9px;flex-wrap:wrap}
 .at-notes-actions button,.at-notes-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border:1px solid var(--at-notes-border);border-radius:11px;background:var(--at-notes-field);color:var(--at-notes-text);font:700 12px system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.at-notes-actions .primary{background:var(--st-accent);border-color:var(--st-accent-text);color:var(--st-text-on-brand)}
+.at-notes-actions .primary{background:var(--st-accent);border-color:var(--st-accent);color:var(--st-text-on-brand)}
 .at-notes-status{min-height:18px;color:var(--at-notes-muted);font-size:12px}
 .at-notes-list{display:grid;gap:8px;max-height:220px;overflow:auto}
 .at-notes-list button{display:grid;gap:4px;padding:11px;border:1px solid var(--at-notes-border);border-radius:12px;background:var(--at-notes-field);color:var(--at-notes-text);text-align:left;cursor:pointer}
@@ -26,41 +26,41 @@ html[data-theme="dark"] .at-notes-drawer{--at-notes-bg:rgba(var(--st-bg-rgb), .8
 @media(prefers-reduced-motion:reduce){.at-notes-drawer,.at-notes-backdrop{transition:none}}
 
 
-/* Keep Quick Notes aligned with the shared Charcoal / Soft White / Yellow theme tokens. */
+/* Keep Quick Notes neutral on every page, even when its stylesheet loads late. */
 html[data-theme="dark"] button.at-notes-launcher,
 html[data-theme="dark"] .at-notes-launcher {
-  color: var(--text-primary) !important;
-  background: var(--surface) !important;
-  background-color: var(--surface) !important;
+  color: #25332A !important;
+  background: #DDE3DE !important;
+  background-color: #DDE3DE !important;
   background-image: none !important;
-  border: 1px solid var(--border) !important;
-  box-shadow: var(--st-shadow-card) !important;
-  -webkit-text-fill-color: var(--text-primary) !important;
+  border: 1px solid #AAB8AE !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .88) !important;
+  -webkit-text-fill-color: #25332A !important;
 }
 html[data-theme="dark"] button.at-notes-launcher:hover,
 html[data-theme="dark"] button.at-notes-launcher:focus-visible {
-  color: var(--text-primary) !important;
-  background: var(--surface-secondary) !important;
-  background-color: var(--surface-secondary) !important;
+  color: #25332A !important;
+  background: #E9EFEB !important;
+  background-color: #E9EFEB !important;
   background-image: none !important;
-  border-color: var(--accent) !important;
-  -webkit-text-fill-color: var(--text-primary) !important;
+  border-color: #789181 !important;
+  -webkit-text-fill-color: #25332A !important;
 }
 html[data-theme="dark"] button.at-notes-launcher:active {
-  background: var(--surface-secondary) !important;
-  background-color: var(--surface-secondary) !important;
+  background: #C8D4CB !important;
+  background-color: #C8D4CB !important;
 }
 .at-notes-launcher svg {
-  stroke: var(--st-accent-text) !important;
+  stroke: #496653 !important;
 }
 
 /* Movable Quick Notes launcher: pointer-drag on touch and desktop, keyboard focus remains visible. */
 .at-notes-launcher{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;will-change:left,top}
 .at-notes-launcher:active{cursor:grabbing}
-.at-notes-launcher:focus-visible{outline:2px solid var(--st-focus);outline-offset:3px}
+.at-notes-launcher:focus-visible{outline:3px solid var(--st-accent);outline-offset:4px}
 .at-notes-launcher svg,.at-notes-launcher span{pointer-events:none}
 @media(prefers-reduced-motion:reduce){.at-notes-launcher,.at-notes-drawer,.at-notes-backdrop{transition:none!important}}
 
 /* Popup close control: keep the × legible and the surface theme-aware. */
-html[data-theme="dark"] .at-notes-drawer button.at-notes-close{background:var(--surface-secondary)!important;background-color:var(--surface-secondary)!important;background-image:none!important;color:var(--text-primary)!important;-webkit-text-fill-color:var(--text-primary)!important;border:1px solid var(--border)!important;box-shadow:none!important}
-html[data-theme="dark"] .at-notes-drawer button.at-notes-close:hover,html[data-theme="dark"] .at-notes-drawer button.at-notes-close:focus-visible{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--accent-text)!important;-webkit-text-fill-color:var(--accent-text)!important}
+html[data-theme="dark"] .at-notes-drawer button.at-notes-close{background:var(--st-interactive)!important;background-color:var(--st-interactive)!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid rgba(var(--st-accent-rgb), .48)!important;box-shadow:none!important}
+html[data-theme="dark"] .at-notes-drawer button.at-notes-close:hover,html[data-theme="dark"] .at-notes-drawer button.at-notes-close:focus-visible{background:var(--st-green)!important;border-color:var(--st-accent)!important;color:var(--st-text-on-brand)!important;-webkit-text-fill-color:var(--st-text-on-brand)!important}

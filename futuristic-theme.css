@@ -1,4 +1,4 @@
-﻿/* Academic Tracker â€” shared futuristic visual layer
+/* Academic Tracker — shared futuristic visual layer
    Global visual layer. Loaded after page-specific styles; presentation only. */
 :root {
   color-scheme: dark;
@@ -6,7 +6,7 @@
   /* Component gradients use the authoritative site tokens. */
   --st-highlight: var(--st-accent);
 
-  /* Gradient library â€” use by component role, not randomly */
+  /* Gradient library — use by component role, not randomly */
   --st-gradient-brand: linear-gradient(128deg, var(--st-accent) 0%, var(--st-accent) 42%, var(--st-accent) 100%);
   --st-gradient-brand-soft: linear-gradient(120deg, rgba(var(--st-accent-rgb), .30), rgba(var(--st-accent-rgb), .16) 58%, rgba(212, 212, 212,.08));
   --st-gradient-aurora: linear-gradient(135deg, var(--st-bg) 0%, var(--st-surface) 38%, var(--st-accent) 72%, var(--st-accent) 100%);
@@ -91,7 +91,7 @@ html[data-theme="dark"] :is(.eyebrow,.section-kicker,.section-label,.page-kicker
   color: var(--st-highlight) !important;
 }
 
-/* Layered surfaces â€” retain page layout, standardize only their visual treatment */
+/* Layered surfaces — retain page layout, standardize only their visual treatment */
 html[data-theme="dark"] :is(
   .card,.panel,.auth-card,.uni-card,.tool-card,.resource-card,.support-card,
   .profile-card,.task-picker,.chat-card,.calculator-card,.feature-card,.step-card,
@@ -134,7 +134,7 @@ html[data-theme="dark"] :is(.sidebar,.uni-sidebar,.admin-sidebar,.dashboard-side
   border-color: var(--st-border) !important;
 }
 html[data-theme="dark"] :is(.nav-link.active,.uni-nav-active,.sidebar a.active,.sidebar button.active,.admin-nav-link.active,[aria-current="page"]) {
-  color: var(--st-ink) !important;
+  color: #fff !important;
   background: linear-gradient(105deg, rgba(var(--st-accent-rgb), .48), rgba(var(--st-accent-rgb), .20) 68%, rgba(212, 212, 212,.08)) !important;
   border-color: rgba(var(--st-accent-rgb), .30) !important;
   box-shadow: inset 3px 0 0 var(--st-highlight), 0 8px 22px rgba(var(--st-accent-rgb), .12);
@@ -149,10 +149,10 @@ html[data-theme="dark"] :is(.topbar,.compact-topbar,.ai-topbar,.uni-top,.admin-t
 html[data-theme="dark"] :is(.ai-hero,.uni-hero,.profile-hero,.auth-side,.cta-panel,.tool-video-hero) {
   background: var(--st-gradient-aurora) !important;
   border-color: rgba(212, 212, 212,.24) !important;
-  color: var(--st-ink) !important;
+  color: #fff !important;
 }
 html[data-theme="dark"] :is(.ai-hero,.uni-hero,.profile-hero,.auth-side,.cta-panel,.tool-video-hero) :is(h1,h2,h3,h4,p,span,strong,small,a) {
-  color: var(--st-ink);
+  color: #fff;
 }
 html[data-theme="dark"] :is(.tool-video-hero) {
   background: var(--st-bg) !important;
@@ -160,7 +160,7 @@ html[data-theme="dark"] :is(.tool-video-hero) {
 
 /* Brand marks and icon containers */
 html[data-theme="dark"] :is(.brand-mark,.brand-icon,.at-nav-brand-mark,.nav-brand-mark,.ai-brand-mark,.feature-icon,.step-number,.icon-box,.subject-icon,.tool-icon) {
-  color: var(--st-ink) !important;
+  color: #fff !important;
   background: var(--st-gradient-brand) !important;
   border-color: rgba(212, 212, 212,.28) !important;
   box-shadow: 0 8px 22px rgba(var(--st-accent-rgb), .20);
@@ -184,7 +184,7 @@ html[data-theme="dark"] :is(input,select,textarea,.form-control,[contenteditable
   color: var(--st-text-muted) !important;
 }
 html[data-theme="dark"] :is(input,select,textarea,.form-control,[contenteditable="true"]):focus {
-  border-color: var(--st-accent-text) !important;
+  border-color: var(--st-accent-soft) !important;
   box-shadow: 0 0 0 3px rgba(var(--st-accent-rgb), .18), 0 0 22px rgba(var(--st-accent-rgb), .08) !important;
 }
 html[data-theme="dark"] :focus-visible {
@@ -192,7 +192,7 @@ html[data-theme="dark"] :focus-visible {
   outline-offset: 3px;
 }
 html[data-theme="dark"] ::selection {
-  color: var(--st-ink);
+  color: #fff;
   background: rgba(var(--st-accent-rgb), .48);
 }
 
@@ -213,7 +213,7 @@ html[data-theme="dark"] :is(.empty,.callout,.notice-card,.info-panel) {
 
 /* Landing-page actions and decorative gradients */
 html[data-theme="dark"] .st-btn-primary {
-  color: var(--st-ink) !important;
+  color: #fff !important;
   background: var(--st-gradient-brand) !important;
   box-shadow: 0 10px 28px rgba(var(--st-accent-rgb), .25);
 }
@@ -261,13 +261,13 @@ html[data-theme="dark"] :is(.ad-kpi,.ad-panel,.ad-modal,.ad-table-wrap,.security
   box-shadow: 0 14px 36px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.025);
 }
 html[data-theme="dark"] .ad-nav-item.is-active {
-  color: var(--st-ink) !important;
+  color: #fff !important;
   background: linear-gradient(105deg,rgba(var(--st-accent-rgb), .48),rgba(var(--st-accent-rgb), .20) 68%,rgba(212, 212, 212,.08)) !important;
   border-color: var(--st-border-strong) !important;
   box-shadow: inset 3px 0 0 var(--st-highlight);
 }
 html[data-theme="dark"] :is(.ad-btn-primary,.submit-button) {
-  color: var(--st-ink) !important;
+  color: #fff !important;
   background: var(--st-gradient-brand) !important;
   border-color: rgba(212, 212, 212,.34) !important;
   box-shadow: 0 9px 26px rgba(var(--st-accent-rgb), .25);

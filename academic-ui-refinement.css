@@ -1,4 +1,4 @@
-﻿/* Academic Tracker shared refinement layer.
+/* Academic Tracker shared refinement layer.
    Loaded last so legacy page styles inherit one deliberate visual system. */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -41,7 +41,7 @@ body h2 { font-size: clamp(19px, 2vw, 24px); font-weight: 650; }
 body h3 { font-size: 16px; font-weight: 650; }
 body :is(p, li, td, dd) { line-height: 1.6; }
 body :is(.eyebrow, .section-kicker, .tutor-eyebrow, .quiz-eyebrow) {
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent-hover) !important;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .09em;
@@ -154,7 +154,7 @@ body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):no
 body textarea { min-height: 104px; line-height: 1.55; resize: vertical; }
 body :is(input, textarea, select, [contenteditable="true"])::placeholder { color: var(--st-text-muted) !important; opacity: 1; }
 body :is(input, textarea, select, [contenteditable="true"]):focus {
-  border-color: var(--st-accent-text) !important;
+  border-color: var(--st-accent-hover) !important;
   box-shadow: 0 0 0 3px rgba(var(--st-accent-rgb), .16) !important;
   outline: none;
 }
@@ -183,11 +183,11 @@ body :is(.secondary, .button-secondary, .btn-secondary) {
 body :is(.button-secondary, .btn-secondary, .green-action, [data-action-tone="green"]) {
   color: var(--st-bg) !important;
   background: var(--st-green) !important;
-  border-color: var(--st-accent-text) !important;
+  border-color: var(--st-green) !important;
 }
 body :is(.button-secondary, .btn-secondary, .green-action, [data-action-tone="green"]):hover {
   background: var(--st-green-hover) !important;
-  border-color: var(--st-accent-text) !important;
+  border-color: var(--st-green-hover) !important;
 }
 /* Brand-filled controls and markers use dark ink for reliable contrast. */
 body :is(.button, .btn, .primary, .button-primary, .btn-primary, .button-small,
@@ -382,7 +382,7 @@ html[data-theme="dark"] body :is(.app-shell .main,.uni-main) :is(button,.button,
 html[data-theme="dark"] body :is(.app-shell .main,.uni-main) :is(.button.primary,.button-primary,.btn-primary,.primary,button[type="submit"],input[type="submit"]){
   color:#17130A !important;
   -webkit-text-fill-color:#17130A !important;
-  background:var(--st-primary) !important;
+  background:linear-gradient(135deg,#F4D35E,#E7B92F) !important;
   border:1px solid rgba(244,211,94,.68) !important;
   font-weight:750;
   text-shadow:none !important;

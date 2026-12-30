@@ -1,4 +1,4 @@
-﻿/* Focused, conversation-first AI Tutor workspace. */
+/* Focused, conversation-first AI Tutor workspace. */
 html[data-theme="dark"] body.ai-tutor-page {
   height: 100dvh;
   min-height: 0;
@@ -105,7 +105,7 @@ html[data-theme="dark"] body.ai-tutor-page .tutor-welcome h2 {
 html[data-theme="dark"] body.ai-tutor-page .tutor-welcome > p:not(.tutor-eyebrow) {
   max-width: 600px;
   margin: 0 0 26px;
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
   font-size: 15px;
   line-height: 1.65;
 }
@@ -143,7 +143,7 @@ html[data-theme="dark"] body.ai-tutor-page .tutor-prompt-grid button > span:firs
   place-items: center;
   border: 1px solid rgba(var(--st-accent-rgb), .16);
   border-radius: 10px;
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
   background: rgba(var(--st-accent-rgb), .12) !important;
   font-size: 15px;
 }
@@ -185,7 +185,7 @@ html[data-theme="dark"] body.ai-tutor-page #copy-result {
   padding: 7px 10px;
   border: 1px solid transparent;
   border-radius: 9px;
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
   background: transparent !important;
   font-size: 12px;
 }
@@ -234,7 +234,7 @@ html[data-theme="dark"] body.ai-tutor-page .tutor-chat-messages .tutor-message-s
 }
 html[data-theme="dark"] body.ai-tutor-page .tutor-message-label {
   margin: 0 0 7px;
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: .08em;
@@ -269,7 +269,7 @@ html[data-theme="dark"] body.ai-tutor-page .tutor-message-body pre {
 html[data-theme="dark"] body.ai-tutor-page .tutor-message-body code { color: var(--st-text-secondary) !important; }
 html[data-theme="dark"] body.ai-tutor-page .tutor-video-link {
   border-color: rgba(var(--st-accent-rgb), .2);
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
   background: rgba(var(--st-accent-rgb), .1);
 }
 
@@ -351,7 +351,7 @@ html[data-theme="dark"] body.ai-tutor-page .tutor-send-button {
   transition: color .15s ease, background .15s ease, transform .15s ease;
 }
 html[data-theme="dark"] body.ai-tutor-page .tutor-icon-button:hover {
-  color: var(--st-ink) !important;
+  color: #fff !important;
   background: var(--st-surface) !important;
 }
 html[data-theme="dark"] body.ai-tutor-page .tutor-icon-button.is-recording {
@@ -382,12 +382,12 @@ html[data-theme="dark"] body.ai-tutor-page .tutor-send-button {
 }
 html[data-theme="dark"] body.ai-tutor-page .tutor-send-button:hover { background: var(--st-accent) !important; }
 html[data-theme="dark"] body.ai-tutor-page .tutor-send-button:disabled {
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
   background: var(--st-surface) !important;
 }
 html[data-theme="dark"] body.ai-tutor-page .notice {
   margin: 6px 4px 0;
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
   font-size: 12px;
   line-height: 1.45;
 }

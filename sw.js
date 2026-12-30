@@ -1,13 +1,10 @@
-﻿const CACHE_NAME = "study-tracer-v3-motion-system";
+﻿const CACHE_NAME = "study-tracer-v2-theme-system";
 const APP_SHELL = [
-  "./", "./index.html", "./landing-professional.css", "./landing.js",
-  "./assets/study-hero.jpg", "./assets/study-laptop-library.jpg", "./assets/study-math-notebook.jpg",
-  "./assets/study-focused-laptop.jpg", "./assets/study-classroom.jpg", "./assets/study-digital-review.jpg",
-  "./assets/study-chalkboard-math.jpg", "./assets/study-library-deep.jpg",
+  "./", "./index.html", "./landing-study-tracer.css", "./landing.js",
+  "./assets/hero-study-tracer.jpg", "./assets/tracking-progress.jpg", "./assets/focused-study.jpg",
   "./login.html", "./register.html", "./auth.css", "./auth.js",
   "./dashboard.html", "./dashboard-auth.js",
   "./notifications.html", "./notifications.css", "./notifications.js", "tokens.css", "theme-init.js",
-  "./motion-system.css", "./motion-system.js",
   "./site-design-system.css", "./styles.css", "./ui-polish.css", "./focus.css",
   "./app.js", "./global-theme.js", "./global-navigation.css", "./global-navigation.js", "./tool-video-background.css", "./tool-video-background.js",
   "./vibrant-refresh.css", "./study-track-dark-overhaul.css",

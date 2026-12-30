@@ -1,17 +1,17 @@
-﻿/* Landing page â€” aligned with the Academic Tracker premium dashboard */
+/* Landing page — aligned with the Academic Tracker premium dashboard */
 :root{--bg:var(--st-bg);--panel:var(--st-surface);--panel2:var(--st-raised);--line:rgba(var(--st-border-rgb), .15);--text:var(--st-text);--muted:var(--st-text-muted);--mint:var(--st-green);--green:var(--st-green);--green2:var(--st-green-hover);--purple:var(--st-accent);--radius:22px}
 body{background:radial-gradient(ellipse at 88% 4%,rgba(var(--st-green-rgb), .29),transparent 36rem),radial-gradient(ellipse at 8% 52%,rgba(var(--st-interactive-rgb), .12),transparent 32rem),var(--st-bg);color:var(--st-text)}
 .site-header{background:rgba(var(--st-bg-rgb), .86);border-bottom-color:rgba(var(--st-border-rgb), .13)}
 .brand-icon{background:linear-gradient(145deg,var(--st-accent),var(--st-accent));color:var(--st-text-on-brand);box-shadow:0 8px 24px rgba(var(--st-green-rgb), .28)}
 .brand-muted{color:var(--st-text-muted)}
 .site-nav{color:var(--st-text-secondary)}
-.site-nav>a:not(.button):hover,.site-footer a:hover{color:var(--st-accent-text)}
+.site-nav>a:not(.button):hover,.site-footer a:hover{color:var(--st-green)}
 .button{min-height:48px;border-radius:13px;background:linear-gradient(135deg,var(--st-accent),var(--st-accent));color:var(--st-text-on-brand);box-shadow:0 8px 24px rgba(var(--st-accent-rgb), .22)}
 .button:hover{filter:brightness(1.12)}
-.nav-login{color:var(--st-accent-text)}
+.nav-login{color:var(--st-green)}
 .menu-toggle{border:1px solid var(--line);background:var(--st-surface);color:var(--st-text-secondary);border-radius:12px;min-width:44px;min-height:44px}
 .hero,.hero-section{position:relative}
-.eyebrow,.section-kicker{color:var(--st-accent-text)}
+.eyebrow,.section-kicker{color:var(--st-accent)}
 .gradient-text{background:linear-gradient(100deg,var(--st-accent) 0%,var(--st-green) 65%,var(--st-green) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero h1,.hero-title{letter-spacing:-.065em}
 .hero p,.section-intro,.section-heading p{color:var(--st-text-muted)}
@@ -25,7 +25,7 @@ body{background:radial-gradient(ellipse at 88% 4%,rgba(var(--st-green-rgb), .29)
 section{scroll-margin-top:90px}
 .section-title,.section-heading h2{letter-spacing:-.045em}
 .site-footer{background:rgba(var(--st-bg-rgb), .7);border-top:1px solid var(--line);color:var(--st-text-muted)}
-.site-footer a{color:var(--st-accent-text)}
+.site-footer a{color:var(--st-green)}
 .faq-item[open],.faq-item:hover{border-color:rgba(var(--st-accent-rgb), .3)}
 @media(max-width:760px){
  .site-header{padding:12px 16px}
@@ -43,7 +43,7 @@ section{scroll-margin-top:90px}
 :root{--bg:var(--st-bg);--panel:var(--st-surface);--panel2:var(--st-raised);--line:rgba(var(--st-accent-rgb), .18);--text:var(--st-text);--muted:var(--st-text-secondary);--mint:var(--st-green);--green:var(--st-green);--green2:var(--st-green-hover);--purple:var(--st-accent)}
 body{background:radial-gradient(ellipse at 88% 4%,rgba(var(--st-accent-rgb), .24),transparent 36rem),radial-gradient(ellipse at 8% 52%,rgba(var(--st-accent-rgb), .09),transparent 32rem),var(--st-bg);color:var(--st-text)}
 .site-header{background:rgba(var(--st-bg-rgb), .88);border-bottom-color:rgba(var(--st-accent-rgb), .16)}
-.menu-toggle{background:var(--st-interactive);color:var(--st-ink);border-color:rgba(var(--st-accent-rgb), .2)}
+.menu-toggle{background:var(--st-interactive);color:#fff;border-color:rgba(var(--st-accent-rgb), .2)}
 .gradient-text{background:linear-gradient(100deg,var(--st-text) 0%,var(--st-accent) 55%,var(--st-accent) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-visual,.hero-card,.preview-window,.dashboard-preview,.feature-card,.step-card,.faq-item,.stat-card,.testimonial-card,.cta-panel{background:linear-gradient(145deg,rgba(var(--st-bg-rgb), .94),rgba(var(--st-bg-rgb), .98));border-color:rgba(var(--st-accent-rgb), .17)}
 .feature-icon,.step-number,.icon-box{background:linear-gradient(145deg,var(--st-accent),var(--st-accent));color:var(--st-text-on-brand);border:1px solid rgba(255, 255, 255,.22)}

@@ -1,52 +1,45 @@
-﻿/* Study Tracer â€” site-wide visual hierarchy and contrast system.
+/* Study Tracer — site-wide visual hierarchy and contrast system.
    Brand palette: black, yellow and grey only. Loaded last by global-theme.js. */
 :root {
-  --color-brand-yellow: #E9C75A;
-  --color-brand-yellow-hover: #D3B34F;
-  --color-brand-yellow-soft: var(--st-section);
-  --color-brand-green: #E9C75A;
-  --color-brand-green-hover: #D3B34F;
-  --color-brand-green-soft: var(--st-section);
-  --st-accent: #E9C75A;
-  --st-accent-hover: #D3B34F;
-  --st-accent-deep: #D3B34F;
-  --st-accent-soft: var(--st-section);
-  --st-green: #E9C75A;
-  --st-green-hover: #D3B34F;
-  --st-green-soft: var(--st-section);
-  --st-mint: #E9C75A;
+  color-scheme: dark !important;
+  --color-brand-yellow: #F5C542;
+  --color-brand-yellow-hover: #FFD75E;
+  --color-brand-yellow-soft: #3B3014;
+  --color-brand-green: #F5C542;
+  --color-brand-green-hover: #FFD75E;
+  --color-brand-green-soft: #3B3014;
+  --st-accent: #F5C542;
+  --st-accent-hover: #FFD75E;
+  --st-accent-deep: #E7B52E;
+  --st-accent-soft: #3B3014;
+  --st-green: #F5C542;
+  --st-green-hover: #FFD75E;
+  --st-green-soft: #3B3014;
+  --st-mint: #F5C542;
   --st-blue: #B8B8B8;
-  --st-purple: #E9C75A;
-  --st-pink: #E9C75A;
-  --st-orange: #E9C75A;
-  --st-bg: var(--st-page);
-  --st-surface: var(--st-section);
-  --st-raised: var(--st-card);
-  --st-interactive: var(--st-section);
-  --st-interactive-hover: var(--st-border-color);
-  --st-border: var(--st-border-color);
-  --st-border-strong: var(--st-border-color);
-  --st-text: var(--st-ink);
-  --st-text-secondary: var(--st-muted);
-  --st-text-muted: var(--st-muted);
+  --st-purple: #F5C542;
+  --st-pink: #F5C542;
+  --st-orange: #F5C542;
+  --st-bg: #080808;
+  --st-surface: #141414;
+  --st-raised: #1D1D1D;
+  --st-interactive: #282828;
+  --st-interactive-hover: #343434;
+  --st-border: #414141;
+  --st-border-strong: #555555;
+  --st-text: #F7F7F7;
+  --st-text-secondary: #D0D0D0;
+  --st-text-muted: #A6A6A6;
   --st-text-on-brand: #101010;
-  --st-accent-rgb: 233, 199, 90;
-  --st-green-rgb: 233, 199, 90;
-  --st-bg-rgb: 241, 239, 232;
-  --st-surface-rgb: 241, 239, 232;
-  --st-raised-rgb: 255, 255, 255;
-  --st-interactive-rgb: 241, 239, 232;
-  --st-border-rgb: 220, 217, 208;
-  --st-accent-glow: rgba(233, 199, 90, .16);
-  --st-accent-subtle: rgba(233, 199, 90, .10);
-  --st-shadow-card: 0 16px 38px rgba(0, 0, 0, .34);
-}
-html[data-theme="dark"] {
-  --st-bg-rgb: 16, 16, 16;
-  --st-surface-rgb: 16, 16, 16;
-  --st-raised-rgb: 26, 26, 26;
-  --st-interactive-rgb: 16, 16, 16;
-  --st-border-rgb: 50, 49, 46;
+  --st-accent-rgb: 245, 197, 66;
+  --st-green-rgb: 245, 197, 66;
+  --st-bg-rgb: 8, 8, 8;
+  --st-surface-rgb: 20, 20, 20;
+  --st-raised-rgb: 29, 29, 29;
+  --st-interactive-rgb: 40, 40, 40;
+  --st-border-rgb: 65, 65, 65;
+  --st-accent-glow: rgba(245, 197, 66, .16);
+  --st-accent-subtle: rgba(245, 197, 66, .10);
   --st-shadow-card: 0 16px 38px rgba(0, 0, 0, .34);
 }
 
@@ -90,7 +83,7 @@ label, legend, th, .field-label, .stat-label, .eyebrow,
   font-weight: 700;
 }
 a { color: var(--st-text-secondary); }
-a:hover { color: var(--st-accent-text) !important; }
+a:hover { color: var(--st-accent) !important; }
 ::placeholder { color: #929292 !important; opacity: 1 !important; }
 
 /* Cards must be distinguishable from the black page canvas.
@@ -119,18 +112,21 @@ a:hover { color: var(--st-accent-text) !important; }
   .uni-assessment-row, .st-feature-card, .st-pillar, .st-photo-card
 ) {
   color: var(--st-text) !important;
-  background-color: var(--st-card) !important;
-  background-image: none !important;
-  border-color: var(--st-border-color) !important;
-  box-shadow: none;
+  background-color: #171717 !important;
+  background-image:
+    radial-gradient(ellipse at 100% 0%, rgba(245,197,66,.075), transparent 48%),
+    linear-gradient(145deg, #252525 0%, #191919 52%, #111111 100%) !important;
+  border-color: #414141 !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.22);
 }
 
 /* Primary metric and hero cards get a stronger visual lead. */
 :is(.stats-grid, .uni-stats, .dashboard-stats, .stat-grid) > :is(*):first-child,
 :is(.stat-card, .uni-stat, .dashboard-stat, .hero-card, .dashboard-hero) {
-  background-image: none !important;
-  background-color: var(--st-card) !important;
-  border-color: var(--st-border-color) !important;
+  background-image:
+    radial-gradient(ellipse at 100% 0%, rgba(245,197,66,.17), transparent 54%),
+    linear-gradient(145deg, #33302A 0%, #242321 48%, #171717 100%) !important;
+  border-color: rgba(245,197,66,.42) !important;
 }
 :is(.stats-grid, .uni-stats, .dashboard-stats, .stat-grid) > :is(*) {
   min-width: 0;
@@ -159,18 +155,18 @@ a:hover { color: var(--st-accent-text) !important; }
   .ai-tool-card-label, .ai-tool-card-link, .tutor-eyebrow,
   .quiz-eyebrow, .quiz-question-meta
 ) {
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
 }
 :is(.brand-mark, .brand-icon, .at-nav-brand-mark, .ai-brand-mark,
     .tool-icon, .subject-icon, .quiz-answer-letter, .answer-letter,
     .side-icon, .tutor-avatar, .welcome-orb) {
-  background: var(--st-primary) !important;
+  background: linear-gradient(145deg, #F5C542, #DFAF28) !important;
   color: #101010 !important;
   border-color: rgba(245,197,66,.5) !important;
 }
 :is(.progress-fill, .uni-chart-track span, .uni-grade-track i,
     .quiz-progress-fill, .focus-progress-fill) {
-  background: linear-gradient(90deg, var(--st-primary-hover), var(--st-primary)) !important;
+  background: linear-gradient(90deg, #DFAF28, #F5C542) !important;
 }
 
 /* Button hierarchy: primary = yellow; secondary = raised charcoal; tertiary = quiet. */
@@ -183,7 +179,7 @@ a:hover { color: var(--st-accent-text) !important; }
     .quiz-submit, .quiz-finish, .tutor-composer-bottom button,
     .tutor-composer-send, .primary-action, #submit-learning) {
   color: #101010 !important;
-  background: var(--st-primary) !important;
+  background: linear-gradient(135deg, #FFD75E 0%, #F5C542 58%, #DFAF28 100%) !important;
   border: 1px solid rgba(255,215,94,.6) !important;
   font-weight: 800 !important;
   box-shadow: 0 7px 18px rgba(245,197,66,.12);
@@ -198,8 +194,7 @@ a:hover { color: var(--st-accent-text) !important; }
 :is(.secondary, .button-secondary, .btn-secondary, .st-btn-secondary,
     .quiz-nav-button, .quiz-dashboard-button, .icon-button) {
   color: var(--st-text) !important;
-  background: #333333 !important;
-  background-image: none !important;
+  background: linear-gradient(145deg, #303030, #202020) !important;
   border: 1px solid #555555 !important;
 }
 :is(.ghost, .tertiary, .text-button, .back-link, .quiz-hint-button) {
@@ -220,16 +215,16 @@ button:disabled, .button:disabled, .btn:disabled {
     .learning-panel input, .learning-panel textarea, .learning-panel select,
     .tutor-context input, .tutor-composer textarea) {
   color: var(--st-text) !important;
-  background: #333333 !important;
+  background: #202020 !important;
   border: 1px solid #555555 !important;
-  caret-color: var(--st-accent-text);
+  caret-color: var(--st-accent);
 }
 :is(input, select, textarea):focus {
-  border-color: var(--st-accent-text) !important;
+  border-color: var(--st-accent) !important;
   box-shadow: 0 0 0 3px rgba(245,197,66,.15) !important;
 }
 :is(input[type="checkbox"], input[type="radio"]) {
-  accent-color: var(--st-accent-text) !important;
+  accent-color: var(--st-accent) !important;
 }
 :is(.quiz-answer-option, .answer-option, .tool-choice, .nav-link,
     .notes-list-item, .uni-nav a, .uni-nav button, .ai-global-nav a,
@@ -238,7 +233,7 @@ button:disabled, .button:disabled, .btn:disabled {
 }
 :is(.quiz-answer-option, .answer-option, .notes-list-item, .uni-course-row,
     .uni-result-card, .subject-row, .table-wrap, .table-container) {
-  border-color: #333333 !important;
+  border-color: #454545 !important;
 }
 :is(.quiz-answer-option:hover:not(:disabled), .answer-option:hover:not(:disabled),
     .answer-option.selected, .tool-choice.active, .nav-link.active,
@@ -250,19 +245,18 @@ button:disabled, .button:disabled, .btn:disabled {
 
 /* Tables, lists and separators should create structure, not visual noise. */
 table { color: var(--st-text) !important; }
-th { color: var(--st-muted) !important; background: var(--st-card) !important; }
-td { color: #F1EFE8 !important; }
+th { color: #E0E0E0 !important; background: #252525 !important; }
+td { color: #D0D0D0 !important; }
 :is(th, td, .subject-row, .uni-assessment-row) {
   border-color: #414141 !important;
 }
 :is(.empty, .empty-state, .uni-empty, .notice, .callout, .tool-note) {
   color: var(--st-text-secondary) !important;
-  background: #333333 !important;
-  background-image: none !important;
-  border-color: #333333 !important;
+  background: linear-gradient(145deg, #222222, #171717) !important;
+  border-color: #494949 !important;
 }
 :is(.notice.error, .error, .error-text, .field-error) {
-  color: var(--st-primary) !important;
+  color: #F5C542 !important;
 }
 hr, .divider, .section-divider {
   border-color: #414141 !important;
@@ -272,7 +266,7 @@ hr, .divider, .section-divider {
    and replace violet/pink brand treatments with yellow/grey. */
 .st-gradient-text, .st-brand-word span, .st-eyebrow,
 .st-feature-icon, .st-pillar-icon, .st-hero-note {
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
   background-image: none !important;
   -webkit-text-fill-color: currentColor !important;
 }
@@ -283,7 +277,7 @@ hr, .divider, .section-divider {
   border-color: #414141 !important;
 }
 .st-btn-glass {
-  color: #F1EFE8 !important;
+  color: #F7F7F7 !important;
   background: rgba(20,20,20,.82) !important;
   border-color: #777777 !important;
 }
@@ -316,7 +310,7 @@ hr, .divider, .section-divider {
   [class*="green"], [class*="mint"], [class*="teal"], [class*="cyan"],
   [class*="purple"], [class*="pink"], [class*="violet"]
 ) {
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
   border-color: rgba(245,197,66,.48) !important;
 }
 :is(
@@ -324,22 +318,22 @@ hr, .divider, .section-divider {
   .teal-dot, .cyan-dot, .purple-dot, .pink-dot, .progress-fill,
   .progress-bar-fill, .level-progress-fill, .xp-progress-fill
 ) {
-  background: linear-gradient(90deg, var(--st-primary-hover), var(--st-primary)) !important;
+  background: linear-gradient(90deg, #DFAF28, #F5C542) !important;
   box-shadow: none !important;
 }
 :is(
   .status-pill, .success-pill, .green-pill, .mint-pill, .teal-pill,
   .cyan-pill, .purple-pill, .pink-pill, .success-badge
 ) {
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
   background: rgba(245,197,66,.11) !important;
   border-color: rgba(245,197,66,.38) !important;
 }
 :is(.error, .danger, .warning, .success, .feedback-correct, .feedback-incorrect) {
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
 }
 :is(.error, .danger, .warning, .success, .feedback-correct, .feedback-incorrect) :is(svg, i) {
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
   fill: currentColor;
 }
 
@@ -365,7 +359,7 @@ hr, .divider, .section-divider {
 }
 :is(.card, .panel, .uni-card, .tool-card, .learning-panel,
     .quiz-question-card, .quiz-review-card, .ai-tool-card) :is(.eyebrow, .section-kicker, .result-label) {
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
   letter-spacing: .12em;
 }
 :is(.card, .panel, .uni-card, .tool-card, .learning-panel) :is(p, li, small, .description, .helper-text) {
@@ -383,18 +377,20 @@ hr, .divider, .section-divider {
   background-color: rgba(245,197,66,.10) !important;
   background-image: none !important;
   border-color: rgba(245,197,66,.42) !important;
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
 }
 :is(.st-feature-icon, .st-pillar-icon, .ai-tool-card-icon, .tool-icon,
     .quiz-answer-letter, .answer-letter, .subject-icon) {
   background: rgba(245,197,66,.13) !important;
-  color: var(--st-accent-text) !important;
+  color: var(--st-accent) !important;
   border: 1px solid rgba(245,197,66,.28) !important;
 }
 :is([class*="dashboard-card"], [class*="dashboard-stat"],
     [class*="dashboard-feature"], [class*="metric-card"]) {
-  background-color: #333333 !important;
-  background-image: none !important;
-  border: 1px solid #333333 !important;
+  background-color: #191919 !important;
+  background-image:
+    radial-gradient(ellipse at 100% 0%, rgba(245,197,66,.075), transparent 48%),
+    linear-gradient(145deg, #292929 0%, #1B1B1B 55%, #121212 100%) !important;
+  border: 1px solid #454545 !important;
   color: var(--st-text) !important;
 }

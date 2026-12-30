@@ -1,4 +1,4 @@
-﻿/* Unified student dashboard sidebar: desktop icon rail + tablet/mobile drawer */
+/* Unified student dashboard sidebar: desktop icon rail + tablet/mobile drawer */
 :root{--student-sidebar-expanded:246px;--student-sidebar-collapsed:76px}
 @media(min-width:1200px){
   .app-shell{display:block;min-height:100vh}
@@ -71,7 +71,7 @@
 
 #uni-sidebar .uni-nav a,
 #uni-sidebar .uni-nav button{display:flex;align-items:center;gap:11px;min-height:43px}
-#uni-sidebar .uni-nav-icon{display:grid;place-items:center;width:19px;height:19px;flex:0 0 19px;color:var(--st-accent-text)}
+#uni-sidebar .uni-nav-icon{display:grid;place-items:center;width:19px;height:19px;flex:0 0 19px;color:var(--st-accent)}
 #uni-sidebar .uni-nav-icon svg{display:block;width:19px;height:19px}
 #uni-sidebar .uni-nav .uni-nav-active .uni-nav-icon{color:var(--st-text-secondary)}
 @media(min-width:1200px){
@@ -110,11 +110,11 @@ body.dashboard-drawer-open{overflow:hidden}
   #uni-sidebar-toggle{
     display:grid!important;place-items:center;flex:0 0 36px;width:36px;height:36px;
     padding:0;border:1px solid rgba(var(--st-accent-rgb), .22);border-radius:10px;
-    background:rgba(var(--st-accent-rgb), .09);color:var(--st-accent-text);
+    background:rgba(var(--st-accent-rgb), .09);color:var(--st-accent);
     box-shadow:none;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
   }
   #dashboard-sidebar-toggle:hover,
-  #uni-sidebar-toggle:hover{background:rgba(var(--st-accent-rgb), .18);border-color:rgba(var(--st-accent-rgb), .55);color:var(--st-ink)}
+  #uni-sidebar-toggle:hover{background:rgba(var(--st-accent-rgb), .18);border-color:rgba(var(--st-accent-rgb), .55);color:#fff}
   #dashboard-sidebar-toggle:focus-visible,
   #uni-sidebar-toggle:focus-visible{outline:2px solid var(--st-accent);outline-offset:3px;box-shadow:0 0 0 4px rgba(var(--st-accent-rgb), .16)}
   #dashboard-sidebar-toggle svg,
@@ -164,7 +164,7 @@ body.dashboard-drawer-open{overflow:hidden}
   background:linear-gradient(145deg,rgba(var(--st-accent-rgb), .28),rgba(var(--st-accent-rgb), .08));
   color:var(--st-text-secondary);font-weight:800;
 }
-#student-sidebar .brand .muted{color:var(--st-accent-text)}
+#student-sidebar .brand .muted{color:var(--st-accent)}
 #student-sidebar .side-nav{
   display:flex;flex-direction:column;gap:5px;
   padding:3px 0 10px;scrollbar-width:thin;
@@ -173,28 +173,28 @@ body.dashboard-drawer-open{overflow:hidden}
 #student-sidebar .side-nav .nav-link{
   display:flex;align-items:center;gap:12px;width:100%;min-height:43px;
   padding:10px 12px;border:1px solid transparent;border-radius:11px;
-  background:transparent;color:var(--st-accent-text);
+  background:transparent;color:var(--st-accent);
   font:600 12.5px/1.3 "DM Sans",system-ui,sans-serif;
   text-align:left;text-decoration:none;white-space:nowrap;
   transition:background .16s ease,color .16s ease,border-color .16s ease;
 }
 #student-sidebar .side-nav .nav-link:hover{
-  color:var(--st-ink);background:rgba(var(--st-accent-rgb), .09);border-color:rgba(var(--st-accent-rgb), .12);
+  color:#fff;background:rgba(var(--st-accent-rgb), .09);border-color:rgba(var(--st-accent-rgb), .12);
 }
 #student-sidebar .side-nav .nav-link.active,
 #student-sidebar .side-nav .nav-link[aria-current="page"]{
-  color:var(--st-ink);background:linear-gradient(100deg,rgba(var(--st-accent-rgb), .28),rgba(var(--st-accent-rgb), .08));
+  color:#fff;background:linear-gradient(100deg,rgba(var(--st-accent-rgb), .28),rgba(var(--st-accent-rgb), .08));
   border-color:rgba(var(--st-accent-rgb), .22);box-shadow:inset 3px 0 var(--st-accent);
 }
 #student-sidebar .sidebar-icon{
   display:grid!important;place-items:center;width:19px;height:19px;flex:0 0 19px;
-  color:var(--st-accent-text);font-size:17px;line-height:1;
+  color:var(--st-accent);font-size:17px;line-height:1;
 }
 #student-sidebar .nav-link.active .sidebar-icon{color:var(--st-text-secondary)}
 #student-sidebar .nav-label{display:inline!important;min-width:0}
 #student-sidebar .sidebar-note{
   padding:12px 10px 2px;border-top:1px solid rgba(var(--st-accent-rgb), .14);
-  color:var(--st-accent-text);font-size:10.5px;line-height:1.6;
+  color:var(--st-accent);font-size:10.5px;line-height:1.6;
 }
 #student-sidebar .status-dot{background:var(--st-accent);box-shadow:0 0 0 3px rgba(var(--st-accent-rgb), .12)}
 #student-sidebar .side-nav .nav-link:focus-visible{

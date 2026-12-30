@@ -121,7 +121,7 @@
     banner.setAttribute("aria-live", "polite");
     banner.setAttribute("aria-atomic", "true");
     banner.innerHTML = `
-      <span class="at-install-mark" aria-hidden="true">A</span>
+      <span class="at-install-mark" aria-hidden="true">S</span>
       <div class="at-install-copy">
         <strong>Install Academic Tracker</strong>
         <p>Get quicker access from your home screen.</p>

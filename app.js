@@ -303,9 +303,7 @@
     return '<a class="dashboard-feature-card" href="'+href+'"><span class="dashboard-feature-icon" aria-hidden="true">'+icon+'</span><span class="dashboard-feature-eyebrow">'+eyebrow+'</span><strong>'+title+'</strong><p>'+description+'</p><span class="dashboard-feature-action">'+actionLabel+' <span aria-hidden="true">→</span></span></a>';
   }
   function dashboardToolTile(icon, category, title, href) {
-    const iconByTitle = { "AI Tutor":"brain", "Only Quiz":"quiz", "English Studio":"language", "Notes Summary":"notes", "My Notes":"book", "Study Planner":"planner", "Memory Mastery":"memory", "Level Up":"trend", "Focus Shield":"focus", "Score Entry":"chart", "Academic Reports":"chart", "Backup & Settings":"settings" };
-    const graphic = window.StudyTracerIcons?.svg(iconByTitle[title] || "book", { size: 20 }) || "";
-    return '<a class="dashboard-tool-tile" href="'+href+'"><span class="dashboard-tool-icon" aria-hidden="true">'+graphic+'</span><span class="dashboard-tool-category">'+category+'</span><strong>'+title+'</strong></a>';
+    return '<a class="dashboard-tool-tile" href="'+href+'"><span class="dashboard-tool-icon" aria-hidden="true">'+icon+'</span><span class="dashboard-tool-category">'+category+'</span><strong>'+title+'</strong></a>';
   }
   function dashboard() {
     const total=state.subjects.length, withScores=state.subjects.filter(s=>getEntered(s.id)>0).length, completeSubjects=state.subjects.filter(s=>isComplete(s.id)).length;
@@ -314,49 +312,10 @@
     const enteredCount=state.subjects.reduce((a,s)=>a+getEntered(s.id),0);
     const coverage=assessmentCount?Math.round(enteredCount/assessmentCount*100):0;
     const subjectQuery=state.subjects[0]?.name||"secondary school lessons";
-    let nextTask = null;
-    try {
-      const user = (() => { try { return JSON.parse(localStorage.getItem("academic-tracker-user") || "{}"); } catch { return {}; } })();
-      const key = "academic-tracker-study-sessions:" + String(user.id || user.email || "local");
-      const sessions = JSON.parse(localStorage.getItem(key) || "[]");
-      if (Array.isArray(sessions)) {
-        nextTask = sessions.filter(session => !session.completed).map(session => {
-          const date = new Date(String(session.date || "").slice(0, 10) + "T" + String(session.start || "00:00"));
-          return { session, due: Number.isNaN(date.getTime()) ? null : date };
-        }).sort((a,b) => {
-          if (!a.due && !b.due) return 0;
-          if (!a.due) return 1;
-          if (!b.due) return -1;
-          return a.due - b.due;
-        })[0] || null;
-      }
-    } catch (_) {}
-    let greetingName = "";
-    try {
-      const user = JSON.parse(localStorage.getItem("academic-tracker-user") || "{}");
-      greetingName = String(user.name || "").trim().split(/\s+/)[0] || "";
-    } catch (_) {}
-    const hour = new Date().getHours();
-    const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-    let dueLabel = "No scheduled deadline";
-    let taskTitle = "No next task scheduled";
-    if (nextTask?.due) {
-      const today = new Date(); today.setHours(0,0,0,0);
-      const dueDay = new Date(nextTask.due); dueDay.setHours(0,0,0,0);
-      const diff = Math.round((dueDay - today) / 86400000);
-      dueLabel = diff < 0 ? "Overdue" : diff === 0 ? "Due today" : diff === 1 ? "Next task, due tomorrow" : "Next task, due " + dueDay.toLocaleDateString(undefined,{month:"short",day:"numeric"});
-      taskTitle = nextTask.session.title || nextTask.session.subject || "Scheduled study session";
-    }
-    const nextTaskCard = '<section class="dashboard-redesign-greeting"><h1>'+esc(greeting)+(greetingName?(", "+esc(greetingName)):"")+'</h1></section>'+
-      '<section class="dashboard-next-task card"><div><span class="dashboard-next-label">'+esc(dueLabel)+'</span><h2>'+esc(taskTitle)+'</h2></div>'+(
-        nextTask ? '<button class="button primary dashboard-start-study" type="button" data-start-next="'+esc(nextTask.session.id)+'" data-task-title="'+esc(taskTitle)+'">Start studying</button>' :
-        '<a class="button primary" href="study-plan.html">Open study planner</a>'
-      )+'</section>'+
-      '<section class="dashboard-weekly card"><div class="dashboard-weekly-heading"><h2>This week</h2><strong>'+enteredCount+' of '+assessmentCount+' done</strong></div><div class="dashboard-weekly-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+coverage+'"><span style="width:'+coverage+'%"></span></div></section>';
-    return nextTaskCard+'<section class="dashboard-welcome"><div><span class="dashboard-kicker">YOUR PERSONAL LEARNING SPACE</span><h2>Make today a learning day.</h2><p>Your academic progress, study tools and learning activities — all in one place.</p><div class="dashboard-welcome-actions"><a class="button primary" href="study-plan.html">Open study planner <span aria-hidden="true">→</span></a><a class="dashboard-text-link" href="ai-learning.html">Explore AI learning</a></div></div><div class="dashboard-welcome-mark" aria-hidden="true"><span>ST</span><i></i></div></section>'+
+    return '<section class="dashboard-welcome"><div><span class="dashboard-kicker">YOUR PERSONAL LEARNING SPACE</span><h2>Make today a learning day.</h2><p>Your academic progress, study tools and learning activities — all in one place.</p><div class="dashboard-welcome-actions"><a class="button primary" href="study-plan.html">Open study planner <span aria-hidden="true">→</span></a><a class="dashboard-text-link" href="ai-learning.html">Explore AI learning</a></div></div><div class="dashboard-welcome-mark" aria-hidden="true"><span>ST</span><i></i></div></section>'+
     '<div class="grid stats-grid">'+stat("SUBJECTS",total,"In your current tracker")+stat("CURRENT AVERAGE",withScores?average()+"%":"—",withScores?"Across subjects with scores":"Enter scores to calculate")+stat("ASSESSMENTS ENTERED",enteredCount,"of "+assessmentCount+" possible entries")+stat("MISSING SCORES",pending,pending?"Missing scores are not treated as zero":"All subject assessments entered")+'</div>'+
     '<section class="dashboard-streak-row" aria-label="Learning streak and weekly activity"><article class="dashboard-streak-card"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">BUILD A ROUTINE</span><h2>Learning streak</h2><p>Consistency grows through real learning activity.</p></div><span class="dashboard-streak-flame" aria-hidden="true">✦</span></div><div class="dashboard-streak-metrics"><div><strong id="dashboard-current-streak">—</strong><span>Current streak</span></div><div><strong id="dashboard-longest-streak">—</strong><span>Longest streak</span></div><div><strong id="dashboard-total-xp">—</strong><span>Total XP</span></div></div><div class="dashboard-activity-summary"><strong>Learning activity</strong><span id="dashboard-activity-total">Loading activity…</span></div><div class="dashboard-heatmap-scroll"><div class="dashboard-heatmap-months" id="dashboard-heatmap-months" aria-hidden="true"></div><div class="dashboard-heatmap-layout"><div class="dashboard-heatmap-weekdays" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div><div class="dashboard-heatmap" id="dashboard-heatmap" role="group" aria-label="Learning activity over the last 12 months"></div></div></div><div class="dashboard-heatmap-legend"><span>Less</span><i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i><span>More</span></div><p class="dashboard-streak-note" id="dashboard-streak-note" role="status">Loading your learning activity…</p><a class="dashboard-inline-link" href="level-up.html">View achievements and activity →</a></article>'+
-    '<article class="dashboard-snapshot-card"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">ACADEMIC OVERVIEW</span><h2>Your study snapshot</h2><p>See what is complete and what needs attention.</p></div></div><div class="dashboard-coverage-ring-row"><div class="at-ring-wrap" style="width:76px;height:76px"><svg class="at-ring-svg" width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="'+coverage+' percent assessment coverage" data-percent="'+coverage+'"><circle class="at-ring-track" cx="38" cy="38" r="34" stroke-width="6"/><circle class="at-ring-progress" cx="38" cy="38" r="34" stroke-width="6"/></svg><div class="at-ring-label"><strong>'+coverage+'%</strong><small>done</small></div></div><div class="dashboard-coverage"><div><strong>'+coverage+'%</strong><span>Assessment coverage</span></div><div class="dashboard-coverage-track"><span style="width:'+coverage+'%"></span></div></div></div><div class="dashboard-snapshot-line"><span>Complete subjects</span><strong>'+completeSubjects+' / '+total+'</strong></div><div class="dashboard-snapshot-line"><span>Academic period</span><strong>'+esc(state.term)+' · '+esc(state.academicYear)+'</strong></div><div class="dashboard-snapshot-line"><span>Subjects with marks</span><strong>'+withScores+' / '+total+'</strong></div><div class="dashboard-snapshot-actions"><button class="button secondary" data-view="scores">Enter scores</button><button class="button secondary" data-view="reports">View report</button></div></article></section>'+
+    '<article class="dashboard-snapshot-card"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">ACADEMIC OVERVIEW</span><h2>Your study snapshot</h2><p>See what is complete and what needs attention.</p></div></div><div class="dashboard-coverage"><div><strong>'+coverage+'%</strong><span>Assessment coverage</span></div><div class="dashboard-coverage-track"><span style="width:'+coverage+'%"></span></div></div><div class="dashboard-snapshot-line"><span>Complete subjects</span><strong>'+completeSubjects+' / '+total+'</strong></div><div class="dashboard-snapshot-line"><span>Academic period</span><strong>'+esc(state.term)+' · '+esc(state.academicYear)+'</strong></div><div class="dashboard-snapshot-line"><span>Subjects with marks</span><strong>'+withScores+' / '+total+'</strong></div><div class="dashboard-snapshot-actions"><button class="button secondary" data-view="scores">Enter scores</button><button class="button secondary" data-view="reports">View report</button></div></article></section>'+
     '<section class="dashboard-video-section"><div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">WATCH · LEARN · UNDERSTAND</span><h2>Educational videos</h2><p>Explore lesson videos selected for your learning level and subjects.</p></div><a class="dashboard-view-all" href="educational-videos.html">Browse all videos <span aria-hidden="true">→</span></a></div><div class="dashboard-video-grid" id="dashboard-video-grid" data-query="'+esc(subjectQuery)+'"><article class="dashboard-video-placeholder"><div class="dashboard-video-placeholder-art"></div><div><strong>Finding lessons for you…</strong><span>Educational videos will appear here.</span></div></article></div><p class="dashboard-video-status" id="dashboard-video-status" role="status">Loading recommended lessons…</p></section>'+
     '<section class="dashboard-tools-section">' +
     '<div class="dashboard-section-heading"><div><span class="dashboard-section-kicker">YOUR LEARNING WORKSPACE</span><h2>Explore Tools</h2><p>Everything you need to learn, practise, plan and track — in one place.</p></div><a class="dashboard-view-all" href="ai-learning.html">View learning hub <span aria-hidden="true">→</span></a></div>' +
@@ -398,13 +357,9 @@
       let longest=0,run=0,previous=null;
       for(const key of activeDates){const stamp=stampForKey(key);if(previous!==null){const diff=Math.round((stamp-previous)/86400000);run=diff===1?run+1:1;}else run=1;longest=Math.max(longest,run);previous=stamp;}
       const current=$("#dashboard-current-streak"),best=$("#dashboard-longest-streak"),xp=$("#dashboard-total-xp"),heatmap=$("#dashboard-heatmap"),months=$("#dashboard-heatmap-months"),note=$("#dashboard-streak-note"),activityTotal=$("#dashboard-activity-total");
-      const streakText=streak+" "+(streak===1?"day":"days");
-      const longestText=longest+" "+(longest===1?"day":"days");
-      const xpText=(Number(progress.totalXp)||0).toLocaleString()+" XP";
-      const motion=window.StudyTracerMotion;
-      if(current){ if(motion?.animateCounter) motion.animateCounter(current,streakText); else current.textContent=streakText; }
-      if(best){ if(motion?.animateCounter) motion.animateCounter(best,longestText); else best.textContent=longestText; }
-      if(xp){ if(motion?.animateCounter) motion.animateCounter(xp,xpText); else xp.textContent=xpText; }
+      if(current)current.textContent=streak+" "+(streak===1?"day":"days");
+      if(best)best.textContent=longest+" "+(longest===1?"day":"days");
+      if(xp)xp.textContent=(Number(progress.totalXp)||0).toLocaleString()+" XP";
       if(activityTotal)activityTotal.textContent=(Number(progress.totalXp)||0).toLocaleString()+" XP earned · "+activeDates.length+" active days";
       if(heatmap){
         const endDate=new Date(today),startDate=new Date(today);startDate.setDate(startDate.getDate()-364);startDate.setDate(startDate.getDate()-((startDate.getDay()+6)%7));
@@ -417,7 +372,7 @@
             const date=new Date(weekDate);date.setDate(weekDate.getDate()+dayIndex);
             const key=dateKey(date.toISOString()),amount=dayXp.get(key)||0,level=amount<=0?0:amount<10?1:amount<20?2:amount<40?3:4;
             const future=date>endDate,title=date.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+" · "+amount+" XP";
-            cells.push('<span class="dashboard-heatmap-day level-'+level+(future?' is-future':'')+'" role="img" tabindex="0" data-chart-tip="'+esc(title)+'" aria-label="'+esc(title)+'"></span>');
+            cells.push('<span class="dashboard-heatmap-day level-'+level+(future?' is-future':'')+'" role="img" aria-label="'+title+'" title="'+title+'"></span>');
           }
         }
         heatmap.innerHTML=cells.join("");
@@ -467,11 +422,11 @@
     const rows=state.subjects.map(subject=>'<tr><td>'+esc(subject.name)+'</td><td>'+itemsFor(subject.id).map(item=>'<div>'+esc(item.name)+': '+(getActual(subject.id,item)===null?'—':getActual(subject.id,item)+'/'+num(item.max))+'</div>').join('')+'</td><td><strong>'+getTotal(subject.id)+'/'+getMaxTotal(subject.id)+'</strong><br><span class="notice">'+(getEntered(subject.id)?pct(subject.id)+'%':'No marks')+'</span></td><td>'+targetFor(subject.id)+'%</td><td><span class="badge '+(getEntered(subject.id)&&pct(subject.id)<targetFor(subject.id)?'warn':'')+'">'+(getEntered(subject.id)?(pct(subject.id)<targetFor(subject.id)?'Below target':'On target'):'Awaiting marks')+'</span></td></tr>').join('');
     const scoredSubjects = list.map(subject => ({ name: subject.name, score: pct(subject.id), target: targetFor(subject.id) }));
     const subjectChart = '<article class="card at-chart-card"><div class="at-chart-heading"><div><p class="eyebrow">SUBJECT PERFORMANCE</p><h3>How each subject is going</h3></div><span class="at-chart-legend"><i class="at-legend-score"></i> Score <i class="at-legend-target"></i> Target</span></div>' +
-      (scoredSubjects.length ? scoredSubjects.map(item => '<div class="at-chart-row" tabindex="0" data-chart-tip="'+esc(item.name+': '+item.score+'% (target '+item.target+'%)')+'"><span class="at-chart-label">'+esc(item.name)+'</span><div class="at-chart-track"><span class="at-chart-fill" style="width:'+Math.max(0,Math.min(100,item.score))+'%"></span><i class="at-chart-marker" style="left:'+Math.max(0,Math.min(100,item.target))+'%" aria-label="Target '+item.target+' percent"></i></div><strong>'+item.score+'%</strong></div>').join('') : '<p class="notice">Enter marks to see subject performance.</p>') +
+      (scoredSubjects.length ? scoredSubjects.map(item => '<div class="at-chart-row"><span class="at-chart-label">'+esc(item.name)+'</span><div class="at-chart-track"><span class="at-chart-fill" style="width:'+Math.max(0,Math.min(100,item.score))+'%"></span><i class="at-chart-marker" style="left:'+Math.max(0,Math.min(100,item.target))+'%" aria-label="Target '+item.target+' percent"></i></div><strong>'+item.score+'%</strong></div>').join('') : '<p class="notice">Enter marks to see subject performance.</p>') +
       '<p class="at-chart-caption">The marker shows each subject’s target. Only subjects with entered marks are plotted.</p></article>';
     const assessmentItems = state.subjects.flatMap(subject => itemsFor(subject.id).filter(item => getActual(subject.id,item)!==null).map(item => ({ subject: subject.name, name: item.name, score: getActual(subject.id,item), max: num(item.max), pct: num(item.max) ? Math.round(getActual(subject.id,item)/num(item.max)*100) : 0 })));
     const assessmentChart = '<article class="card at-chart-card"><div class="at-chart-heading"><div><p class="eyebrow">ASSESSMENT BREAKDOWN</p><h3>Marks by assessment</h3></div></div>' +
-      (assessmentItems.length ? assessmentItems.map(item => '<div class="at-assessment-chart-row" tabindex="0" data-chart-tip="'+esc(item.subject+' — '+item.name+': '+item.score+'/'+item.max+' ('+item.pct+'%)')+'"><div><strong>'+esc(item.subject)+'</strong><small>'+esc(item.name)+' · '+item.score+'/'+item.max+'</small></div><div class="at-chart-track"><span class="at-chart-fill" style="width:'+item.pct+'%"></span></div><b>'+item.pct+'%</b></div>').join('') : '<p class="notice">Assessment charts appear after you enter scores.</p>') +
+      (assessmentItems.length ? assessmentItems.map(item => '<div class="at-assessment-chart-row"><div><strong>'+esc(item.subject)+'</strong><small>'+esc(item.name)+' · '+item.score+'/'+item.max+'</small></div><div class="at-chart-track"><span class="at-chart-fill" style="width:'+item.pct+'%"></span></div><b>'+item.pct+'%</b></div>').join('') : '<p class="notice">Assessment charts appear after you enter scores.</p>') +
       '<p class="at-chart-caption">Each bar compares an entered mark with its configured maximum.</p></article>';
     return subjectChart+assessmentChart+'<div class="grid content-grid"><article class="card"><p class="eyebrow">CURRENT TERM REPORT</p><h2>'+esc(state.term)+' · '+esc(state.academicYear)+'</h2><div class="report-total">'+(list.length?overall+'%':'—')+'</div><p class="notice">Average of subjects with at least one entered mark. This remains a progress estimate until all configured assessments are entered.</p><div class="progress-track"><div class="progress-fill" style="width:'+overall+'%"></div></div><div class="progress-row"><span>Subjects with marks</span><strong>'+list.length+'/'+state.subjects.length+'</strong></div><div class="progress-row"><span>Fully entered subjects</span><strong>'+state.subjects.filter(subject=>isComplete(subject.id)).length+'/'+state.subjects.length+'</strong></div></article><article class="card"><h3>What to focus on next</h3>'+(sorted.length?sorted.slice(0,3).map(subject=>'<div class="subject-row"><div class="subject-icon">'+esc(subject.name.slice(0,1).toUpperCase())+'</div><div class="subject-info"><strong>'+esc(subject.name)+'</strong><small>'+pct(subject.id)+'% · target '+targetFor(subject.id)+'%</small></div><span class="badge '+(pct(subject.id)<targetFor(subject.id)?'warn':'')+'">'+(pct(subject.id)<targetFor(subject.id)?'Below target':'On target')+'</span></div>').join(''):'<p class="notice">Enter marks to identify subjects needing attention.</p>')+'<p class="notice">Review returned scripts, topics missed, practice questions and teacher feedback before choosing a study strategy.</p></article></div>'+heading('Subject breakdown','All configured assessments and target comparisons')+'<article class="card"><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Assessment marks</th><th>Total</th><th>Target</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></div></article>';
   }
@@ -564,7 +519,6 @@
     appRoot.innerHTML=({dashboard,scores:scoresView,subjects:subjectsView,reports:reportsView,settings:settingsView,focus:focusView}[view]||dashboard)();
     renderFloatingFocusTimer();
     document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
-    window.StudyTracerMotion?.refresh?.();
     if(view==="dashboard" && dashboardSessionVerified) loadDashboardPreviews();
   }
   function openSubjectDialog() { $("#subject-name").value=""; $("#subject-target").value="75"; $("#subject-dialog").showModal(); }
@@ -630,15 +584,6 @@
   $("#quick-add").addEventListener("click",openSubjectDialog);
   document.addEventListener("click",async e=>{
     if(e.target.closest("[data-focus-widget-hide]")) { focusWidgetDismissed=true; const widget=$("#focus-floating-timer"); if(widget) widget.hidden=true; return; }
-    const startNext=e.target.closest("[data-start-next]");
-    if(startNext){
-      e.preventDefault();
-      const task=String(startNext.dataset.taskTitle||"").trim();
-      const durationMs=25*60*1000;
-      saveFocusSession({status:"running",task,subjectId:"",durationMinutes:25,durationMs,remainingMs:durationMs,endsAt:Date.now()+durationMs,startedAt:new Date().toISOString()});
-      setView("focus");
-      return;
-    }
     const nav=e.target.closest("[data-view]"); if(nav){e.preventDefault();setView(nav.dataset.view);return;}
     const featureLink=e.target.closest(".dashboard-feature-card[href^=\"#\"]"); if(featureLink){e.preventDefault();const target=featureLink.getAttribute("href").slice(1);if(["focus","scores","reports","settings","subjects"].includes(target))setView(target);return;}
     const b=e.target.closest("[data-action]"); if(!b)return;

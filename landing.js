@@ -6,13 +6,10 @@
   const setMenuOpen = open => {
     if (!menu || !nav) return;
     nav.classList.toggle('open', open);
+    menu.innerHTML = open ? closeIcon : menuIcon;
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     menu.setAttribute('title', open ? 'Close navigation' : 'Open navigation');
-    // Keep the clicked SVG attached until the document-level outside-click handler runs.
-    window.requestAnimationFrame(() => {
-      if (nav.classList.contains('open') === open) menu.innerHTML = open ? closeIcon : menuIcon;
-    });
   };
   if (menu && nav) {
     setMenuOpen(false);
@@ -73,13 +70,8 @@
       item.textContent = point;
       return item;
     }));
-    const motion = window.StudyTracerMotion;
-    motion?.swapClass?.(pathwayTitle, 'at-pathway-swap');
-    motion?.swapClass?.(pathwayDescription, 'at-pathway-swap');
-    motion?.swapClass?.(pathwayPoints, 'at-pathway-swap');
-    motion?.updateIndicators?.();
   }));
-  document.querySelectorAll('.st-faq-item, .faq-item').forEach(item => item.addEventListener('toggle', () => {
-    if (item.open) document.querySelectorAll('.st-faq-item, .faq-item').forEach(other => { if (other !== item) other.open = false; });
+  document.querySelectorAll('.faq-item').forEach(item => item.addEventListener('toggle', () => {
+    if (item.open) document.querySelectorAll('.faq-item').forEach(other => { if (other !== item) other.open = false; });
   }));
 })();
