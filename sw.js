@@ -1,6 +1,7 @@
-﻿const CACHE_NAME = "study-tracer-v2-theme-system";
+﻿const CACHE_NAME = "study-tracker-v4-official-palette";
 const APP_SHELL = [
-  "./", "./index.html", "./landing-study-tracer.css", "./landing.js",
+  "./", "./index.html", "./landing-study-tracer.css", "./landing-professional.css", "./saas-theme.css", "./landing.js",
+  "./assets/hero-student-study.webp",
   "./assets/hero-study-tracer.jpg", "./assets/tracking-progress.jpg", "./assets/focused-study.jpg",
   "./login.html", "./register.html", "./auth.css", "./auth.js",
   "./dashboard.html", "./dashboard-auth.js",

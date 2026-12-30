@@ -21,37 +21,74 @@
     root.dataset.themePreference = preference;
     root.style.colorScheme = resolved;
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = resolved === "dark" ? "#080808" : "#F8F8F5";
-    const control = document.querySelector(".st-theme-control");
-    if (control) {
-      const readable = preference[0].toUpperCase() + preference.slice(1);
-      control.textContent = `Theme: ${readable}`;
-      control.setAttribute("aria-label", `Color theme: ${readable}. Activate to switch theme.`);
-      control.title = `Color theme: ${readable}`;
-    }
+    if (themeColor) themeColor.content = resolved === "dark" ? "#000000" : "#F1EFE8";
+    document.querySelectorAll(".at-theme-select, .st-theme-control").forEach(control => {
+      if (control.matches("select")) control.value = preference;
+      else control.setAttribute("aria-label", `Color theme: ${preference[0].toUpperCase() + preference.slice(1)}.`);
+    });
+    document.querySelectorAll(".at-mobile-nav").forEach(bottom => {
+      if (window.matchMedia("(max-width: 760px)").matches) {
+        bottom.style.setProperty("display", "grid", "important");
+      } else {
+        bottom.style.setProperty("display", "none", "important");
+      }
+    });
   };
 
   let preference = getPreference();
   applyTheme(preference);
 
   const installThemeControl = () => {
-    if (!document.body || document.querySelector(".st-theme-control")) return;
-    const control = document.createElement("button");
-    control.type = "button";
-    control.className = "st-theme-control";
-    control.addEventListener("click", () => {
-      const order = ["light", "dark", "system"];
-      preference = order[(order.indexOf(preference) + 1) % order.length];
-      try { localStorage.setItem(THEME_KEY, preference); } catch (_) {}
-      applyTheme(preference);
-    });
-    document.body.append(control);
+    if (!document.body) return;
+    document.querySelectorAll(".st-theme-control").forEach(control => control.remove());
+    const target = document.querySelector(".at-nav-actions, .st-nav-actions, .ad-topbar-right");
+    let select = document.querySelector(".at-theme-select");
+    if (!select) {
+      select = document.createElement("select");
+      select.className = "at-theme-select";
+      select.setAttribute("aria-label", "Theme: Light, Dark or System");
+      select.innerHTML = '<option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option>';
+      select.addEventListener("change", () => {
+        preference = validThemes.has(select.value) ? select.value : "system";
+        try { localStorage.setItem(THEME_KEY, preference); } catch (_) {}
+        applyTheme(preference);
+      });
+    }
+    select.value = preference;
+    if (target) {
+      select.classList.remove("at-theme-floating");
+      if (select.parentElement !== target) target.insertBefore(select, target.firstChild);
+    } else {
+      select.classList.add("at-theme-floating");
+      if (!select.parentElement) document.body.append(select);
+    }
     applyTheme(preference);
   };
+
+  window.ATSyncThemeControl = installThemeControl;
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", installThemeControl, { once: true });
   } else {
     installThemeControl();
+  }
+  window.addEventListener("load", installThemeControl, { once: true });
+
+  // Relocate floating control into header if navigation mounts after DOMContentLoaded.
+  if ("MutationObserver" in window) {
+    const navObserver = new MutationObserver(() => {
+      const target = document.querySelector(".at-nav-actions, .st-nav-actions, .ad-topbar-right");
+      const floating = document.querySelector(".at-theme-select.at-theme-floating");
+      if (target && floating) {
+        installThemeControl();
+        navObserver.disconnect();
+      }
+    });
+    const startObs = () => {
+      if (document.body) navObserver.observe(document.body, { childList: true, subtree: true });
+    };
+    if (document.body) startObs();
+    else document.addEventListener("DOMContentLoaded", startObs, { once: true });
   }
 
   const systemTheme = window.matchMedia?.("(prefers-color-scheme: dark)");

@@ -263,12 +263,34 @@ body.st-landing :is(a, button, summary):focus-visible {
 .st-footer { border-top-color: var(--landing-line); padding: 28px 0 34px; }
 .st-footer-inner { gap: 18px 28px; }
 .st-footer-links { gap: 12px 18px; }
-.st-footer-links a { color: var(--st-accent); font-size: 12px; }
+.st-footer-links a { color: var(--st-muted); font-size: 13px; }
+.st-footer-links a:hover { color: var(--st-ink); }
 .st-footer-note { color: var(--st-text-muted); font-size: 11px; }
 
 @media (max-width: 960px) {
-  .st-container { width: min(100% - 44px, 760px); }
-  .st-header-inner { min-height: 70px; }
+  .st-container { width: min(100% - 40px, 760px); }
+  .st-header-inner { min-height: 68px; gap: 12px; }
+  .st-nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 16px;
+    right: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 10px;
+    border: 1px solid var(--st-border-color);
+    border-radius: 14px;
+    background: var(--st-card);
+    box-shadow: var(--st-shadow-pop);
+  }
+  .st-nav.open { display: flex; }
+  .st-nav a { min-height: 44px; padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+  .st-nav a:hover { background: var(--st-interactive); }
+  .st-nav-actions { flex: 0 0 auto; gap: 8px; margin-left: auto; }
+  .st-nav-actions .st-btn-secondary { display: none; }
+  .st-menu-toggle { display: grid; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 10px; }
   .st-hero-stage { min-height: 500px; }
   .st-hero-image-led .st-hero-copy { padding-left: 38px; }
   .st-hero-image-led .st-hero-copy h1 { font-size: clamp(42px, 6vw, 58px); }
@@ -286,17 +308,17 @@ body.st-landing :is(a, button, summary):focus-visible {
     left: 16px;
     right: 16px;
     gap: 4px;
-    padding: 9px;
-    border-color: rgba(var(--st-accent-rgb), .2);
-    background: var(--st-raised);
-    box-shadow: 0 18px 42px rgba(0, 0, 0, .45);
+    padding: 10px;
+    border-color: var(--st-border-color);
+    background: var(--st-card);
+    box-shadow: var(--st-shadow-pop);
   }
-  .st-nav a { min-height: 43px; padding: 11px 12px; font-size: 13px; }
+  .st-nav a { min-height: 44px; padding: 11px 12px; font-size: 13.5px; }
   .st-nav a:hover { background: var(--st-interactive); }
   .st-nav-actions { flex: 0 0 auto; gap: 6px; margin-left: auto; }
   .st-nav-actions .st-btn-secondary { display: none; }
-  .st-nav-actions .st-btn-primary { min-height: 38px; padding-inline: 9px; font-size: 11px; }
-  .st-menu-toggle { display: grid; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 11px; }
+  .st-nav-actions .st-btn-primary { min-height: 44px; padding-inline: 12px; font-size: 12px; }
+  .st-menu-toggle { display: grid; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 10px; }
   .st-hero-image-led { padding: 20px 0 28px; }
   .st-hero-stage {
     display: flex;

@@ -3,7 +3,7 @@
   "use strict";
   if (document.body.classList.contains("at-has-global-navigation")) return;
   const initialFile = location.pathname.split("/").pop() || "dashboard.html";
-  if (["index.html","login.html","register.html","admin-login.html","reset-password.html"].includes(initialFile)) return;
+  if (["index.html","login.html","register.html","admin-login.html","admin-setup.html","reset-password.html"].includes(initialFile)) return;
   document.body.classList.add("at-has-global-navigation");
 
   const routes = [
@@ -61,7 +61,19 @@
     install:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v8m-3-3 3 3 3-3M8 17h8"/>',
     more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
   };
-  const icon = (name) => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (icons[name] || icons.more) + '</svg>';
+  const iconAliases = {
+    subjects: "book", scores: "chart", reports: "chart", focus: "target",
+    tutor: "brain", learn: "language", challenge: "trophy", videos: "video",
+    planner: "calendar", notes: "book", notifications: "notification",
+    support: "messages", install: "download"
+  };
+  const icon = name => {
+    const sharedName = iconAliases[name] || name;
+    if (window.StudyTracerIcons && window.StudyTracerIcons.paths[sharedName]) {
+      return window.StudyTracerIcons.svg(sharedName, { size: 19 });
+    }
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (icons[name] || icons.more) + '</svg>';
+  };
   const file = location.pathname.split("/").pop() || "dashboard.html";
   if (file.startsWith("admin-")) routes.push(["Admin AI","admin-ai.html","more"],["Admin setup","admin-setup.html","more"],["Admin support","admin-support.html","more"]);
   const authPage = file === "login.html" || file === "register.html";
@@ -74,7 +86,7 @@
     <a class="at-nav-brand" href="${isHigherTrack ? "university-dashboard.html" : "dashboard.html"}" aria-label="Academic Tracker home">
       <span class="at-nav-brand-mark" aria-hidden="true">${brandMarkSvg}</span><span class="at-nav-brand-name">Academic <span>Tracker</span></span>
     </a>
-    <p class="at-nav-page-title" aria-current="page"></p>
+    <p class="at-nav-page-title"></p>
     <div class="at-nav-actions">
       <button class="at-nav-icon-button at-nav-notification-button" id="at-nav-notifications" type="button" aria-label="Notifications" title="Notifications"><span class="at-nav-notification-icon">${icon("notifications")}</span><span class="at-nav-notification-dot" id="at-nav-notification-dot" hidden></span></button>
       <button class="at-nav-icon-button" id="at-nav-menu-toggle" type="button" aria-label="Open page menu" aria-expanded="false" aria-controls="at-nav-menu">${icon("menu")}</button>
@@ -99,6 +111,7 @@
   const titleNode = header.querySelector(".at-nav-page-title");
   titleNode.textContent = currentTitle;
   document.body.insertBefore(header, document.body.firstChild);
+  if (typeof window.ATSyncThemeControl === "function") window.ATSyncThemeControl();
 
   // Keep legacy handlers in the DOM, but prevent duplicate headers and navigation.
   document.querySelectorAll("header:not(.at-global-header)").forEach(el => {
@@ -150,7 +163,7 @@
   toast.hidden = true;
   toast.setAttribute("role", "status");
   toast.setAttribute("aria-live", "polite");
-  toast.innerHTML = '<span class="at-notification-toast-mark" aria-hidden="true">✦</span><span class="at-notification-toast-copy"><strong></strong><small></small></span><button type="button" aria-label="Dismiss notification">×</button>';
+  toast.innerHTML = '<span class="at-notification-toast-mark" aria-hidden="true">' + icon("sparkles") + '</span><span class="at-notification-toast-copy"><strong></strong><small></small></span><button type="button" aria-label="Dismiss notification">' + icon("close") + '</button>';
   document.body.appendChild(toast);
   const showNotificationToast = item => {
     if (!item || file === "notifications.html" || document.visibilityState !== "visible") return;
@@ -604,7 +617,7 @@
       }
       const remaining = session.status === "running" ? Math.max(0, Number(session.endsAt) - Date.now()) : Math.max(0, Number(session.remainingMs) || 0);
       widget.hidden = false;
-      widget.innerHTML = '<div class="at-global-focus-top"><span><i></i> FOCUS SHIELD</span><button type="button" data-global-focus-hide aria-label="Hide timer">×</button></div>' +
+      widget.innerHTML = '<div class="at-global-focus-top"><span><i></i> FOCUS SHIELD</span><button type="button" data-global-focus-hide aria-label="Hide timer">' + icon("close") + '</button></div>' +
         '<strong>' + clockText(remaining) + '</strong><span class="at-global-focus-task"></span>' +
         '<div class="at-global-focus-actions">' +
         (session.status === "paused" ? '<button type="button" data-global-focus-action="resume">Resume</button>' : '<button type="button" data-global-focus-action="pause">Pause</button>') +

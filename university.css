@@ -55,15 +55,7 @@
 @media(min-width:1200px){
  .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a,
  .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav button{font-size:0;gap:0}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a::before,
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav button::before{display:grid;place-items:center;width:24px;height:24px;font-size:17px;line-height:1}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a:nth-child(1)::before{content:"▦"}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a:nth-child(2)::before{content:"▤"}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a:nth-child(3)::before{content:"◷"}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a:nth-child(4)::before{content:"✦"}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a:nth-child(5)::before{content:"◎"}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a:nth-child(6)::before{content:"▷"}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a:nth-child(7)::before{content:"⚙"}
- .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav button::before{content:"↪"}
+ .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a .uni-nav-icon,
+ .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav button .uni-nav-icon{display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px}
 }
 body.dashboard-drawer-open{overflow:hidden}

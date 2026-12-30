@@ -205,7 +205,7 @@
       const existing = cards.find(card => card.id === editingId);
       if (existing) { existing.subject = values.subject.trim(); existing.topic = values.topic.trim(); existing.question = values.question.trim(); existing.answer = values.answer.trim(); }
       editingId = null;
-      $("save-card-button").textContent = "＋ Save memory card";
+      $("save-card-button").innerHTML = '<span data-icon="add" aria-hidden="true"></span> Save memory card';
       persist(); buildQueue(); renderLibrary();
       $("form-notice").textContent = "Memory card updated. Syncing your changes to your account…";
     } else {

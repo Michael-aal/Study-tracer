@@ -33,7 +33,7 @@
 .pathway-tab:hover,.pathway-tab.active{background:var(--st-border);color:var(--st-text-secondary);border-color:var(--st-accent)}
 .pathway-points{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
 .pathway-points li{padding:13px 14px;border-radius:12px;background:var(--st-interactive);color:var(--st-text-secondary);font-size:11px;line-height:1.7}
-.pathway-points li:before{content:"✓";display:inline-block;margin-right:8px;color:var(--mint);font-weight:800}
+.pathway-points li:before{content:"";display:inline-block;width:7px;height:7px;margin:0 10px 1px 0;border-radius:50%;background:var(--saas-yellow,#FFC928);vertical-align:middle}
 @media(max-width:720px){.why-section{padding-top:78px;padding-bottom:78px}.why-grid{grid-template-columns:1fr}.why-card{padding:19px}.pathway-panel{grid-template-columns:1fr;gap:20px}.pathway-points{grid-template-columns:1fr}.pathway-tab{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){.arrow-icon{transition:none}}
 

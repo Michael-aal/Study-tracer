@@ -1,0 +1,263 @@
+[
+  {
+    "route": "admin-ai.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "admin-dashboard.html",
+    "finalPath": "admin-login.html",
+    "finalSearch": "",
+    "title": "Administrator Sign in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker RESTRICTED ACCESS Manage the platform. Protect the progress. The administrator portal is a separate "
+  },
+  {
+    "route": "admin-login.html",
+    "finalPath": "admin-login.html",
+    "finalSearch": "",
+    "title": "Administrator Sign in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker RESTRICTED ACCESS Manage the platform. Protect the progress. The administrator portal is a separate "
+  },
+  {
+    "route": "admin-preview.html",
+    "finalPath": "admin-preview.html",
+    "finalSearch": "",
+    "title": "Admin Preview · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "DEMO PREVIEW Sample data only · No live student records · Changes are disabled Go to admin login AT Academic Tracker ADM"
+  },
+  {
+    "route": "admin-setup.html",
+    "finalPath": "admin-setup.html",
+    "finalSearch": "",
+    "title": "Admin setup · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": true,
+    "bodyTextSample": "A Academic Tracker Admin AI Admin setup Admin support Profile & settings Website home Academic Tracker Admin setup A A"
+  },
+  {
+    "route": "admin-support.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "ai-learning.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "ai-quiz-setup.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "ai-tutor.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "challenge.html",
+    "finalPath": "login.html",
+    "finalSearch": "?returnTo=challenge.html",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "dashboard.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "educational-video-watch.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "educational-videos.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "english-studio.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "exam-simulator.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "index.html",
+    "finalPath": "index.html",
+    "finalSearch": "",
+    "title": "Academic Tracker — Calm academic tracking & study workspace",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "Academic Tracker Features Preview How it works FAQ Light Dark System Log in Get started YOUR ACADEMIC COMMAND CENTRE M"
+  },
+  {
+    "route": "level-up.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "login.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "memory-mastery.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "notes-summary.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "notes.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "notifications.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "profile.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "quiz.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "register.html",
+    "finalPath": "register.html",
+    "finalSearch": "",
+    "title": "Create account · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker YOUR LEARNING, YOUR JOURNEY Make your effort visible. Choose your academic path. We'll shape your tr"
+  },
+  {
+    "route": "reset-password.html",
+    "finalPath": "reset-password.html",
+    "finalSearch": "",
+    "title": "Password recovery · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker SECURE PASSWORD RECOVERY Recover your account safely. Requests are reviewed and verified by an admin"
+  },
+  {
+    "route": "study-plan.html",
+    "finalPath": "study-plan.html",
+    "finalSearch": "",
+    "title": "Study Planner · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": true,
+    "bodyTextSample": "A Academic Tracker Dashboard Subjects Scores Reports Focus Shield AI Learning AI Tutor Only Quiz English Studio Memory M"
+  },
+  {
+    "route": "support.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  },
+  {
+    "route": "university-dashboard.html",
+    "finalPath": "login.html",
+    "finalSearch": "",
+    "title": "Log in · Academic Tracker",
+    "theme": "dark",
+    "hasGlobalNav": false,
+    "bodyTextSample": "A Academic Tracker WELCOME BACK TO YOUR STUDY SPACE Small steps. Real progress. Your subjects, targets, and results are"
+  }
+]

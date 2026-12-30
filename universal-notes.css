@@ -4,9 +4,9 @@
 .at-notes-launcher svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .at-notes-backdrop{position:fixed;inset:0;z-index:1490;background:rgba(var(--st-bg-rgb), .38);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .18s}
 .at-notes-backdrop.is-open{opacity:1;pointer-events:auto}
-.at-notes-drawer{position:fixed;z-index:1500;top:0;right:0;bottom:0;width:min(440px,100vw);padding:22px;display:flex;flex-direction:column;gap:14px;overflow:auto;background:var(--at-notes-bg,rgba(255,255,255,.84));color:var(--at-notes-text,var(--st-interactive));border-left:1px solid var(--at-notes-border,var(--st-text-secondary));box-shadow:-20px 0 55px rgba(var(--st-bg-rgb), .2);-webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%);transform:translateX(105%);transition:transform .22s ease}
+.at-notes-drawer{position:fixed;z-index:1500;top:0;right:0;bottom:0;width:min(440px,100vw);padding:22px;display:flex;flex-direction:column;gap:14px;overflow:auto;background:var(--st-card);color:var(--st-ink);border-left:1px solid var(--st-border-color);box-shadow:var(--st-shadow-pop);transform:translateX(105%);transition:transform .22s ease}
 .at-notes-drawer.is-open{transform:translateX(0)}
-html[data-theme="dark"] .at-notes-drawer{--at-notes-bg:rgba(var(--st-bg-rgb), .84);--at-notes-text:var(--st-text);--at-notes-muted:var(--st-text-secondary);--at-notes-border:rgba(var(--st-accent-rgb), .32);--at-notes-field:rgba(var(--st-bg-rgb), .88)}
+html[data-theme="dark"] .at-notes-drawer{--at-notes-bg:#333333;--at-notes-text:#FFFFFF;--at-notes-muted:#C4C4C4;--at-notes-border:#494949;--at-notes-field:#242424}
 .at-notes-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .at-notes-head h2{margin:0;font:800 21px/1.2 system-ui,sans-serif;color:var(--at-notes-text)}
 .at-notes-sub{margin:4px 0 0;color:var(--at-notes-muted);font-size:12px}
@@ -26,32 +26,45 @@ html[data-theme="dark"] .at-notes-drawer{--at-notes-bg:rgba(var(--st-bg-rgb), .8
 @media(prefers-reduced-motion:reduce){.at-notes-drawer,.at-notes-backdrop{transition:none}}
 
 
-/* Keep Quick Notes neutral on every page, even when its stylesheet loads late. */
+/* Keep Quick Notes aligned with the official Black / Grey / Yellow / Creamy palette. */
+html[data-theme="light"] button.at-notes-launcher,
+html[data-theme="light"] .at-notes-launcher {
+  color: #FFFFFF !important;
+  background: #101010 !important;
+  background-color: #101010 !important;
+  background-image: none !important;
+  border: 1px solid #101010 !important;
+  box-shadow: var(--st-shadow-card) !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html[data-theme="light"] button.at-notes-launcher svg {
+  stroke: #E9C75A !important;
+}
 html[data-theme="dark"] button.at-notes-launcher,
 html[data-theme="dark"] .at-notes-launcher {
-  color: #25332A !important;
-  background: #DDE3DE !important;
-  background-color: #DDE3DE !important;
+  color: #101010 !important;
+  background: #E9C75A !important;
+  background-color: #E9C75A !important;
   background-image: none !important;
-  border: 1px solid #AAB8AE !important;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .88) !important;
-  -webkit-text-fill-color: #25332A !important;
+  border: 1px solid #E9C75A !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .4) !important;
+  -webkit-text-fill-color: #101010 !important;
 }
 html[data-theme="dark"] button.at-notes-launcher:hover,
 html[data-theme="dark"] button.at-notes-launcher:focus-visible {
-  color: #25332A !important;
-  background: #E9EFEB !important;
-  background-color: #E9EFEB !important;
+  color: #101010 !important;
+  background: #F1D77D !important;
+  background-color: #F1D77D !important;
   background-image: none !important;
-  border-color: #789181 !important;
-  -webkit-text-fill-color: #25332A !important;
+  border-color: #F1D77D !important;
+  -webkit-text-fill-color: #101010 !important;
 }
 html[data-theme="dark"] button.at-notes-launcher:active {
-  background: #C8D4CB !important;
-  background-color: #C8D4CB !important;
+  background: #D8B749 !important;
+  background-color: #D8B749 !important;
 }
-.at-notes-launcher svg {
-  stroke: #496653 !important;
+html[data-theme="dark"] .at-notes-launcher svg {
+  stroke: #101010 !important;
 }
 
 /* Movable Quick Notes launcher: pointer-drag on touch and desktop, keyboard focus remains visible. */

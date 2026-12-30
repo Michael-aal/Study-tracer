@@ -12,4 +12,15 @@
   document.documentElement.dataset.theme = resolved;
   document.documentElement.dataset.themePreference = preference;
   document.documentElement.style.colorScheme = resolved;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = resolved === "dark" ? "#000000" : "#F1EFE8";
+  else {
+    const observeMeta = new MutationObserver(() => {
+      const target = document.querySelector('meta[name="theme-color"]');
+      if (!target) return;
+      target.content = resolved === "dark" ? "#000000" : "#F1EFE8";
+      observeMeta.disconnect();
+    });
+    observeMeta.observe(document.head, { childList: true });
+  }
 })();

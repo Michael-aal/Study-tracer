@@ -113,8 +113,8 @@
             (isAi ? '<label class="challenge-field">Players on each team<select name="teamSize"><option value="2">2 vs 2 · 4 students</option><option value="3">3 vs 3 · 6 students</option><option value="4">4 vs 4 · 8 students</option><option value="5">5 vs 5 · 10 students</option></select></label>' : '') +
           '</div>' +
           '<datalist id="challenge-subject-options">' + subjectOptions.map(item => '<option value="' + escapeHtml(item) + '"></option>').join("") + '</datalist>' +
-          '<div class="challenge-form-note"><span aria-hidden="true">✦</span><span>' + note + '</span></div>' +
-          '<div class="challenge-actions"><button class="challenge-button" type="submit">' + (isQuick ? "Find an opponent" : isFriends ? "Create invitation link" : "Create AI Challenge") + ' <span aria-hidden="true">→</span></button></div>' +
+          '<div class="challenge-form-note"><span data-icon="sparkles" aria-hidden="true"></span><span>' + note + '</span></div>' +
+          '<div class="challenge-actions"><button class="challenge-button" type="submit">' + (isQuick ? "Find an opponent" : isFriends ? "Create invitation link" : "Create AI Challenge") + ' <span data-icon="arrow" aria-hidden="true"></span></button></div>' +
         '</form>' +
       '</section>';
     const form = document.getElementById("challenge-setup-form");

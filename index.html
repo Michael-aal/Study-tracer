@@ -5,16 +5,18 @@
   <meta charset="utf-8">
   <script src="theme-init.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090B09">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="Academic Tracker is a calm, dark-mode academic workspace to organize subjects, track scores and GPA/CGPA, plan study sessions, and revise with focused AI tools.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="landing-study-tracer.css">
 
-  <title>Academic Tracker â€” Calm academic tracking &amp; study workspace</title>
+  <title>Academic Tracker — Calm academic tracking &amp; study workspace</title>
   <link rel="stylesheet" href="landing-professional.css">
 
   <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="saas-theme.css" data-saas-theme>
+  <script src="icon-system.js" defer></script>
     <script src="global-theme.js" data-global-theme defer></script>
 </head>
 <body class="st-landing">
@@ -36,7 +38,7 @@
         <a class="st-btn st-btn-secondary st-btn-sm" href="login.html">Log in</a>
         <a class="st-btn st-btn-primary st-btn-sm" href="register.html">Get started</a>
         <button class="st-menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span data-icon="menu" aria-hidden="true"></span>
         </button>
       </div>
     </div>
@@ -46,7 +48,7 @@
     <section class="st-hero st-hero-image-led">
       <div class="st-container">
         <div class="st-hero-stage reveal visible">
-          <img class="st-hero-image" src="assets/hero-study-tracer.jpg" alt="A calm, violet-lit study workspace with a laptop, notebook and desk accessories" width="1280" height="720" fetchpriority="high">
+          <img class="st-hero-image" src="assets/hero-student-study.webp" alt="A student studying at a desk by a window, focused on writing in an open book" width="1440" height="1000" fetchpriority="high">
           <div class="st-hero-shade" aria-hidden="true"></div>
           <div class="st-hero-copy">
             <p class="st-eyebrow"><span class="st-eyebrow-dot" aria-hidden="true"></span> Your academic command centre</p>
@@ -57,7 +59,7 @@
             <div class="st-hero-actions">
               <a class="st-btn st-btn-primary" href="register.html">
                 Start tracking
-                <svg class="st-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <span class="st-arrow" data-icon="arrow" aria-hidden="true"></span>
               </a>
               <a class="st-btn st-btn-glass" href="login.html">Log in</a>
             </div>
@@ -98,7 +100,7 @@
           </span>
           <div>
             <strong>Quiet &amp; focused</strong>
-            <span>No social feed distractions â€” designed solely for your progress.</span>
+            <span>No social feed distractions — designed solely for your progress.</span>
           </div>
         </div>
       </div>
@@ -199,7 +201,7 @@
             Configure your own tests, continuous assessments, and exams. Compare recorded scores against your targets and immediately see which subjects need attention next.
           </p>
           <figure class="st-media-frame" style="margin:0">
-            <img src="assets/tracking-progress.jpg" alt="Abstract layered dark glass planes illuminated by an ascending violet light beam" width="1280" height="720" loading="lazy">
+            <img src="assets/tracking-progress.jpg" alt="Layered monochrome architectural glass planes illustrating structured academic progress" width="1280" height="720" style="filter:grayscale(1) contrast(1.06)">
           </figure>
         </div>
 
@@ -210,18 +212,18 @@
           </div>
           <div class="st-preview-body">
             <div class="st-preview-row">
-              <div><strong>Mathematics</strong><br><small>Sample layout Â· Target 80%</small></div>
+              <div><strong>Mathematics</strong><br><small>Sample layout · Target 80%</small></div>
               <strong>CA1 + CA2 + Exam</strong>
               <div class="st-preview-track"><i style="width:76%"></i></div>
             </div>
             <div class="st-preview-row">
-              <div><strong>English Language</strong><br><small>Sample layout Â· Target 75%</small></div>
+              <div><strong>English Language</strong><br><small>Sample layout · Target 75%</small></div>
               <strong>Recorded</strong>
               <div class="st-preview-track"><i style="width:84%"></i></div>
             </div>
             <div class="st-preview-row">
-              <div><strong>Physics</strong><br><small>Sample layout Â· 1 mark pending</small></div>
-              <strong style="color:var(--st-accent-soft)">Pending</strong>
+              <div><strong>Physics</strong><br><small>Sample layout · 1 mark pending</small></div>
+              <strong style="color:var(--st-accent-text)">Pending</strong>
               <div class="st-preview-track"><i style="width:52%"></i></div>
             </div>
             <p class="st-preview-disclaimer">Conceptual layout showing how Academic Tracker separates recorded marks, targets, and pending assessments. Sign in to view your own live academic records.</p>
@@ -233,7 +235,7 @@
     <section class="st-section" id="pathways">
       <div class="st-container st-split">
         <figure class="st-media-frame reveal" style="margin:0">
-          <img src="assets/focused-study.jpg" alt="Quiet architectural study desk with open notebook and desk lamp casting soft violet twilight glow" width="1280" height="720" loading="lazy">
+          <img src="assets/focused-study.jpg" alt="Quiet architectural study desk with open notebook and desk lamp" width="1280" height="720" style="filter:grayscale(1) contrast(1.06)">
           <figcaption class="st-media-caption">
             <strong>Calm evening workflow</strong>
             <span>Secondary &amp; University tracks</span>
@@ -346,7 +348,7 @@
         <a href="login.html">Log in</a>
         <a href="register.html">Register</a>
       </div>
-      <p class="st-footer-note">Â© <span id="footer-year"></span> Academic Tracker. Personal academic productivity workspace.</p>
+      <p class="st-footer-note">© <span id="footer-year"></span> Academic Tracker. Personal academic productivity workspace.</p>
     </div>
   </footer>
 

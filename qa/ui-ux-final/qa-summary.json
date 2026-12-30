@@ -1,0 +1,265 @@
+{
+  "mode": "ui-ux-final",
+  "totalRoutesDiscovered": 29,
+  "accessibleRoutesCount": 8,
+  "accessibleRoutes": [
+    "admin-login.html",
+    "admin-preview.html",
+    "admin-setup.html",
+    "index.html",
+    "login.html",
+    "register.html",
+    "reset-password.html",
+    "study-plan.html"
+  ],
+  "blockedRoutesCount": 21,
+  "blockedRoutes": [
+    {
+      "route": "admin-ai.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "admin-dashboard.html",
+      "redirectedTo": "admin-login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "admin-support.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "ai-learning.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "ai-quiz-setup.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "ai-tutor.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "challenge.html",
+      "redirectedTo": "login.html?returnTo=challenge.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "dashboard.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "educational-video-watch.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "educational-videos.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "english-studio.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "exam-simulator.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "level-up.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "memory-mastery.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "notes-summary.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "notes.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "notifications.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "profile.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "quiz.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "support.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "university-dashboard.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    }
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "viewports": [
+    320,
+    360,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "totalChecks": 160,
+  "screenshotsCaptured": 48,
+  "failuresCount": 0,
+  "failures": [],
+  "network404s": [
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:52196/api/auth/admin/bootstrap-status"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": [],
+  "persistenceCheck": {
+    "afterDark": {
+      "theme": "dark",
+      "pref": "dark",
+      "bg": "rgb(0, 0, 0)"
+    },
+    "afterLight": {
+      "theme": "light",
+      "pref": "light",
+      "bg": "rgb(241, 239, 232)"
+    },
+    "passed": true
+  }
+}

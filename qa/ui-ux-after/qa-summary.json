@@ -1,0 +1,41 @@
+{
+  "routesInspected": 8,
+  "routeList": [
+    "index.html",
+    "admin-preview.html",
+    "admin-setup.html",
+    "admin-login.html",
+    "login.html",
+    "register.html",
+    "reset-password.html",
+    "study-plan.html"
+  ],
+  "protectedRoutesNotVisuallyTested": 21,
+  "reason": "No authenticated session was provided; protected pages redirect to the login route.",
+  "themes": 2,
+  "viewports": [
+    320,
+    360,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "checks": 160,
+  "expectedChecks": 160,
+  "failures": [
+    "index.html light 768px: horizontal overflow 792px",
+    "index.html dark 768px: horizontal overflow 792px",
+    "admin-setup.html light 768px: horizontal overflow 784px",
+    "admin-setup.html dark 768px: horizontal overflow 784px"
+  ],
+  "browserErrors": [
+    "register.html: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "screenshots": 32,
+  "screenshotDirectory": "qa/ui-ux-after"
+}

@@ -176,7 +176,12 @@
       const label = el("span", "quiz-answer-text");
       markdown(label, option.text);
       button.append(letter, label);
-      if (isSelected) button.append(el("span", "quiz-option-check", "✓"));
+      if (isSelected) {
+        const check = el("span", "quiz-option-check");
+        check.dataset.icon = "check";
+        check.setAttribute("aria-hidden", "true");
+        button.append(check);
+      }
       button.addEventListener("click", () => {
         if (answered || busy) return;
         selected[question.id] = option.id;

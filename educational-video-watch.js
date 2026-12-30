@@ -14,7 +14,7 @@ const video={
 };
 const query=[params.get("subject"),params.get("query"),params.get("level")].filter(Boolean).join(" ").trim()||video.title;
 let saved=false;
-function setStatus(message,isError=false){$("watch-status").textContent=message;$("watch-status").style.color=isError?"#ffaaa5":"var(--st-text-muted)";}
+function setStatus(message,isError=false){$("watch-status").textContent=message;$("watch-status").style.color=isError?"var(--st-error)":"var(--st-muted)";}
 async function dataRequest(path,options={}){
  const response=await fetch(API_BASE+path,{...options,headers:{"Content-Type":"application/json",Authorization:"Bearer "+token,...(options.headers||{})}});
  const data=await response.json().catch(()=>({}));
@@ -66,7 +66,7 @@ async function checkSaved(){
  }catch(error){setStatus("Video is ready. Library status could not be checked.",true);}
 }
 function updateSaveButton(){
- $("watch-save").textContent=saved?"✓ Saved to library":"＋ Save to library";
+ $("watch-save").innerHTML=saved?'<span data-icon="check" aria-hidden="true"></span> Saved to library':'<span data-icon="add" aria-hidden="true"></span> Save to library';
  $("watch-save").classList.toggle("is-saved",saved);
  $("watch-save").setAttribute("aria-pressed",saved?"true":"false");
 }

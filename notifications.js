@@ -13,7 +13,7 @@
   const account = (() => { try { return JSON.parse(localStorage.getItem("academic-tracker-user") || "{}"); } catch { return {}; } })();
   const track = String(account.educationTrack || "").toUpperCase();
   const dashboardPath = ["HIGHER", "UNIVERSITY"].includes(track) ? "university-dashboard.html" : "dashboard.html";
-  const icons = { ACADEMIC:"▤", ANNOUNCEMENT:"●", UPDATE:"↗", MAINTENANCE:"⚙" };
+  const icons = { ACADEMIC:"book", ANNOUNCEMENT:"messages", UPDATE:"arrow", MAINTENANCE:"settings" };
   let notifications = [];
 
   const contextReturn = $("notification-context-return");
@@ -52,10 +52,10 @@
       const unreadClass = item.readAt ? "" : " is-unread";
       return '<article class="notification-item' + unreadClass + '" data-id="' + esc(item.id) + '">' +
         '<a class="notification-item-main" data-open-notification="' + esc(item.id) + '" href="' + esc(dashboardPath) + '">' +
-          '<div class="notification-item-icon" aria-hidden="true">' + esc(icons[item.category] || "●") + '</div>' +
+          '<div class="notification-item-icon" data-icon="' + (icons[item.category] || "info") + '" aria-hidden="true"></div>' +
           '<div class="notification-item-copy"><h3>' + esc(item.title) + '</h3><p>' + esc(item.body) + '</p><time datetime="' + esc(item.createdAt) + '">' + esc(formatDate(item.createdAt)) + '</time></div>' +
         '</a>' +
-        '<div class="notification-item-actions">' + (item.readAt ? '<span aria-label="Read notification" title="Read">✓</span>' : '<span class="notification-unread-dot" aria-label="Unread"></span><button class="notification-read-button" type="button" data-mark-read="' + esc(item.id) + '">Mark read</button>') + '</div>' +
+        '<div class="notification-item-actions">' + (item.readAt ? '<span data-icon="check" aria-label="Read notification" title="Read"></span>' : '<span class="notification-unread-dot" aria-label="Unread"></span><button class="notification-read-button" type="button" data-mark-read="' + esc(item.id) + '">Mark read</button>') + '</div>' +
         '</article>';
     }).join("");
     list.setAttribute("aria-busy","false");

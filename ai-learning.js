@@ -10,7 +10,7 @@
   let ATTEMPT_KEY = "academic-tracker-active-quiz:" + ACCOUNT_KEY + ":" + QUIZ_MODE;
   const state = { action: "tutor", answer: "", conversation: [], conversationId: null, quiz: null, attemptId: null, index: 0, selected: {}, answered: {}, submitted: false, result: null };
   const taskCopy = {
-    tutor: { title: "Talk to your AI tutor", description: "Ask questions, paste your class notes, and keep asking until it makes sense.", label: "What should we learn together?", placeholder: "Ask a question, paste your notes, or ask me to explain something more simply…", button: "Ask tutor", result: "Your tutoring conversation" },
+    tutor: { title: "Talk to your AI tutor", description: "Ask questions, paste your class notes, and keep asking until it makes sense.", label: "What should we learn together?", placeholder: "Ask anything…", button: "Ask tutor", result: "Your tutoring conversation" },
     quiz: { title: "Build a quiz", description: "Create practice questions from a topic or your own notes.", label: "Paste your notes or describe the topic", placeholder: "Paste your notes here, or describe the topic you want to practise…", button: "Generate quiz", result: "Your quiz" },
     summarize: { title: "Summarize my notes", description: "Make revision easier by finding the key ideas.", label: "Paste the notes you want to revise", placeholder: "Paste your lesson notes here…", button: "Summarize my notes", result: "Revision summary" },
     "study-plan": { title: "Plan my study week", description: "Break a topic into small, manageable study sessions.", label: "What do you need to study?", placeholder: "Tell me the subjects, topics, and any test date you want to prepare for…", button: "Create my study plan", result: "Your 7-day study plan" }
@@ -135,6 +135,12 @@
     if (text !== undefined) node.textContent = text;
     return node;
   }
+  function iconSlot(name) {
+    const slot = el("span");
+    slot.dataset.icon = name;
+    slot.setAttribute("aria-hidden", "true");
+    return slot;
+  }
   function setAction(action) {
     if (state.action !== action) state.conversation = [];
     state.action = action;
@@ -143,7 +149,7 @@
     $("task-title").textContent = action === "quiz" ? "Set up your quiz" : copy.title;
     $("task-description").textContent = action === "quiz" ? "Create practice questions from a subject, topic or your own notes." : copy.description;
     $("content-label").textContent = copy.label;
-    $("content").placeholder = copy.placeholder;
+    $("content").placeholder = document.body.classList.contains("ai-tutor-page") && action === "tutor" ? "Ask anything…" : copy.placeholder;
     $("submit-label").textContent = copy.button;
     $("result-title").textContent = action === "quiz" ? "Your quiz" : copy.result;
     const quizOptions = $("quiz-options");
@@ -175,7 +181,8 @@
       if (message.role === "tutor" && index === state.conversation.length - 1) {
         const query = [subject, videoQuery].filter(Boolean).join(" ").slice(0, 180);
         if (query) {
-          const link = el("a", "tutor-video-link", "▶ Watch a related educational video");
+          const link = el("a", "tutor-video-link");
+          link.append(iconSlot("play"), document.createTextNode(" Watch a related educational video"));
           link.href = "educational-videos.html?search=" + encodeURIComponent(query) + (subject ? "&subject=" + encodeURIComponent(subject) : "");
           card.append(link);
         }
@@ -216,9 +223,11 @@
     const card = el("article", "question-card");
     card.setAttribute("aria-live", "polite");
     const actions = el("div", "quiz-navigation");
-    const previous = el("button", "quiz-nav-button", "← Previous");
+    const previous = el("button", "quiz-nav-button");
+    previous.append(iconSlot("arrow-left"), document.createTextNode(" Previous"));
     previous.type = "button";
-    const next = el("button", "quiz-nav-button", "Next →");
+    const next = el("button", "quiz-nav-button");
+    next.append(document.createTextNode("Next "), iconSlot("arrow"));
     next.type = "button";
     const submitAnswer = el("button", "quiz-submit", "Submit answer");
     submitAnswer.type = "button";

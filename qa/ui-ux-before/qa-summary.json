@@ -1,0 +1,203 @@
+{
+  "mode": "ui-ux-before",
+  "totalRoutesDiscovered": 29,
+  "accessibleRoutesCount": 8,
+  "accessibleRoutes": [
+    "admin-login.html",
+    "admin-preview.html",
+    "admin-setup.html",
+    "index.html",
+    "login.html",
+    "register.html",
+    "reset-password.html",
+    "study-plan.html"
+  ],
+  "blockedRoutesCount": 21,
+  "blockedRoutes": [
+    {
+      "route": "admin-ai.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "admin-dashboard.html",
+      "redirectedTo": "admin-login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "admin-support.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "ai-learning.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "ai-quiz-setup.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "ai-tutor.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "challenge.html",
+      "redirectedTo": "login.html?returnTo=challenge.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "dashboard.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "educational-video-watch.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "educational-videos.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "english-studio.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "exam-simulator.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "level-up.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "memory-mastery.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "notes-summary.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "notes.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "notifications.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "profile.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "quiz.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "support.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    },
+    {
+      "route": "university-dashboard.html",
+      "redirectedTo": "login.html",
+      "reason": "Requires authenticated session or redirects automatically."
+    }
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "viewports": [
+    360,
+    768,
+    1280
+  ],
+  "totalChecks": 48,
+  "screenshotsCaptured": 32,
+  "failuresCount": 26,
+  "failures": [
+    "admin-login.html light 360px: low text contrast samples [{\"tag\":\"BUTTON\",\"text\":\"Show\",\"ratio\":1.64,\"fg\":\"rgb(233, 199, 90)\",\"bg\":\"rgb(255, 255, 255)\",\"size\":13}]",
+    "admin-login.html light 1280px: low text contrast samples [{\"tag\":\"BUTTON\",\"text\":\"Show\",\"ratio\":1.64,\"fg\":\"rgb(233, 199, 90)\",\"bg\":\"rgb(255, 255, 255)\",\"size\":13}]",
+    "admin-preview.html light 360px: low text contrast samples [{\"tag\":\"SPAN\",\"text\":\"Admin Preview\",\"ratio\":1.17,\"fg\":\"rgb(245, 237, 207)\",\"bg\":\"rgb(255, 255, 255)\",\"size\":10}]",
+    "admin-preview.html light 1280px: low text contrast samples [{\"tag\":\"SPAN\",\"text\":\"Admin Preview\",\"ratio\":1.17,\"fg\":\"rgb(245, 237, 207)\",\"bg\":\"rgb(255, 255, 255)\",\"size\":10},{\"tag\":\"SPAN\",\"text\":\"DEMO MODE\",\"ratio\":1.17,\"fg\":\"rgb(245, 237, 207)\",\"bg\":\"rgb(255, 255, 255)\",\"size\":11}]",
+    "admin-setup.html light 768px: overflow 784px > 768px",
+    "admin-setup.html dark 768px: overflow 784px > 768px",
+    "index.html light 360px: broken images assets/tracking-progress.jpg,assets/focused-study.jpg",
+    "index.html light 360px: low text contrast samples [{\"tag\":\"STRONG\",\"text\":\"Pending\",\"ratio\":1.17,\"fg\":\"rgb(245, 237, 207)\",\"bg\":\"rgb(255, 255, 255)\",\"size\":10}]",
+    "index.html light 768px: overflow 792px > 768px",
+    "index.html light 768px: broken images assets/tracking-progress.jpg,assets/focused-study.jpg",
+    "index.html light 1280px: broken images assets/tracking-progress.jpg,assets/focused-study.jpg",
+    "index.html light 1280px: low text contrast samples [{\"tag\":\"STRONG\",\"text\":\"Pending\",\"ratio\":1.17,\"fg\":\"rgb(245, 237, 207)\",\"bg\":\"rgb(255, 255, 255)\",\"size\":12}]",
+    "index.html dark 360px: broken images assets/tracking-progress.jpg,assets/focused-study.jpg",
+    "index.html dark 768px: overflow 792px > 768px",
+    "index.html dark 768px: broken images assets/tracking-progress.jpg,assets/focused-study.jpg",
+    "index.html dark 1280px: broken images assets/tracking-progress.jpg,assets/focused-study.jpg",
+    "study-plan.html light 360px: stretched theme select (360px)",
+    "study-plan.html light 360px: low text contrast samples [{\"tag\":\"BUTTON\",\"text\":\"Upcoming\",\"ratio\":4.01,\"fg\":\"rgb(95, 93, 87)\",\"bg\":\"rgb(233, 199, 90)\",\"size\":11}]",
+    "study-plan.html light 768px: stretched theme select (753px)",
+    "study-plan.html light 1280px: stretched theme select (1265px)",
+    "study-plan.html light 1280px: low text contrast samples [{\"tag\":\"BUTTON\",\"text\":\"Upcoming\",\"ratio\":4.01,\"fg\":\"rgb(95, 93, 87)\",\"bg\":\"rgb(233, 199, 90)\",\"size\":11}]",
+    "study-plan.html dark 360px: stretched theme select (360px)",
+    "study-plan.html dark 360px: low text contrast samples [{\"tag\":\"BUTTON\",\"text\":\"Upcoming\",\"ratio\":1.06,\"fg\":\"rgb(196, 196, 196)\",\"bg\":\"rgb(233, 199, 90)\",\"size\":11}]",
+    "study-plan.html dark 768px: stretched theme select (753px)",
+    "study-plan.html dark 1280px: stretched theme select (1265px)",
+    "study-plan.html dark 1280px: low text contrast samples [{\"tag\":\"BUTTON\",\"text\":\"Upcoming\",\"ratio\":1.06,\"fg\":\"rgb(196, 196, 196)\",\"bg\":\"rgb(233, 199, 90)\",\"size\":11}]"
+  ],
+  "network404s": [
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:51762/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:51762/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:51762/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:51762/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:51762/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:51762/api/auth/admin/bootstrap-status"
+    },
+    {
+      "route": "register.html",
+      "status": 404,
+      "url": "http://127.0.0.1:51762/api/auth/admin/bootstrap-status"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": [],
+  "persistenceCheck": null
+}
