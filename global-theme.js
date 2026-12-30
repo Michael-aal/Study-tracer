@@ -1,82 +1,98 @@
-/* Academic Tracker — dark-mode-only theme & PWA bootstrap. */
+/* Shared theme preference control and PWA bootstrap. */
 (() => {
   "use strict";
+  const THEME_KEY = "study-tracer-theme";
   const root = document.documentElement;
-  root.dataset.theme = "dark";
-  root.style.colorScheme = "dark";
+  const validThemes = new Set(["light", "dark", "system"]);
 
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (themeColor) {
-    themeColor.setAttribute("content", "#080808");
-  } else {
-    const meta = document.createElement("meta");
-    meta.name = "theme-color";
-    meta.content = "#080808";
-    document.head.appendChild(meta);
-  }
-
-  // Ensure the centralized Academic Tracker dark design layers load on every page.
-  const ensureStylesheet = (href, attr, value = "true") => {
-    if (!document.querySelector(`link[${attr}]`) && !document.querySelector(`link[href="${href}"]`)) {
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = href;
-      link.setAttribute(attr, value);
-      document.head.appendChild(link);
+  const getPreference = () => {
+    try {
+      const value = localStorage.getItem(THEME_KEY);
+      return validThemes.has(value) ? value : "system";
+    } catch (_) {
+      return "system";
     }
   };
-  ensureStylesheet("dark-mode-guard.css", "data-dark-mode-guard");
-  ensureStylesheet("vibrant-refresh.css", "data-vibrant-refresh");
-  ensureStylesheet("theme-page-overrides.css", "data-page-theme-overrides");
-  ensureStylesheet("study-track-dark-overhaul.css", "data-study-track-dark-overhaul");
-  ensureStylesheet("futuristic-theme.css", "data-futuristic-theme");
-  // Load last so every route uses the same black/yellow/grey contrast and hierarchy.
-  ensureStylesheet("visual-hierarchy-contrast.css", "data-visual-hierarchy-contrast");
+  const applyTheme = preference => {
+    const resolved = preference === "system"
+      ? (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      : preference;
+    root.dataset.theme = resolved;
+    root.dataset.themePreference = preference;
+    root.style.colorScheme = resolved;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = resolved === "dark" ? "#080808" : "#F8F8F5";
+    const control = document.querySelector(".st-theme-control");
+    if (control) {
+      const readable = preference[0].toUpperCase() + preference.slice(1);
+      control.textContent = `Theme: ${readable}`;
+      control.setAttribute("aria-label", `Color theme: ${readable}. Activate to switch theme.`);
+      control.title = `Color theme: ${readable}`;
+    }
+  };
 
-  // Remove any stale theme toggle buttons from cached markup.
-  const removeStaleToggles = () => {
-    document.querySelectorAll("#at-theme-toggle, .at-theme-toggle").forEach(el => el.remove());
+  let preference = getPreference();
+  applyTheme(preference);
+
+  const installThemeControl = () => {
+    if (!document.body || document.querySelector(".st-theme-control")) return;
+    const control = document.createElement("button");
+    control.type = "button";
+    control.className = "st-theme-control";
+    control.addEventListener("click", () => {
+      const order = ["light", "dark", "system"];
+      preference = order[(order.indexOf(preference) + 1) % order.length];
+      try { localStorage.setItem(THEME_KEY, preference); } catch (_) {}
+      applyTheme(preference);
+    });
+    document.body.append(control);
+    applyTheme(preference);
   };
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", removeStaleToggles, { once: true });
+    document.addEventListener("DOMContentLoaded", installThemeControl, { once: true });
   } else {
-    removeStaleToggles();
+    installThemeControl();
   }
 
-  // Keep persisted preference aligned with dark-only mode without throwing if storage is blocked.
-  try { localStorage.setItem("academic-tracker-theme", "dark"); } catch (_) {}
+  const systemTheme = window.matchMedia?.("(prefers-color-scheme: dark)");
+  systemTheme?.addEventListener?.("change", () => {
+    if (preference === "system") applyTheme(preference);
+  });
+  window.addEventListener("storage", event => {
+    if (event.key !== THEME_KEY) return;
+    preference = validThemes.has(event.newValue) ? event.newValue : "system";
+    applyTheme(preference);
+  });
 
-  // Capture the browser install event early, before the install UI script loads.
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
     window.__AT_DEFERRED_INSTALL_PROMPT = event;
   });
 
-  // Ensure web manifest and PWA install prompt are available on every page.
   if (!document.querySelector('link[rel="manifest"]')) {
     const manifestLink = document.createElement("link");
     manifestLink.rel = "manifest";
     manifestLink.href = "./manifest.webmanifest";
-    document.head.appendChild(manifestLink);
+    document.head.append(manifestLink);
   }
   if (!document.querySelector('link[rel="icon"]')) {
     const iconLink = document.createElement("link");
     iconLink.rel = "icon";
     iconLink.type = "image/svg+xml";
     iconLink.href = "./assets/icon.svg";
-    document.head.appendChild(iconLink);
+    document.head.append(iconLink);
   }
-  if (!document.querySelector('link[data-pwa-install-styles]')) {
+  if (!document.querySelector("link[data-pwa-install-styles]")) {
     const installStyles = document.createElement("link");
     installStyles.rel = "stylesheet";
     installStyles.href = "./pwa-install.css";
     installStyles.dataset.pwaInstallStyles = "true";
-    document.head.appendChild(installStyles);
+    document.head.append(installStyles);
   }
-  if (!document.querySelector('script[data-pwa-install]')) {
+  if (!document.querySelector("script[data-pwa-install]")) {
     const installScript = document.createElement("script");
     installScript.src = "./pwa-install.js";
     installScript.dataset.pwaInstall = "true";
-    document.head.appendChild(installScript);
+    document.head.append(installScript);
   }
 })();

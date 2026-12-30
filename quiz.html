@@ -1,24 +1,23 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+
   <meta charset="utf-8">
-  <script>document.documentElement.dataset.theme="dark";</script>
+  <script src="theme-init.js"></script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090B09">
   <meta name="description" content="Take your Only Quiz practice session in Academic Tracker.">
-  <link rel="stylesheet" href="site-design-system.css">
   <link rel="stylesheet" href="ai-learning.css">
-  <link rel="stylesheet" href="premium-theme.css">
   <link rel="stylesheet" href="quiz-page.css">
 
   <script src="icon-system.js" defer></script>
-  <title>Only Quiz Session · Academic Tracker</title>
+  <title>Only Quiz Session Â· Academic Tracker</title>
   <link rel="stylesheet" href="global-navigation.css">
-  <script src="global-theme.js" defer></script data-global-theme>
-  <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
-  <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
   <link rel="stylesheet" href="tool-video-background.css">
-  <link rel="stylesheet" href="academic-ui-refinement.css">
+
+  <link rel="stylesheet" href="tokens.css">
+    <script src="global-theme.js" data-global-theme defer></script>
 </head>
 <body data-tool-video="quiz" class="quiz-page-body">
   <div class="quiz-page-shell">
@@ -33,7 +32,7 @@
       <section id="quiz-loading" class="quiz-loading-card" aria-live="polite">
         <div class="quiz-loading-spinner" aria-hidden="true"></div>
         <h1>Preparing your quiz</h1>
-        <p>Loading your saved questions and progress…</p>
+        <p>Loading your saved questions and progressâ€¦</p>
       </section>
       <section id="quiz-error" class="quiz-loading-card quiz-error-card" hidden>
         <h1>We couldn't open this quiz</h1>
@@ -53,19 +52,19 @@
         </div>
         <article class="quiz-question-card" aria-live="polite">
           <div class="quiz-question-meta"><span id="question-number">QUESTION 1</span><span id="question-status" class="question-status">Not answered</span><span id="quiz-timer" class="quiz-timer-chip" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span id="quiz-timer-text">15s</span></span></div>
-          <h2 id="question-text">Loading question…</h2>
+          <h2 id="question-text">Loading questionâ€¦</h2>
           <p class="quiz-select-prompt">Select one answer</p>
           <div id="quiz-answer-options" class="quiz-answer-options"></div>
           <div id="quiz-hint-wrap" class="quiz-hint-wrap" hidden><button id="quiz-hint-button" class="quiz-hint-button" type="button">Show hint</button><p id="quiz-hint-text" hidden></p></div>
         </article>
         <div class="quiz-page-navigation">
-          <button id="quiz-previous" class="quiz-nav-button" type="button">← Previous</button>
+          <button id="quiz-previous" class="quiz-nav-button" type="button">â† Previous</button>
           <span id="quiz-navigation-count">1 / 5</span>
-          <button id="quiz-next" class="quiz-next-button" type="button">Next question →</button>
+          <button id="quiz-next" class="quiz-next-button" type="button">Next question â†’</button>
         </div>
         <div class="quiz-finish-panel">
           <div><strong>Ready to see your score?</strong><p>You can move between questions before you submit.</p></div>
-          <button id="quiz-finish" class="quiz-finish-button" type="button">Submit quiz <span aria-hidden="true">→</span></button>
+          <button id="quiz-finish" class="quiz-finish-button" type="button">Submit quiz <span aria-hidden="true">â†’</span></button>
         </div>
         <p id="quiz-notice" class="quiz-notice" role="status" aria-live="polite"></p>
         <section id="quiz-results" class="quiz-results" hidden aria-live="polite"></section>

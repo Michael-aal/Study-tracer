@@ -1,9 +1,6 @@
 /* Shared navigation for all Academic Tracker app routes. */
 (() => {
   "use strict";
-  // Enforce dark mode exclusively across all Academic Tracker routes.
-  document.documentElement.dataset.theme = "dark";
-  document.documentElement.style.colorScheme = "dark";
   if (document.body.classList.contains("at-has-global-navigation")) return;
   const initialFile = location.pathname.split("/").pop() || "dashboard.html";
   if (["index.html","login.html","register.html","admin-login.html","reset-password.html"].includes(initialFile)) return;

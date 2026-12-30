@@ -1,21 +1,20 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+
   <meta charset="utf-8">
+  <script src="theme-init.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090B09">
   <meta name="description" content="Challenge classmates and compete with friends using AI-powered academic questions.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="visual-refresh.css">
-  <link rel="stylesheet" href="site-design-system.css">
-  <link rel="stylesheet" href="premium-theme.css">
   <link rel="stylesheet" href="global-navigation.css">
-  <link rel="stylesheet" href="dark-mode-guard.css">
-  <link rel="stylesheet" href="theme-page-overrides.css">
-  <link rel="stylesheet" href="academic-ui-refinement.css">
   <link rel="stylesheet" href="challenge.css">
-  <script src="global-theme.js" data-global-theme defer></script>
-  <title>Challenge · Study Tracer</title>
+
+  <title>Challenge Â· Study Tracer</title>
+
+  <link rel="stylesheet" href="tokens.css">
+    <script src="global-theme.js" data-global-theme defer></script>
 </head>
 <body>
   <main class="challenge-page" data-challenge-app>
@@ -35,21 +34,21 @@
 
       <nav class="challenge-mode-tabs" aria-label="Challenge types">
         <button type="button" class="challenge-mode-tab is-active" data-mode="quick">
-          <span class="challenge-mode-icon" aria-hidden="true">↗</span>
+          <span class="challenge-mode-icon" aria-hidden="true">â†—</span>
           <span><strong>Quick Match</strong><small>Find an opponent</small></span>
         </button>
         <button type="button" class="challenge-mode-tab" data-mode="friends">
-          <span class="challenge-mode-icon" aria-hidden="true">◇</span>
+          <span class="challenge-mode-icon" aria-hidden="true">â—‡</span>
           <span><strong>Friends</strong><small>Invite one person</small></span>
         </button>
         <button type="button" class="challenge-mode-tab" data-mode="ai">
-          <span class="challenge-mode-icon" aria-hidden="true">✦</span>
+          <span class="challenge-mode-icon" aria-hidden="true">âœ¦</span>
           <span><strong>AI Challenge</strong><small>Team competition</small></span>
         </button>
       </nav>
 
       <section class="challenge-content" id="challenge-content" aria-live="polite">
-        <div class="challenge-loading"><span class="challenge-spinner"></span><span>Loading Challenge…</span></div>
+        <div class="challenge-loading"><span class="challenge-spinner"></span><span>Loading Challengeâ€¦</span></div>
       </section>
       <div class="challenge-toast" id="challenge-toast" role="status" aria-live="polite" hidden></div>
     </div>
