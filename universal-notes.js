@@ -86,7 +86,9 @@ launcher.addEventListener("keydown",event=>{
  else return;
  event.preventDefault();setLauncherPosition(x,y,true);
 });
-window.addEventListener("resize",()=>{const p=launcherPosition();setLauncherPosition(p.x,p.y,true);});
+window.addEventListener("resize",()=>{
+ try{const saved=JSON.parse(localStorage.getItem(positionKey)||"null");if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y))setLauncherPosition(saved.x,saved.y,false);}catch(_){}
+});
 requestAnimationFrame(restoreLauncherPosition);
 launcher.addEventListener("click",()=>{if(!suppressLauncherClick)open();});
 close.addEventListener("click",shut);backdrop.addEventListener("click",shut);fresh.addEventListener("click",reset);save.addEventListener("click",saveNote);

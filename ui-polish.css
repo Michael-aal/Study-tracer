@@ -26,7 +26,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .app-shell { min-height: 100svh; }
 .sidebar {
   background: rgba(var(--st-bg-rgb), .88);
-  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
 }
 .brand { letter-spacing: -.35px; }
 .brand-mark { box-shadow: 0 5px 18px rgba(var(--st-accent-rgb), .16); }

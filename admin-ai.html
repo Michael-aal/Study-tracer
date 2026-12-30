@@ -5,10 +5,10 @@
   <meta charset="utf-8">
   <script src="theme-init.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090B09"><link rel="stylesheet" href="ai-learning.css">
-  <title>AI Service Status Â· Academic Tracker</title>
+  <meta name="theme-color" content="#F1EFE8"><link rel="stylesheet" href="ai-learning.css">
+  <title>AI Service Status · Academic Tracker</title>
   <style>
-    .admin-wrap{max-width:850px;margin:54px auto;padding:0 22px}.admin-card{background:#151A15;border:1px solid rgba(41, 49, 41,.15);border-radius:18px;padding:26px}.admin-card h1{font-size:32px;letter-spacing:-.04em;margin:8px 0}.admin-card>p{color:#9CA39C}.status-row{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid rgba(41, 49, 41,.15)}.status-row:last-of-type{border:0}.status-row span{color:#9CA39C}.status-value{font-weight:750}.status-value.good{color:#FACC15}.status-value.bad{color:#ffaaa5}.setup-note{background:#1D241D;border:1px solid rgba(41, 49, 41,.15);border-radius:12px;padding:16px;margin-top:24px;color:#D4D4D4;font-size:13px;white-space:pre-wrap}.admin-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.admin-actions a,.admin-actions button{padding:10px 13px;border-radius:10px;border:1px solid rgba(41, 49, 41,.2);background:#1D241D;color:#FFFFFF;cursor:pointer}.admin-error{color:#ffaaa5}.usage-card{margin-top:18px;background:#151A15;border:1px solid rgba(41, 49, 41,.15);border-radius:18px;padding:22px}.usage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.usage-list{display:grid;gap:10px;margin-top:16px}.usage-item{padding:14px;border:1px solid rgba(41, 49, 41,.15);border-radius:12px;background:#090B09}.usage-item strong{display:block;color:#FFFFFF;overflow-wrap:anywhere}.usage-meta{margin-top:6px;color:#9CA39C;font-size:12px;line-height:1.6}.usage-empty{color:#9CA39C;font-size:13px}.usage-refresh{padding:9px 12px;border-radius:9px;border:1px solid rgba(41, 49, 41,.2);background:#1D241D;color:#FFFFFF;cursor:pointer}
+    .admin-wrap{max-width:850px;margin:54px auto;padding:0 22px}.admin-card{background:var(--st-card);border:1px solid var(--st-border-color);border-radius:18px;padding:26px}.admin-card h1{font-size:32px;letter-spacing:-.04em;margin:8px 0}.admin-card>p{color:var(--st-muted)}.status-row{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid var(--st-border-color)}.status-row:last-of-type{border:0}.status-row span{color:var(--st-muted)}.status-value{font-weight:750}.status-value.good{color:var(--st-primary)}.status-value.bad{color:var(--st-error)}.setup-note{background:var(--st-section);border:1px solid var(--st-border-color);border-radius:12px;padding:16px;margin-top:24px;color:var(--st-ink);font-size:13px;white-space:pre-wrap}.admin-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.admin-actions a,.admin-actions button{padding:10px 13px;border-radius:10px;border:1px solid var(--st-border-color);background:var(--st-card);color:var(--st-ink);cursor:pointer}.admin-error{color:var(--st-error)}.usage-card{margin-top:18px;background:var(--st-card);border:1px solid var(--st-border-color);border-radius:18px;padding:22px}.usage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.usage-list{display:grid;gap:10px;margin-top:16px}.usage-item{padding:14px;border:1px solid var(--st-border-color);border-radius:12px;background:var(--st-section)}.usage-item strong{display:block;color:var(--st-ink);overflow-wrap:anywhere}.usage-meta{margin-top:6px;color:var(--st-muted);font-size:12px;line-height:1.6}.usage-empty{color:var(--st-muted);font-size:13px}.usage-refresh{padding:9px 12px;border-radius:9px;border:1px solid var(--st-border-color);background:var(--st-card);color:var(--st-ink);cursor:pointer}
   </style>
   <script src="icon-system.js" defer></script>
   <link rel="stylesheet" href="global-navigation.css">
@@ -24,17 +24,17 @@
       <p class="section-kicker">AI SERVICE CONFIGURATION</p>
       <h1>AI learning status</h1>
       <p>This page reads server-side configuration only. The provider secret is never returned to the browser.</p>
-      <div class="status-row"><span>Provider</span><strong class="status-value" id="provider">Checkingâ€¦</strong></div>
-      <div class="status-row"><span>API key configured</span><strong class="status-value" id="configured">Checkingâ€¦</strong></div>
-      <div class="status-row"><span>Configured model</span><strong class="status-value" id="model">â€”</strong></div>
-      <div class="status-row"><span>Request limit</span><strong class="status-value" id="limit">â€”</strong></div>
-      <div id="setup-note" class="setup-note" role="status">Checking the backendâ€¦</div>
+      <div class="status-row"><span>Provider</span><strong class="status-value" id="provider">Checking…</strong></div>
+      <div class="status-row"><span>API key configured</span><strong class="status-value" id="configured">Checking…</strong></div>
+      <div class="status-row"><span>Configured model</span><strong class="status-value" id="model">—</strong></div>
+      <div class="status-row"><span>Request limit</span><strong class="status-value" id="limit">—</strong></div>
+      <div id="setup-note" class="setup-note" role="status">Checking the backend…</div>
       <div class="admin-actions"><button id="refresh" type="button">Refresh status</button><a href="ai-learning.html">Open student AI tools</a></div>
     </section>
     <section class="usage-card" aria-labelledby="usage-title">
       <div class="usage-head"><div><p class="section-kicker">METERING & COST CONTROL</p><h2 id="usage-title">AI usage records</h2><p>This audit shows each provider attempt, exact model ID, token counts and internal credits. Prompts and study notes are never displayed.</p></div><button class="usage-refresh" id="usage-refresh" type="button">Refresh usage</button></div>
-      <div id="usage-summary" class="usage-meta" role="status">Loading usage recordsâ€¦</div>
-      <div id="usage-list" class="usage-list"><p class="usage-empty">Loadingâ€¦</p></div>
+      <div id="usage-summary" class="usage-meta" role="status">Loading usage records…</div>
+      <div id="usage-list" class="usage-list"><p class="usage-empty">Loading…</p></div>
     </section>
   </main>
   <script>
@@ -46,7 +46,7 @@
     if (user.role !== "ADMIN" && !user.isAdmin) { document.getElementById("setup-note").textContent = "Administrator access is required."; document.getElementById("setup-note").classList.add("admin-error"); }
     const el = id => document.getElementById(id);
     async function load() {
-      el("setup-note").textContent = "Checking the backendâ€¦";
+      el("setup-note").textContent = "Checking the backend…";
       try {
         const response = await fetch(API_BASE + "/api/ai/status", { headers: { Authorization: "Bearer " + token } });
         const data = await response.json().catch(() => ({}));
@@ -54,7 +54,7 @@
         el("provider").textContent = data.provider;
         el("configured").textContent = data.configured ? "Configured" : "Not configured";
         el("configured").className = "status-value " + (data.configured ? "good" : "bad");
-        el("model").textContent = (data.providers || []).filter(item => item.configured).map(item => item.id + " Â· " + item.model).join(", ") || "No provider configured";
+        el("model").textContent = (data.providers || []).filter(item => item.configured).map(item => item.id + " · " + item.model).join(", ") || "No provider configured";
         el("limit").textContent = (data.ipRequestsPer15Minutes || 30) + " requests per IP / 15 minutes (safety ceiling)";
         el("setup-note").textContent = data.note;
       } catch (error) {
@@ -65,7 +65,7 @@
     async function loadUsage() {
       const summary = el("usage-summary");
       const host = el("usage-list");
-      summary.textContent = "Loading usage recordsâ€¦";
+      summary.textContent = "Loading usage records…";
       host.replaceChildren();
       try {
         const response = await fetch(API_BASE + "/api/ai/usage?days=30", { headers: { Authorization: "Bearer " + token } });
@@ -79,10 +79,10 @@
         for (const item of records) {
           const card = document.createElement("article"); card.className = "usage-item";
           const title = document.createElement("strong");
-          title.textContent = (item.user?.name || "Student") + " Â· " + item.action + " Â· " + item.provider + " / " + item.model;
+          title.textContent = (item.user?.name || "Student") + " · " + item.action + " · " + item.provider + " / " + item.model;
           const meta = document.createElement("div"); meta.className = "usage-meta";
-          const tokens = "Input " + item.inputTokens + " Â· Output " + item.outputTokens + " Â· Cached " + item.cachedInputTokens + " Â· Reasoning " + item.reasoningTokens;
-          const details = "Account: " + (item.user?.email || item.user?.id || "â€”") + " Â· " + (item.usageKnown ? "Provider usage reported" : "Provider usage unavailable") + " Â· " + item.status + " (HTTP " + item.providerStatus + ") Â· " + new Date(item.createdAt).toLocaleString();
+          const tokens = "Input " + item.inputTokens + " · Output " + item.outputTokens + " · Cached " + item.cachedInputTokens + " · Reasoning " + item.reasoningTokens;
+          const details = "Account: " + (item.user?.email || item.user?.id || "—") + " · " + (item.usageKnown ? "Provider usage reported" : "Provider usage unavailable") + " · " + item.status + " (HTTP " + item.providerStatus + ") · " + new Date(item.createdAt).toLocaleString();
           meta.textContent = tokens + " | " + details;
           card.append(title, meta); host.append(card);
         }

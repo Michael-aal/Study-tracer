@@ -1,0 +1,1207 @@
+/* =========================================================================
+   Academic Tracker — Central Motion & Interaction System
+   Strict Palette:
+     Dark:  #101010 canvas · #1A1A1A card · #222222 raised · #F1EFE8 ink · #E9C75A accent
+     Light: #F1EFE8 canvas · #FFFFFF card/nav/sidebar/dropdown · #101010 ink/CTA · #E9C75A accent
+   ========================================================================= */
+
+:root {
+  /* Motion timing scale */
+  --motion-instant: 90ms;
+  --motion-fast: 150ms;
+  --motion-base: 240ms;
+  --motion-slow: 420ms;
+  --motion-deliberate: 640ms;
+  --motion-reveal: 560ms;
+
+  /* Backward-compatible aliases */
+  --at-motion-fast: var(--motion-fast);
+  --at-motion-base: var(--motion-base);
+  --at-motion-slow: var(--motion-slow);
+  --at-motion-reveal: var(--motion-reveal);
+
+  /* Easing curves */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --at-ease-standard: var(--ease-standard);
+  --at-ease-emphasized: var(--ease-out-expo);
+  --at-ease-spring: var(--ease-spring);
+
+  /* Stagger & interaction physics */
+  --stagger-step: 55ms;
+  --perspective-card: 1100px;
+  --tilt-max: 3.2;
+  --spotlight-size: 280px;
+  --spotlight-opacity: 0.14;
+  --border-glow-opacity: 0.72;
+
+  /* Elevation levels (Light mode) */
+  --elev-rest: 0 6px 20px rgb(16 16 16 / 5%);
+  --elev-hover: 0 14px 36px rgb(16 16 16 / 10%), 0 2px 8px rgb(233 199 90 / 16%);
+  --elev-floating: 0 20px 50px rgb(16 16 16 / 14%), 0 0 0 1px rgb(220 217 208 / 80%);
+  --elev-dialog: 0 28px 72px rgb(16 16 16 / 22%);
+  --at-elevation-rest: var(--elev-rest);
+  --at-elevation-hover: var(--elev-hover);
+
+  /* Landing Yellow SaaS background tokens (Light mode) */
+  --st-saas-bg-1: rgb(233 199 90 / 34%);
+  --st-saas-bg-2: rgb(233 199 90 / 22%);
+  --st-saas-bg-3: rgb(233 199 90 / 16%);
+  --st-saas-grid-line: rgb(16 16 16 / 5.5%);
+  --st-saas-dot: rgb(16 16 16 / 11%);
+}
+
+html[data-theme="dark"] {
+  --spotlight-opacity: 0.13;
+  --border-glow-opacity: 0.65;
+  --elev-rest: 0 10px 28px rgb(0 0 0 / 28%);
+  --elev-hover: 0 18px 44px rgb(0 0 0 / 42%), 0 0 0 1px rgb(233 199 90 / 24%);
+  --elev-floating: 0 24px 60px rgb(0 0 0 / 56%), 0 0 0 1px rgb(233 199 90 / 20%);
+  --elev-dialog: 0 32px 84px rgb(0 0 0 / 68%);
+
+  /* Landing Yellow SaaS background tokens (Dark mode) */
+  --st-saas-bg-1: rgb(233 199 90 / 17%);
+  --st-saas-bg-2: rgb(233 199 90 / 10%);
+  --st-saas-bg-3: rgb(233 199 90 / 8%);
+  --st-saas-grid-line: rgb(233 199 90 / 6%);
+  --st-saas-dot: rgb(233 199 90 / 14%);
+}
+
+/* =========================================================================
+   1. Cross-Document View Transitions & Seamless Page Exit Fallback
+   ========================================================================= */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: at-vt-out 160ms var(--ease-exit) both;
+}
+::view-transition-new(root) {
+  animation: at-vt-in 260ms var(--ease-out-expo) both;
+}
+@keyframes at-vt-out {
+  to { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes at-vt-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html.at-page-leaving body {
+  opacity: 0 !important;
+  transform: translateY(-6px);
+  transition: opacity 150ms var(--ease-exit), transform 150ms var(--ease-exit) !important;
+  pointer-events: none;
+}
+
+/* Subtle non-blocking entrance on main workspace surface (never hides LCP at 0) */
+html.at-motion-ready body > main,
+html.at-motion-ready body .app-shell > .main,
+html.at-motion-ready body .uni-shell > .uni-main {
+  animation: at-surface-arrive 320ms var(--ease-out-expo) both;
+}
+@keyframes at-surface-arrive {
+  from { opacity: 0.94; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================================
+   2. Yellow SaaS Background for Landing Page (Light & Dark Modes)
+   ========================================================================= */
+html[data-theme="light"] body.st-landing {
+  background-color: #F1EFE8 !important;
+}
+html[data-theme="dark"] body.st-landing {
+  background-color: #101010 !important;
+}
+body.st-landing {
+  position: relative;
+  isolation: isolate;
+}
+body.st-landing::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(62% 52% at 14% 6%, var(--st-saas-bg-1) 0%, transparent 66%),
+    radial-gradient(48% 44% at 88% 12%, var(--st-saas-bg-2) 0%, transparent 68%),
+    radial-gradient(56% 48% at 78% 72%, var(--st-saas-bg-3) 0%, transparent 72%),
+    radial-gradient(52% 40% at 18% 88%, var(--st-saas-bg-2) 0%, transparent 70%);
+}
+body.st-landing::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--st-saas-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--st-saas-grid-line) 1px, transparent 1px),
+    radial-gradient(var(--st-saas-dot) 1.15px, transparent 1.15px);
+  background-size: 56px 56px, 56px 56px, 28px 28px;
+  background-position: -1px -1px, -1px -1px, 0 0;
+  -webkit-mask-image: radial-gradient(ellipse 88% 74% at 50% 24%, #000 32%, transparent 94%);
+  mask-image: radial-gradient(ellipse 88% 74% at 50% 24%, #000 32%, transparent 94%);
+}
+body.st-landing > main,
+body.st-landing > footer {
+  position: relative;
+  z-index: 1;
+}
+body.st-landing > .st-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Allow the yellow SaaS atmosphere to breathe smoothly behind sections */
+html[data-theme="light"] body.st-landing :is(main, .st-hero, .st-section),
+html[data-theme="dark"] body.st-landing :is(main, .st-hero, .st-section) {
+  background: transparent !important;
+  background-image: none !important;
+}
+html[data-theme="light"] body.st-landing .st-pillars {
+  background: rgb(255 255 255 / 86%) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-color: rgb(16 16 16 / 9%) !important;
+}
+html[data-theme="dark"] body.st-landing .st-pillars {
+  background: rgb(26 26 26 / 82%) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-color: #32312E !important;
+}
+html[data-theme="light"] body.st-landing .st-cta-box {
+  background:
+    radial-gradient(65% 95% at 50% 0%, rgb(233 199 90 / 28%) 0%, transparent 72%),
+    #FFFFFF !important;
+  border-color: rgb(233 199 90 / 55%) !important;
+  box-shadow: 0 20px 56px rgb(16 16 16 / 7%), 0 2px 10px rgb(233 199 90 / 22%) !important;
+}
+html[data-theme="dark"] body.st-landing .st-cta-box {
+  background:
+    radial-gradient(65% 95% at 50% 0%, rgb(233 199 90 / 16%) 0%, transparent 72%),
+    #1A1A1A !important;
+  border-color: rgb(233 199 90 / 34%) !important;
+  box-shadow: 0 20px 56px rgb(0 0 0 / 42%) !important;
+}
+body.st-landing .st-hero-visual {
+  box-shadow: 0 24px 60px rgb(16 16 16 / 12%), 0 0 0 1px rgb(233 199 90 / 35%) !important;
+}
+html[data-theme="dark"] body.st-landing .st-hero-visual {
+  box-shadow: 0 24px 64px rgb(0 0 0 / 50%), 0 0 0 1px rgb(233 199 90 / 28%) !important;
+}
+html[data-theme="light"] body.st-landing .st-footer {
+  background: #FFFFFF !important;
+  background-image: none !important;
+}
+html[data-theme="dark"] body.st-landing .st-footer {
+  background: #101010 !important;
+}
+
+/* =========================================================================
+   3. Magnetic Buttons & Press Feedback
+   ========================================================================= */
+.at-motion-ready :is(
+  button,
+  .button,
+  .btn,
+  .st-btn,
+  [role="button"],
+  .nav-link,
+  .at-app-sidebar-link,
+  .at-nav-icon-button,
+  .notes-create-btn,
+  .notes-save-btn,
+  .primary-tool-button,
+  .quiz-next-button,
+  .quiz-finish-button
+) {
+  transition:
+    transform var(--motion-fast) var(--ease-out-expo),
+    opacity var(--motion-fast) var(--ease-standard),
+    color var(--motion-base) var(--ease-standard),
+    background-color var(--motion-base) var(--ease-standard),
+    border-color var(--motion-base) var(--ease-standard),
+    box-shadow var(--motion-base) var(--ease-standard);
+}
+
+.at-motion-ready [data-at-magnetic="true"] {
+  --mx-btn: 0px;
+  --my-btn: 0px;
+  transform: translate3d(var(--mx-btn), var(--my-btn), 0);
+}
+.at-motion-ready [data-at-magnetic="true"].is-magnetized {
+  will-change: transform;
+  box-shadow: var(--elev-hover) !important;
+}
+.at-motion-ready :is(button, .button, .btn, .st-btn, .notes-create-btn, .notes-save-btn, .primary-tool-button, .quiz-finish-button):active:not(:disabled) {
+  transform: translate3d(var(--mx-btn, 0px), calc(var(--my-btn, 0px) + 1px), 0) scale(0.975);
+}
+
+/* Primary button subtle sheen on hover */
+.at-motion-ready :is(.st-btn-primary, .button.primary, .notes-save-btn, .quiz-finish-button, .primary-tool-button) {
+  position: relative;
+  overflow: hidden;
+}
+.at-motion-ready :is(.st-btn-primary, .button.primary, .notes-save-btn, .quiz-finish-button, .primary-tool-button)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 22%, rgb(255 255 255 / 26%) 48%, transparent 72%);
+  transform: translateX(-115%);
+  transition: transform 520ms var(--ease-out-expo);
+}
+.at-motion-ready :is(.st-btn-primary, .button.primary, .notes-save-btn, .quiz-finish-button, .primary-tool-button):hover:not(:disabled)::after {
+  transform: translateX(115%);
+}
+
+/* =========================================================================
+   4. Interactive 3D Tilt Cards, Cursor Spotlight & Border Illumination
+   (Scoped only to showcase/KPI/navigation cards — never forms or tables.)
+   ========================================================================= */
+.at-motion-ready :is(
+  .st-feature-card,
+  .st-step,
+  .st-preview-card,
+  .dashboard-feature-card,
+  .dashboard-tool-tile,
+  .stats-grid > .card,
+  .ai-tool-card,
+  .planner-create-option,
+  .uni-stat,
+  .ev-video-card,
+  .mm-stat,
+  [data-motion-card]
+) {
+  --at-spot-x: 50%;
+  --at-spot-y: 50%;
+  --at-tilt-x: 0deg;
+  --at-tilt-y: 0deg;
+  position: relative;
+  overflow: hidden;
+  transform: perspective(var(--perspective-card)) rotateX(var(--at-tilt-x)) rotateY(var(--at-tilt-y)) translate3d(0, 0, 0);
+  transition:
+    transform var(--motion-base) var(--ease-out-expo),
+    box-shadow var(--motion-base) var(--ease-standard),
+    border-color var(--motion-base) var(--ease-standard),
+    background-color var(--motion-base) var(--ease-standard);
+}
+
+.at-motion-ready :is(
+  .st-feature-card,
+  .st-step,
+  .st-preview-card,
+  .dashboard-feature-card,
+  .dashboard-tool-tile,
+  .stats-grid > .card,
+  .ai-tool-card,
+  .planner-create-option,
+  .uni-stat,
+  .ev-video-card,
+  .mm-stat,
+  [data-motion-card]
+).is-tilting {
+  will-change: transform;
+  transform: perspective(var(--perspective-card)) rotateX(var(--at-tilt-x)) rotateY(var(--at-tilt-y)) translate3d(0, -3px, 0);
+  box-shadow: var(--elev-hover) !important;
+}
+
+/* Cursor-following border illumination ring (masked 1px stroke) */
+.at-motion-ready :is(
+  .st-feature-card,
+  .st-step,
+  .st-preview-card,
+  .dashboard-feature-card,
+  .dashboard-tool-tile,
+  .stats-grid > .card,
+  .ai-tool-card,
+  .planner-create-option,
+  .uni-stat,
+  .ev-video-card,
+  .mm-stat,
+  [data-motion-card]
+)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1.25px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--at-spot-x) var(--at-spot-y),
+    rgb(233 199 90 / var(--border-glow-opacity)),
+    transparent 62%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity var(--motion-base) var(--ease-standard);
+}
+
+/* Interior cursor-responsive spotlight wash */
+.at-motion-ready :is(
+  .st-feature-card,
+  .st-step,
+  .st-preview-card,
+  .dashboard-feature-card,
+  .dashboard-tool-tile,
+  .stats-grid > .card,
+  .ai-tool-card,
+  .planner-create-option,
+  .uni-stat,
+  .ev-video-card,
+  .mm-stat,
+  [data-motion-card]
+)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    var(--spotlight-size) circle at var(--at-spot-x) var(--at-spot-y),
+    rgb(233 199 90 / var(--spotlight-opacity)),
+    transparent 70%
+  );
+  transition: opacity var(--motion-base) var(--ease-standard);
+}
+
+.at-motion-ready :is(
+  .st-feature-card,
+  .st-step,
+  .st-preview-card,
+  .dashboard-feature-card,
+  .dashboard-tool-tile,
+  .stats-grid > .card,
+  .ai-tool-card,
+  .planner-create-option,
+  .uni-stat,
+  .ev-video-card,
+  .mm-stat,
+  [data-motion-card]
+):hover::before,
+.at-motion-ready :is(
+  .st-feature-card,
+  .st-step,
+  .st-preview-card,
+  .dashboard-feature-card,
+  .dashboard-tool-tile,
+  .stats-grid > .card,
+  .ai-tool-card,
+  .planner-create-option,
+  .uni-stat,
+  .ev-video-card,
+  .mm-stat,
+  [data-motion-card]
+):hover::after {
+  opacity: 1;
+}
+
+.at-motion-ready :is(
+  .st-feature-card,
+  .st-step,
+  .st-preview-card,
+  .dashboard-feature-card,
+  .dashboard-tool-tile,
+  .stats-grid > .card,
+  .ai-tool-card,
+  .planner-create-option,
+  .uni-stat,
+  .ev-video-card,
+  .mm-stat,
+  [data-motion-card]
+) > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Feature icons respond subtly when parent card is hovered */
+.at-motion-ready :is(.st-feature-card, .dashboard-tool-tile, .dashboard-feature-card, .ai-tool-card):hover :is(.st-feature-icon, .dashboard-tool-icon, .dashboard-feature-icon, .ai-tool-icon) {
+  transform: translateY(-2px) scale(1.06);
+  border-color: var(--accent) !important;
+  transition: transform var(--motion-base) var(--ease-spring), border-color var(--motion-base) var(--ease-standard);
+}
+
+/* Animated focus border aura on key featured surfaces (only on hover/focus — 0 idle CPU) */
+.at-motion-ready :is(.tutor-composer-panel, .tutor-composer-box):focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgb(233 199 90 / 24%), var(--elev-hover) !important;
+  transition: border-color var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard);
+}
+
+/* =========================================================================
+   5. Navigation: Sliding Active Indicator, Scroll Blur, Dropdowns & Tabs
+   ========================================================================= */
+.at-global-header[data-scrolled="true"],
+.st-header[data-scrolled="true"] {
+  box-shadow: 0 10px 30px rgb(16 16 16 / 10%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+}
+html[data-theme="dark"] :is(.at-global-header, .st-header)[data-scrolled="true"] {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 48%) !important;
+  border-bottom-color: rgb(233 199 90 / 22%) !important;
+}
+html[data-theme="light"] :is(.at-global-header, .st-header)[data-scrolled="true"] {
+  background: rgb(255 255 255 / 92%) !important;
+}
+
+/* Sliding active sidebar indicator */
+.at-app-sidebar-nav {
+  position: relative;
+}
+.at-sidebar-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 300ms var(--ease-spring),
+    height 260ms var(--ease-out-expo),
+    opacity 180ms var(--ease-standard);
+}
+.at-sidebar-indicator.is-visible {
+  opacity: 1;
+}
+.at-app-sidebar-nav:has(.at-sidebar-indicator.is-visible) .at-app-sidebar-link.is-active,
+.at-app-sidebar-nav:has(.at-sidebar-indicator.is-visible) .at-app-sidebar-link[aria-current="page"] {
+  box-shadow: none !important;
+}
+html[data-theme="light"] .at-notes-page {
+  --nw-muted: #5F5D57;
+  --nw-soft: #5F5D57;
+  --nw-accent: #101010;
+  --nw-line: #DCD9D0;
+}
+html[data-theme="light"] .at-notes-page .notes-create-btn,
+html[data-theme="light"] .at-notes-page .notes-save-btn {
+  background: #101010 !important;
+  border-color: #101010 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.at-app-sidebar-link svg {
+  transition: transform var(--motion-fast) var(--ease-spring);
+}
+.at-app-sidebar-link:hover svg,
+.at-app-sidebar-link.is-active svg {
+  transform: translateX(1.5px) scale(1.06);
+}
+.at-app-sidebar.is-collapsed .at-sidebar-indicator {
+  left: 2px;
+}
+
+/* Smooth AI Learning accordion subnav */
+.at-app-sidebar-subnav {
+  transform-origin: top center;
+  transition: opacity 220ms var(--ease-out-expo), transform 220ms var(--ease-out-expo);
+}
+.at-app-sidebar-subnav.is-closing {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Sliding segmented control pill indicator (.st-pathway-tabs, .planner-filters) */
+.at-has-tab-indicator {
+  position: relative;
+  isolation: isolate;
+}
+.at-tab-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 280ms var(--ease-spring),
+    width 280ms var(--ease-out-expo),
+    height 220ms var(--ease-out-expo),
+    opacity 160ms var(--ease-standard);
+}
+.at-has-tab-indicator.is-indicator-ready > :is(button, a) {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+html[data-theme="light"] body .at-has-tab-indicator.is-indicator-ready > :is(button, a).active,
+html[data-theme="dark"] body .at-has-tab-indicator.is-indicator-ready > :is(button, a).active,
+html[data-theme="light"] body .at-has-tab-indicator.is-indicator-ready > :is(button, a)[aria-pressed="true"],
+html[data-theme="dark"] body .at-has-tab-indicator.is-indicator-ready > :is(button, a)[aria-pressed="true"] {
+  color: #101010 !important;
+  -webkit-text-fill-color: #101010 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] body .at-has-tab-indicator.is-indicator-ready > :is(button, a),
+html[data-theme="dark"] body .at-has-tab-indicator.is-indicator-ready > :is(button, a) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+/* Pathway crossfade */
+.at-pathway-swap {
+  animation: at-fade-up 240ms var(--ease-out-expo) both;
+}
+@keyframes at-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating dropdowns & open dialogs only (never animate closed dialogs!) */
+.at-motion-ready :is(.at-nav-popover:not([hidden]), .dropdown-menu:not([hidden]), .account-menu:not([hidden]), .ai-more-menu:not([hidden]), .ai-mobile-menu:not([hidden])) {
+  transform-origin: top right;
+  animation: at-popover-in 210ms var(--ease-out-expo) both;
+  box-shadow: var(--elev-floating) !important;
+}
+@keyframes at-popover-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.at-motion-ready dialog[open] {
+  animation: at-dialog-in 240ms var(--ease-out-expo) both;
+  box-shadow: var(--elev-dialog) !important;
+}
+.at-motion-ready dialog.is-closing {
+  animation: at-dialog-out 160ms var(--ease-exit) both;
+}
+@keyframes at-dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes at-dialog-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(8px) scale(0.97); }
+}
+
+/* Theme toggle icon swap micro-response */
+.at-icon-swap {
+  animation: at-icon-pop 280ms var(--ease-spring) both;
+}
+@keyframes at-icon-pop {
+  0% { transform: rotate(-28deg) scale(0.75); opacity: 0.5; }
+  100% { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+
+/* =========================================================================
+   6. Scroll Reveals
+   ========================================================================= */
+.at-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--motion-reveal) var(--ease-out-expo),
+    transform var(--motion-reveal) var(--ease-out-expo);
+  transition-delay: var(--at-stagger, 0ms);
+}
+.at-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================================
+   7. Dashboard: Progress Rings, Animated Chart Bars & Interactive Tooltip
+   ========================================================================= */
+.at-ring-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.at-ring-svg {
+  display: block;
+  transform: rotate(-90deg);
+}
+.at-ring-track {
+  fill: none;
+  stroke: var(--border);
+}
+.at-ring-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 880ms var(--ease-out-expo);
+}
+.at-ring-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.at-ring-label strong {
+  font-family: var(--st-font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.at-ring-label small {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+/* Snapshot ring alignment */
+.dashboard-coverage-ring-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+.dashboard-coverage-ring-row .dashboard-coverage {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* Animated bar reveal on charts & progress tracks */
+.at-chart-fill,
+.dashboard-coverage-track > span,
+.progress-fill,
+.st-preview-track > i {
+  transform-origin: left center;
+  transition: transform 760ms var(--ease-out-expo), width 640ms var(--ease-out-expo);
+}
+.at-bar-pending {
+  transform: scaleX(0) !important;
+}
+
+/* Interactive heatmap cell focus/hover */
+.dashboard-heatmap-day {
+  transition: transform 120ms var(--ease-spring), outline-color 120ms ease;
+  cursor: pointer;
+}
+.dashboard-heatmap-day:hover,
+.dashboard-heatmap-day:focus-visible {
+  transform: scale(1.32);
+  z-index: 2;
+  outline: 1.5px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Shared floating chart tooltip */
+.at-chart-tooltip {
+  position: fixed;
+  z-index: 9500;
+  pointer-events: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  background: #101010;
+  color: #F1EFE8;
+  font: 600 12px/1.4 var(--st-font-body);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 32%);
+  opacity: 0;
+  transform: translate3d(0, 6px, 0) scale(0.96);
+  transition: opacity 140ms var(--ease-standard), transform 160ms var(--ease-out-expo);
+  max-width: 240px;
+  white-space: nowrap;
+}
+html[data-theme="light"] .at-chart-tooltip {
+  background: #101010;
+  color: #F1EFE8;
+  border-color: #E9C75A;
+}
+.at-chart-tooltip.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* =========================================================================
+   8. AI Tutor: Message Entrance, Thinking Bubble, Streaming Caret, Voice Pulse
+   ========================================================================= */
+.at-tutor-message-enter {
+  animation: at-message-enter 340ms var(--ease-out-expo) both;
+  transform-origin: bottom left;
+}
+.at-tutor-message-enter.at-student {
+  transform-origin: bottom right;
+}
+@keyframes at-message-enter {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.at-thinking-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 13.5px;
+}
+.at-thinking {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.at-thinking i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: at-thinking 1.05s var(--ease-standard) infinite;
+}
+.at-thinking i:nth-child(2) { animation-delay: 140ms; }
+.at-thinking i:nth-child(3) { animation-delay: 280ms; }
+@keyframes at-thinking {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+.at-streaming-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.16em;
+  background: var(--accent);
+  border-radius: 1px;
+  animation: at-caret-blink 0.8s steps(2, start) infinite;
+}
+@keyframes at-caret-blink {
+  to { opacity: 0; }
+}
+
+#tutor-voice.is-recording {
+  border-color: var(--accent) !important;
+  animation: at-voice-pulse 1.3s var(--ease-standard) infinite;
+}
+@keyframes at-voice-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(233 199 90 / 48%); }
+  70% { box-shadow: 0 0 0 10px rgb(233 199 90 / 0%); }
+  100% { box-shadow: 0 0 0 0 rgb(233 199 90 / 0%); }
+}
+
+/* =========================================================================
+   9. AI Quiz: Transitions, Answer Feedback, Check Pop, Completion Ring
+   ========================================================================= */
+.at-question-swap-next {
+  animation: at-q-next 260ms var(--ease-out-expo) both;
+}
+.at-question-swap-prev {
+  animation: at-q-prev 260ms var(--ease-out-expo) both;
+}
+@keyframes at-q-next {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes at-q-prev {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.at-answer-selected {
+  animation: at-answer-pop 280ms var(--ease-spring) both;
+}
+@keyframes at-answer-pop {
+  0% { transform: scale(0.98); }
+  55% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+.quiz-option-check {
+  animation: at-check-pop 260ms var(--ease-spring) both;
+}
+@keyframes at-check-pop {
+  from { opacity: 0; transform: scale(0.4) rotate(-18deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.at-answer-correct,
+.question-feedback.feedback-correct {
+  border-color: var(--accent) !important;
+  background: rgb(233 199 90 / 12%) !important;
+  animation: at-correct-glow 420ms var(--ease-out-expo) both;
+}
+@keyframes at-correct-glow {
+  0% { box-shadow: 0 0 0 0 rgb(233 199 90 / 38%); }
+  100% { box-shadow: 0 0 0 6px rgb(233 199 90 / 0%); }
+}
+.at-answer-incorrect,
+.question-feedback.feedback-incorrect {
+  border-color: var(--st-error) !important;
+  animation: at-incorrect-shake 320ms var(--ease-standard) both;
+}
+@keyframes at-incorrect-shake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-5px); }
+  48% { transform: translateX(5px); }
+  74% { transform: translateX(-3px); }
+}
+
+.quiz-results-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.quiz-results-hero > div:last-child {
+  flex: 1 1 220px;
+}
+
+/* =========================================================================
+   10. Notes Workspace: Editor Crossfade, Dirty Dot & Floating Toolbar
+   ========================================================================= */
+.at-editor-enter {
+  animation: at-editor-in 240ms var(--ease-out-expo) both;
+}
+@keyframes at-editor-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#note-save-state.is-dirty {
+  color: var(--st-accent-text) !important;
+  font-weight: 700;
+}
+#notes-sync-dot.is-dirty {
+  background: var(--accent) !important;
+}
+
+.at-floating-toolbar {
+  position: fixed;
+  z-index: 9400;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #101010;
+  color: #F1EFE8;
+  box-shadow: 0 14px 36px rgb(0 0 0 / 32%);
+  opacity: 0;
+  transform: translate3d(-50%, 6px, 0) scale(0.95);
+  pointer-events: none;
+  transition: opacity 150ms var(--ease-standard), transform 180ms var(--ease-spring);
+}
+.at-floating-toolbar.is-open {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+  pointer-events: auto;
+}
+.at-floating-toolbar button {
+  min-width: 34px !important;
+  min-height: 34px !important;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #F1EFE8 !important;
+  -webkit-text-fill-color: #F1EFE8 !important;
+  font: 700 12px/1 var(--st-font-body);
+  cursor: pointer;
+}
+.at-floating-toolbar button:hover,
+.at-floating-toolbar button:focus-visible {
+  background: rgb(233 199 90 / 22%);
+  color: #E9C75A !important;
+  -webkit-text-fill-color: #E9C75A !important;
+}
+
+/* =========================================================================
+   11. Study Planner: Drag-and-Drop Reorder & Task Completion Motion
+   ========================================================================= */
+.planner-session {
+  position: relative;
+  transition:
+    transform 220ms var(--ease-out-expo),
+    opacity 200ms var(--ease-standard),
+    border-color 180ms var(--ease-standard),
+    box-shadow 220ms var(--ease-standard);
+}
+.planner-drag-handle {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  height: 28px;
+  margin-right: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  cursor: grab;
+  flex-shrink: 0;
+}
+.planner-drag-handle:active {
+  cursor: grabbing;
+}
+.planner-session-head-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.planner-session.is-dragging {
+  opacity: 0.55;
+  transform: scale(0.985);
+  box-shadow: var(--elev-floating);
+  border-color: var(--accent) !important;
+}
+.planner-session.is-drag-over {
+  border-color: var(--accent) !important;
+  box-shadow: inset 0 3px 0 var(--accent);
+}
+.planner-session.is-completing {
+  opacity: 0.45;
+  transform: translateX(14px) scale(0.98);
+}
+.planner-session.is-complete-pop {
+  animation: at-complete-pop 340ms var(--ease-spring) both;
+}
+.study-planner-page .notification-note {
+  background: var(--surface-secondary) !important;
+  border-color: var(--border) !important;
+  border-left: 3px solid var(--accent) !important;
+  color: var(--text-secondary) !important;
+  -webkit-text-fill-color: var(--text-secondary) !important;
+}
+.study-planner-page .session-status,
+.study-planner-page .session-status.done {
+  background: var(--accent) !important;
+  color: #101010 !important;
+  -webkit-text-fill-color: #101010 !important;
+  font-weight: 700;
+}
+.study-planner-page .planner-card-heading .planner-clock {
+  background: var(--surface-secondary) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--st-accent-text) !important;
+}
+@keyframes at-complete-pop {
+  0% { transform: scale(0.97); }
+  55% { transform: scale(1.01); border-color: var(--accent); }
+  100% { transform: scale(1); }
+}
+
+/* =========================================================================
+   12. Global Components: Expanding Search, Toast Stack, Shimmer Skeletons, Switches
+   ========================================================================= */
+.at-search-expand {
+  transition: border-color var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard), transform var(--motion-base) var(--ease-out-expo);
+}
+.at-search-expand:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgb(233 199 90 / 24%);
+}
+
+.at-toast-stack {
+  position: fixed;
+  z-index: 9600;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100vw - 24px));
+  pointer-events: none;
+}
+.at-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: var(--elev-floating);
+  font: 600 13px/1.4 var(--st-font-body);
+  animation: at-toast-enter 280ms var(--ease-out-expo) both;
+}
+.at-toast.is-accent {
+  border-color: var(--accent);
+}
+.at-toast.is-error {
+  border-color: var(--st-error);
+}
+.at-toast.is-leaving {
+  animation: at-toast-exit 180ms var(--ease-exit) both;
+}
+.at-toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.at-toast.is-error .at-toast-dot {
+  background: var(--st-error);
+}
+@keyframes at-toast-enter {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes at-toast-exit {
+  to { opacity: 0; transform: translateY(8px) scale(0.96); }
+}
+
+.at-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text-secondary) 12%, var(--surface));
+}
+.at-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(233 199 90 / 16%), transparent);
+  animation: at-shimmer 1.35s var(--ease-standard) infinite;
+}
+@keyframes at-shimmer {
+  to { transform: translateX(100%); }
+}
+
+/* Reusable animated switch */
+.at-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 46px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-secondary);
+  cursor: pointer;
+  transition: background-color var(--motion-base) var(--ease-standard), border-color var(--motion-base) var(--ease-standard);
+}
+.at-switch::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  transition: transform var(--motion-base) var(--ease-spring), background-color var(--motion-base) var(--ease-standard);
+}
+.at-switch[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.at-switch[aria-checked="true"]::after {
+  background: #101010;
+  transform: translateX(20px);
+}
+
+/* =========================================================================
+   13. Touch & Reduced-Motion Safety
+   ========================================================================= */
+@media (hover: none), (pointer: coarse) {
+  .at-motion-ready :is(
+    .st-feature-card,
+    .st-step,
+    .st-preview-card,
+    .dashboard-feature-card,
+    .dashboard-tool-tile,
+    .stats-grid > .card,
+    .ai-tool-card,
+    .planner-create-option,
+    .uni-stat,
+    .ev-video-card,
+    .mm-stat,
+    [data-motion-card]
+  ) {
+    transform: none !important;
+    will-change: auto !important;
+  }
+  .at-motion-ready :is(
+    .st-feature-card,
+    .st-step,
+    .st-preview-card,
+    .dashboard-feature-card,
+    .dashboard-tool-tile,
+    .stats-grid > .card,
+    .ai-tool-card,
+    .planner-create-option,
+    .uni-stat,
+    .ev-video-card,
+    .mm-stat,
+    [data-motion-card]
+  )::before,
+  .at-motion-ready :is(
+    .st-feature-card,
+    .st-step,
+    .st-preview-card,
+    .dashboard-feature-card,
+    .dashboard-tool-tile,
+    .stats-grid > .card,
+    .ai-tool-card,
+    .planner-create-option,
+    .uni-stat,
+    .ev-video-card,
+    .mm-stat,
+    [data-motion-card]
+  )::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-instant: 0.01ms;
+    --motion-fast: 0.01ms;
+    --motion-base: 0.01ms;
+    --motion-slow: 0.01ms;
+    --motion-deliberate: 0.01ms;
+    --motion-reveal: 0.01ms;
+  }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .at-reveal,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .at-bar-pending {
+    transform: none !important;
+  }
+  .at-skeleton::after,
+  .at-streaming-cursor,
+  .at-thinking i,
+  #tutor-voice.is-recording {
+    animation: none !important;
+  }
+}

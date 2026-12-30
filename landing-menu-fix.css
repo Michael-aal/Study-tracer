@@ -1,4 +1,4 @@
-/* Landing navigation: opaque dropdown surface and compact theme/menu controls. */
+﻿/* Landing navigation: opaque dropdown surface and compact theme/menu controls. */
 .site-header { gap: 18px; }
 .header-actions {
   display: flex;
@@ -18,7 +18,7 @@
   border: 1px solid var(--st-text-secondary);
   border-radius: 12px;
   background: var(--st-text);
-  color: var(--st-accent);
+  color: var(--st-accent-text);
   cursor: pointer;
   transition: background .18s ease, border-color .18s ease, transform .18s ease;
 }
@@ -78,7 +78,7 @@
   .site-nav.open > a:not(.button):hover,
   .site-nav.open > a:not(.button):focus-visible {
     background: var(--st-text-secondary);
-    color: var(--st-accent);
+    color: var(--st-accent-text);
   }
   .site-nav.open .button {
     width: 100%;
@@ -97,7 +97,7 @@
   html[data-theme="dark"] .site-nav.open > a:not(.button):hover,
   html[data-theme="dark"] .site-nav.open > a:not(.button):focus-visible {
     background: var(--st-interactive);
-    color: var(--st-accent);
+    color: var(--st-accent-text);
   }
   html[data-theme="dark"] .at-theme-toggle-landing {
     background: var(--st-interactive);
@@ -300,7 +300,7 @@ html[data-theme="dark"] .at-theme-toggle-landing {
   .site-nav.open > a:not(.button):hover,
   .site-nav.open > a:not(.button):focus-visible {
     background: var(--st-text-secondary) !important;
-    color: var(--st-accent) !important;
+    color: var(--st-accent-text) !important;
   }
   .site-nav.open .button {
     display: flex !important;

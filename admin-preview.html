@@ -4,18 +4,19 @@
 
   <meta charset="utf-8">
   <script src="theme-init.js"></script>
+  <script src="icon-system.js" defer></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090B09">
+  <meta name="theme-color" content="#F1EFE8">
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="admin-dashboard.css">
-  <title>Admin Preview Â· Academic Tracker</title>
+  <title>Admin Preview · Academic Tracker</title>
 
   <link rel="stylesheet" href="tokens.css">
     <script src="global-theme.js" data-global-theme defer></script>
 </head>
 <body class="admin-console">
-  <div class="ad-preview-banner" role="status"><strong>DEMO PREVIEW</strong><span>Sample data only Â· No live student records Â· Changes are disabled</span><a href="admin-login.html">Go to admin login</a></div>
+  <div class="ad-preview-banner" role="status"><strong>DEMO PREVIEW</strong><span>Sample data only · No live student records · Changes are disabled</span><a href="admin-login.html">Go to admin login</a></div>
   <div class="ad-shell" id="ad-shell">
     <aside class="ad-sidebar" id="ad-sidebar" aria-label="Preview navigation">
       <div class="ad-sidebar-head">
@@ -36,12 +37,12 @@
       </nav>
       <div class="ad-sidebar-foot">
         <div class="ad-profile"><div class="ad-avatar">D</div><div class="ad-profile-meta"><strong>Demo Administrator</strong><small>preview@example.test</small></div></div>
-        <a class="ad-logout-btn" href="admin-login.html">â† <span class="ad-nav-label">Back to login</span></a>
+        <a class="ad-logout-btn" href="admin-login.html"><span data-icon="arrowLeft" aria-hidden="true"></span><span class="ad-nav-label">Back to login</span></a>
       </div>
     </aside>
     <div class="ad-main">
       <header class="ad-topbar">
-        <div class="ad-topbar-left"><button class="ad-mobile-menu-btn" id="preview-menu" type="button" aria-label="Toggle navigation">â˜°</button><div><h1 class="ad-topbar-title" id="preview-title">Overview</h1><p class="ad-topbar-sub" id="preview-subtitle">Sample platform metrics and activity</p></div></div>
+        <div class="ad-topbar-left"><button class="ad-mobile-menu-btn" id="preview-menu" type="button" aria-label="Toggle navigation"><span data-icon="menu" aria-hidden="true"></span></button><div><h1 class="ad-topbar-title" id="preview-title">Overview</h1><p class="ad-topbar-sub" id="preview-subtitle">Sample platform metrics and activity</p></div></div>
         <div class="ad-topbar-right"><span class="ad-env-pill">DEMO MODE</span></div>
       </header>
       <main class="ad-content" id="preview-content" aria-live="polite"></main>

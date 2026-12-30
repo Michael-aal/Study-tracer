@@ -1,4 +1,4 @@
-/* Academic Tracker — clean, calm, dark-mode-only landing page styles */
+﻿/* Academic Tracker â€” clean, calm, dark-mode-only landing page styles */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -64,7 +64,7 @@ body.st-landing {
 }
 
 .st-brand-word span {
-  color: var(--st-accent-soft);
+  color: var(--st-accent-text);
   font-weight: 600;
 }
 
@@ -166,7 +166,7 @@ body.st-landing {
   align-items: center;
   gap: 8px;
   margin: 0 0 14px;
-  color: var(--st-accent-soft);
+  color: var(--st-accent-text);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -182,7 +182,7 @@ body.st-landing {
 }
 
 .st-gradient-text {
-  color: var(--st-accent-soft);
+  color: var(--st-accent-text);
   background: linear-gradient(120deg, var(--st-text) 10%, var(--st-accent) 55%, var(--st-accent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -314,7 +314,7 @@ body.st-landing {
   border-radius: 10px;
   background: var(--st-accent-subtle);
   border: 1px solid var(--st-border);
-  color: var(--st-accent-soft);
+  color: var(--st-accent-text);
 }
 
 .st-pillar strong {
@@ -362,7 +362,7 @@ body.st-landing {
   border-radius: 11px;
   background: var(--st-accent-subtle);
   border: 1px solid var(--st-border);
-  color: var(--st-accent-soft);
+  color: var(--st-accent-text);
 }
 
 .st-feature-card h3 {
@@ -414,7 +414,7 @@ body.st-landing {
   border-radius: 999px;
   background: var(--st-accent-subtle);
   border: 1px solid var(--st-border);
-  color: var(--st-accent-soft);
+  color: var(--st-accent-text);
   font-size: 10px;
   letter-spacing: 0.08em;
 }
@@ -539,7 +539,7 @@ body.st-landing {
 .st-step-num {
   display: inline-block;
   margin-bottom: 14px;
-  color: var(--st-accent-soft);
+  color: var(--st-accent-text);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -589,13 +589,13 @@ body.st-landing {
 
 .st-faq-item summary::after {
   content: "+";
-  color: var(--st-accent-soft);
+  color: var(--st-accent-text);
   font-size: 20px;
   line-height: 1;
 }
 
 .st-faq-item[open] summary::after {
-  content: "−";
+  content: "âˆ’";
 }
 
 .st-faq-item p {
@@ -835,7 +835,7 @@ body.st-landing {
   border: 1px solid rgba(255, 255, 255, 0.34);
   border-radius: var(--st-radius-md);
   background: rgba(var(--st-bg-rgb), 0.44);
-  color: #fff;
+  color: var(--st-ink);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -985,7 +985,7 @@ body.st-landing {
   left: 18px;
   display: grid;
   gap: 3px;
-  color: #fff;
+  color: var(--st-ink);
 }
 .st-photo-card figcaption strong {
   font-size: 15px;

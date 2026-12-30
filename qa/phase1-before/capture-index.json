@@ -1,0 +1,930 @@
+[
+  {
+    "page": "admin-ai.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-ai.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-ai.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-ai.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-dashboard.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/admin-login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-dashboard.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/admin-login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-dashboard.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/admin-login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-dashboard.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/admin-login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-login.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/admin-login.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-login.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/admin-login.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-login.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/admin-login.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-login.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/admin-login.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-preview.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/admin-preview.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-preview.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/admin-preview.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-preview.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/admin-preview.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-preview.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/admin-preview.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-setup.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/admin-setup.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-setup.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/admin-setup.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-setup.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/admin-setup.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-setup.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/admin-setup.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-support.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-support.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-support.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "admin-support.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "ai-learning.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "ai-learning.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "ai-learning.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "ai-learning.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "ai-quiz-setup.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "ai-quiz-setup.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "ai-quiz-setup.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "ai-quiz-setup.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "ai-tutor.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "ai-tutor.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "ai-tutor.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "ai-tutor.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "challenge.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html?returnTo=challenge.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "challenge.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html?returnTo=challenge.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "challenge.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html?returnTo=challenge.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "challenge.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html?returnTo=challenge.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "dashboard.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "dashboard.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "dashboard.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "dashboard.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "educational-videos.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "educational-videos.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "educational-videos.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "educational-videos.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "educational-video-watch.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "educational-video-watch.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "educational-video-watch.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "educational-video-watch.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "english-studio.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "english-studio.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "english-studio.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "english-studio.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "exam-simulator.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "exam-simulator.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "exam-simulator.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "exam-simulator.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "index.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/index.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "index.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/index.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "index.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/index.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "index.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/index.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "level-up.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "level-up.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "level-up.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "level-up.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "login.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "login.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "login.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "login.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "memory-mastery.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "memory-mastery.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "memory-mastery.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "memory-mastery.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "notes.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "notes.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "notes.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "notes.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "notes-summary.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "notes-summary.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "notes-summary.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "notes-summary.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "notifications.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "notifications.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "notifications.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "notifications.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "profile.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "profile.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "profile.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "profile.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "quiz.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "quiz.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "quiz.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "quiz.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "register.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/register.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "register.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/register.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "register.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/register.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "register.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/register.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "reset-password.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/reset-password.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "reset-password.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/reset-password.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "reset-password.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/reset-password.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "reset-password.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/reset-password.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "study-plan.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/study-plan.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "study-plan.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/study-plan.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "study-plan.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/study-plan.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "study-plan.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/study-plan.html",
+    "redirected": false,
+    "consoleErrors": []
+  },
+  {
+    "page": "support.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "support.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "support.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "support.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "university-dashboard.html",
+    "width": 360,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "university-dashboard.html",
+    "width": 1280,
+    "theme": "light",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "university-dashboard.html",
+    "width": 360,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  },
+  {
+    "page": "university-dashboard.html",
+    "width": 1280,
+    "theme": "dark",
+    "finalUrl": "http://127.0.0.1:8765/login.html",
+    "redirected": true,
+    "consoleErrors": []
+  }
+]

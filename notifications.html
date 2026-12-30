@@ -4,15 +4,16 @@
 
   <meta charset="utf-8">
   <script src="theme-init.js"></script>
+  <script src="icon-system.js" defer></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090B09">
+  <meta name="theme-color" content="#F1EFE8">
   <meta name="description" content="Your Academic Tracker account notifications and important updates.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="global-navigation.css">
   <link rel="stylesheet" href="notifications.css">
 
-  <title>Notifications Â· Academic Tracker</title>
+  <title>Notifications · Academic Tracker</title>
 
   <link rel="stylesheet" href="tokens.css">
     <script src="global-theme.js" data-global-theme defer></script>
@@ -20,7 +21,7 @@
 <body class="notifications-page">
   <main class="notification-shell">
     <div class="notification-context-links">
-      <a id="notification-context-return" href="dashboard.html">â† Back to Academic Tracker</a>
+      <a id="notification-context-return" href="dashboard.html">← Back to Academic Tracker</a>
     </div>
     <header class="notification-page-heading">
       <div><p class="notification-eyebrow">YOUR UPDATES</p><h1>Notifications</h1><p>Learning reminders, announcements and important account updates.</p></div>
@@ -30,7 +31,7 @@
       <div><p class="notification-eyebrow">ADMINISTRATOR TOOLS</p><h2 id="admin-notification-title">Send an announcement</h2><p>Publish an in-app message to every student account or a selected account.</p></div>
       <form id="notification-compose-form">
         <label>Title<input id="announcement-title" maxlength="120" minlength="3" required placeholder="e.g. New study tools are available"></label>
-        <label>Message<textarea id="announcement-body" maxlength="4000" minlength="3" rows="4" required placeholder="Write a clear update for studentsâ€¦"></textarea></label>
+        <label>Message<textarea id="announcement-body" maxlength="4000" minlength="3" rows="4" required placeholder="Write a clear update for students…"></textarea></label>
         <div class="notification-compose-row">
           <label>Type<select id="announcement-category"><option value="ANNOUNCEMENT">Announcement</option><option value="UPDATE">Product update</option><option value="MAINTENANCE">Maintenance notice</option></select></label>
           <label>Audience<select id="announcement-audience"><option value="ALL">All student accounts</option></select></label>
@@ -39,9 +40,9 @@
         <button class="notification-primary-button" type="submit" id="send-announcement">Publish notification</button>
       </form>
     </section>
-    <div class="notification-list-toolbar"><span id="notification-count">Loading notificationsâ€¦</span><button id="refresh-notifications" type="button">Refresh</button></div>
+    <div class="notification-list-toolbar"><span id="notification-count">Loading notifications…</span><button id="refresh-notifications" type="button">Refresh</button></div>
     <section id="notification-list" class="notification-list" aria-live="polite" aria-busy="true">
-      <div class="notification-loading">Loading your notificationsâ€¦</div>
+      <div class="notification-loading">Loading your notifications…</div>
     </section>
   </main>
   <script src="notifications.js"></script>

@@ -3,28 +3,28 @@
   color-scheme: dark;
 
   /* Semantic brand and surface tokens */
-  --color-brand-yellow: #F4D35E;
-  --color-brand-yellow-hover: #E7B92F;
-  --color-brand-yellow-soft: #3A3014;
-  --color-brand-green: #16A34A;
-  --color-brand-green-hover: #15803D;
-  --color-brand-green-soft: #102B1C;
-  --color-brand-white: #FFFFFF;
-  --color-brand-white-secondary: #D4D4D4;
-  --color-text-on-brand: #090B09;
-  --color-bg: #090B09;
-  --color-surface: #101410;
-  --color-card: #151A15;
-  --color-elevated: #1D241D;
-  --color-border: #343B37;
-  --color-text-muted: #9CA39C;
-  --st-accent-rgb: 244, 211, 94;
-  --st-green-rgb: 22, 163, 74;
-  --st-bg-rgb: 9, 11, 9;
-  --st-surface-rgb: 16, 20, 16;
-  --st-raised-rgb: 21, 26, 21;
-  --st-interactive-rgb: 29, 36, 29;
-  --st-border-rgb: 41, 49, 41;
+  --color-brand-yellow: #E9C75A;
+  --color-brand-yellow-hover: #D3B34F;
+  --color-brand-yellow-soft: var(--st-section);
+  --color-brand-green: #E9C75A;
+  --color-brand-green-hover: #D3B34F;
+  --color-brand-green-soft: var(--st-section);
+  --color-brand-white: var(--st-ink);
+  --color-brand-white-secondary: var(--st-muted);
+  --color-text-on-brand: var(--st-primary-ink);
+  --color-bg: var(--st-page);
+  --color-surface: var(--st-section);
+  --color-card: var(--st-card);
+  --color-elevated: var(--st-section);
+  --color-border: var(--st-border-color);
+  --color-text-muted: var(--st-muted);
+  --st-accent-rgb: 233, 199, 90;
+  --st-green-rgb: 233, 199, 90;
+  --st-bg-rgb: 241, 239, 232;
+  --st-surface-rgb: 241, 239, 232;
+  --st-raised-rgb: 255, 255, 255;
+  --st-interactive-rgb: 241, 239, 232;
+  --st-border-rgb: 220, 217, 208;
 
   /* Compatibility aliases for existing page-specific components. */
   --st-bg: var(--color-bg);
@@ -97,6 +97,14 @@
   --ui-accent: var(--st-accent);
   --ui-accent-strong: var(--st-accent);
   --ui-radius: var(--st-radius-lg);
+}
+
+html[data-theme="dark"] {
+  --st-bg-rgb: 16, 16, 16;
+  --st-surface-rgb: 16, 16, 16;
+  --st-raised-rgb: 26, 26, 26;
+  --st-interactive-rgb: 16, 16, 16;
+  --st-border-rgb: 50, 49, 46;
 }
 
 html {

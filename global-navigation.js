@@ -38,35 +38,41 @@
     for (let i = routes.length - 1; i >= 0; i--) if (routes[i][0] === "University Dashboard") routes.splice(i, 1);
   }
 
-  const icons = {
+  const inlineIconPaths = {
     home:'<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/>',
+    search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     focus:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
     menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+    theme:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
     user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-    learn:'<path d="M12 18V5"/><path d="M15 13a4 4 0 0 1-3-4 4 4 0 0 1-3 4"/><path d="M18 7a3 3 0 0 0-6-2 3 3 0 0 0-6 2 3 3 0 0 0-1 5 3 3 0 0 0 2 5 3 3 0 0 0 5 2 3 3 0 0 0 5-2 3 3 0 0 0 2-5 3 3 0 0 0-1-5Z"/>',
-    challenge:'<path d="M8 4 5 8l7 12 7-12-3-4H8Z"/><path d="m5 8 7 2 7-2M12 10v10"/>',
+    brain:'<path d="M12 18V5"/><path d="M15 13a4 4 0 0 1-3-4 4 4 0 0 1-3 4"/><path d="M18 7a3 3 0 0 0-6-2 3 3 0 0 0-6 2 3 3 0 0 0-1 5 3 3 0 0 0 2 5 3 3 0 0 0 5 2 3 3 0 0 0 5-2 3 3 0 0 0 2-5 3 3 0 0 0-1-5Z"/>',
+    trophy:'<path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 12v5M8 21h8M9 17h6"/>',
     quiz:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16h3"/>',
-    subjects:'<path d="M4 5h16M4 12h16M4 19h16"/><circle cx="7" cy="5" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="7" cy="19" r="1"/>',
-    scores:'<path d="M4 19V5M4 19h16"/><path d="m7 15 3-4 3 2 5-7"/>',
-    reports:'<path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
-    tutor:'<path d="M12 3 2.5 8 12 13l9.5-5L12 3Z"/><path d="M6 11v5c4 3 8 3 12 0v-5M22 8v7"/>',
-    videos:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
-    memory:'<path d="M12 3a4 4 0 0 0-7 3 4 4 0 0 0-1 7 4 4 0 0 0 4 7h4V3Z"/><path d="M12 3a4 4 0 0 1 7 3 4 4 0 0 1 1 7 4 4 0 0 1-4 7h-4M8 9h.01M16 9h.01M8 14h.01M16 14h.01"/>',
-    planner:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    notes:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
+    book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5V22M8 7h8M8 11h8"/>',
+    chart:'<path d="M3 3v18h18"/><path d="M8 16v-4M13 16V7M18 16V9"/>',
+    video:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
+    memory:'<path d="M12 3a4 4 0 0 0-7 3 4 4 0 0 0-1 7 4 4 0 0 0 4 7h4V3Z"/><path d="M12 3a4 4 0 0 1 7 3 4 4 0 0 1 1 7 4 4 0 0 1-4 7h-4"/>',
+    planner:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+    notes:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/>',
     university:'<path d="m2 9 10-6 10 6-10 6L2 9Z"/><path d="M6 11v6c4 3 8 3 12 0v-6M22 9v7"/>',
-    notifications:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
-    support:'<path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8M8 13h5"/>',
-    settings:'<circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 4-2-1-2 1v2H9v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V4h6v2l2 1 2-1 2 4-2 1v2Z"/>',
+    notification:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+    messages:'<path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/>',
+    settings:'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/>',
     install:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v8m-3-3 3 3 3-3M8 17h8"/>',
     more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
   };
-  const icon = (name) => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (icons[name] || icons.more) + '</svg>';
+  const iconAliases = { home:"home", search:"search", focus:"focus", menu:"menu", theme:"theme", user:"user", learn:"brain", challenge:"trophy", quiz:"quiz", subjects:"book", scores:"chart", reports:"chart", tutor:"brain", videos:"video", memory:"memory", planner:"planner", notes:"notes", university:"university", notifications:"notification", support:"messages", settings:"settings", install:"install", more:"more" };
+  const icon = name => {
+    const key = iconAliases[name] || "more";
+    if (window.StudyTracerIcons?.svg) return window.StudyTracerIcons.svg(key, { size: 20 });
+    return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (inlineIconPaths[key] || inlineIconPaths.more) + '</svg>';
+  };
   const file = location.pathname.split("/").pop() || "dashboard.html";
   if (file.startsWith("admin-")) routes.push(["Admin AI","admin-ai.html","more"],["Admin setup","admin-setup.html","more"],["Admin support","admin-support.html","more"]);
   const authPage = file === "login.html" || file === "register.html";
   const brandMarkSvg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 9.5 10.5 13.5 13 20 6.5"/><circle cx="20" cy="6.5" r="1.4" fill="currentColor" stroke="none"/></svg>';
-  const currentTitle = (document.title || "Academic Tracker").replace(/^(?:Academic Tracker|Academic Tracker)\s*[·|—-]\s*/i, "").replace(/\s*[·|—-]\s*(?:Academic Tracker|Academic Tracker).*$/i, "").trim() || "Workspace";
+  let currentTitle = (document.title || "Academic Tracker").replace(/^(?:Academic Tracker|Academic Tracker)\s*[·|—-]\s*/i, "").replace(/\s*[·|—-]\s*(?:Academic Tracker|Academic Tracker).*$/i, "").trim() || "Workspace";
+  if (initialFile === "ai-tutor.html") currentTitle = "AI Tutor";
   const header = document.createElement("header");
   header.className = "at-global-header";
   header.setAttribute("aria-label","Academic Tracker navigation");
@@ -75,10 +81,16 @@
       <span class="at-nav-brand-mark" aria-hidden="true">${brandMarkSvg}</span><span class="at-nav-brand-name">Academic <span>Tracker</span></span>
     </a>
     <p class="at-nav-page-title" aria-current="page"></p>
+    <form class="at-nav-search" id="at-nav-search" role="search">
+      <span class="at-nav-search-icon" aria-hidden="true">${icon("search")}</span>
+      <input id="at-nav-search-input" type="search" autocomplete="off" placeholder="Search pages" aria-label="Search existing pages" aria-controls="at-nav-search-results">
+      <div class="at-nav-search-results" id="at-nav-search-results" hidden></div>
+    </form>
     <div class="at-nav-actions">
       <button class="at-nav-icon-button at-nav-notification-button" id="at-nav-notifications" type="button" aria-label="Notifications" title="Notifications"><span class="at-nav-notification-icon">${icon("notifications")}</span><span class="at-nav-notification-dot" id="at-nav-notification-dot" hidden></span></button>
+      <a class="at-nav-icon-button at-nav-profile-link" href="profile.html" aria-label="Profile &amp; settings" title="Profile &amp; settings">${icon("user")}</a>
+      <button class="at-nav-icon-button st-theme-control at-nav-theme-toggle" id="at-nav-theme-toggle" type="button" aria-label="Color theme: System. Click to switch theme." title="Color theme: System">${icon("theme")}<span class="at-nav-theme-label">System</span></button>
       <button class="at-nav-icon-button" id="at-nav-menu-toggle" type="button" aria-label="Open page menu" aria-expanded="false" aria-controls="at-nav-menu">${icon("menu")}</button>
-      <button class="at-nav-icon-button" id="at-nav-profile-toggle" type="button" aria-label="Open account menu" aria-expanded="false" aria-controls="at-nav-profile-menu">${icon("user")}</button>
     </div>
     <div class="at-nav-popover at-nav-menu" id="at-nav-menu" hidden>
       <div class="at-nav-menu-heading">Your workspace</div>
@@ -88,17 +100,57 @@
       <button type="button" id="at-nav-install-app" data-at-install-app>${icon("install")}<span>Install as App</span></button>
       <div class="at-nav-menu-separator"></div>
       <a href="index.html">Website home</a>
-      ${authPage ? '<a href="login.html">Log in</a><a href="register.html">Create account</a>' : ""}
-    </div>
-    <div class="at-nav-popover at-nav-menu" id="at-nav-profile-menu" hidden>
+      <div class="at-nav-menu-separator"></div>
       <div class="at-nav-menu-heading">Account</div>
-      <a href="profile.html">Profile & settings</a>
-      <a href="support.html">Help & support</a>
+      <a href="profile.html">Profile &amp; settings</a>
+      <a href="support.html">Help &amp; support</a>
       ${authPage ? '<a href="login.html">Log in</a><a href="register.html">Create account</a>' : '<button type="button" id="at-nav-signout" class="at-nav-danger">Sign out</button>'}
-    </div>`;
+    </div>
+    `;
   const titleNode = header.querySelector(".at-nav-page-title");
   titleNode.textContent = currentTitle;
   document.body.insertBefore(header, document.body.firstChild);
+
+  const searchForm = header.querySelector("#at-nav-search");
+  const searchInput = header.querySelector("#at-nav-search-input");
+  const searchResults = header.querySelector("#at-nav-search-results");
+  const searchableRoutes = [
+    ["Dashboard","dashboard.html"], ["AI Tutor","ai-tutor.html"], ["Notes","notes.html"],
+    ["Quiz","ai-quiz-setup.html"], ["Study Plan","study-plan.html"], ["Videos","educational-videos.html"],
+    ["Profile","profile.html"], ["Settings","dashboard.html?view=settings"],
+    ["English Studio","english-studio.html"], ["Memory Mastery","memory-mastery.html"],
+    ["Notifications","notifications.html"], ["Support","support.html"]
+  ];
+  const closeSearchResults = () => { searchResults.hidden = true; };
+  searchForm?.addEventListener("submit", event => event.preventDefault());
+  searchInput?.addEventListener("input", () => {
+    const query = searchInput.value.trim().toLowerCase();
+    if (!query) { closeSearchResults(); return; }
+    const matches = searchableRoutes.filter(([label]) => label.toLowerCase().includes(query)).slice(0, 6);
+    searchResults.replaceChildren();
+    if (!matches.length) {
+      const empty = document.createElement("a");
+      empty.href = "#";
+      empty.textContent = "No matching existing pages";
+      empty.addEventListener("click", event => event.preventDefault());
+      searchResults.append(empty);
+    } else {
+      matches.forEach(([label, href]) => {
+        const link = document.createElement("a");
+        link.href = href;
+        link.textContent = label;
+        searchResults.append(link);
+      });
+    }
+    searchResults.hidden = false;
+  });
+  searchInput?.addEventListener("keydown", event => {
+    if (event.key === "Escape") { closeSearchResults(); searchInput.blur(); }
+  });
+  document.addEventListener("click", event => {
+    if (!searchForm?.contains(event.target)) closeSearchResults();
+  });
+  document.querySelectorAll(".st-theme-control--floating").forEach(node => node.remove());
 
   // Keep legacy handlers in the DOM, but prevent duplicate headers and navigation.
   document.querySelectorAll("header:not(.at-global-header)").forEach(el => {
@@ -115,9 +167,9 @@
   bottom.setAttribute("aria-label","Primary mobile navigation");
   bottom.innerHTML = `
     <a href="${isHigherTrack ? "university-dashboard.html" : "dashboard.html"}" data-at-bottom="home">${icon("home")}<span class="at-nav-label">Home</span></a>
-    <a href="study-plan.html" data-at-bottom="planner">${icon("planner")}<span class="at-nav-label">Planner</span></a>
-    <a href="ai-learning.html" data-at-bottom="learn">${icon("learn")}<span class="at-nav-label">AI Learn</span></a>
-    <a href="ai-quiz-setup.html" data-at-bottom="quiz">${icon("quiz")}<span class="at-nav-label">Only Quiz</span></a>
+    <a href="ai-learning.html" data-at-bottom="learn">${icon("learn")}<span class="at-nav-label">Learn</span></a>
+    <a href="study-plan.html" data-at-bottom="planner">${icon("planner")}<span class="at-nav-label">Plan</span></a>
+    <a href="profile.html" data-at-bottom="profile">${icon("user")}<span class="at-nav-label">Profile</span></a>
     <button type="button" id="at-nav-more-toggle" data-at-bottom="more" aria-label="Open more pages" aria-expanded="false" aria-controls="at-nav-menu">${icon("more")}<span class="at-nav-label">More</span></button>`;
   document.body.appendChild(bottom);
 
@@ -128,9 +180,7 @@
   document.body.appendChild(notesScript);
 
   const menuToggle = header.querySelector("#at-nav-menu-toggle");
-  const profileToggle = header.querySelector("#at-nav-profile-toggle");
   const menu = header.querySelector("#at-nav-menu");
-  const profileMenu = header.querySelector("#at-nav-profile-menu");
   const moreToggle = bottom.querySelector("#at-nav-more-toggle");
   const notificationToggle = header.querySelector("#at-nav-notifications");
   if (!localStorage.getItem("academic-tracker-token")) notificationToggle.hidden = true;
@@ -216,7 +266,6 @@
   const closeAll = () => {
     document.body.classList.remove("at-nav-menu-open");
     setOpen(menu,menuToggle,false);
-    setOpen(profileMenu,profileToggle,false);
     moreToggle.setAttribute("aria-expanded","false");
     lastMenuTrigger = null;
   };
@@ -237,12 +286,6 @@
       menu.scrollTop = 0;
     }
   });
-  profileToggle.addEventListener("click", () => {
-    const open = profileMenu.hidden;
-    closeAll();
-    setOpen(profileMenu,profileToggle,open);
-    if (open) lastMenuTrigger = profileToggle;
-  });
   installButton.addEventListener("click", () => {
     closeAll();
     if (typeof window.ATInstallApp === "function") {
@@ -257,21 +300,20 @@
     if (!header.contains(event.target) && !bottom.contains(event.target)) closeAll();
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && (!menu.hidden || !profileMenu.hidden)) {
+    if (event.key === "Escape" && !menu.hidden) {
       const trigger = lastMenuTrigger;
       closeAll();
       if (trigger && trigger.isConnected) trigger.focus();
     }
   });
   menu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeAll));
-  profileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeAll));
 
   const currentView = new URLSearchParams(location.search).get("view");
   const normalizedFile = file === "ai-tutor.html" ? "ai-learning.html" : file === "quiz.html" ? "ai-quiz-setup.html" : file;
   const bottomTarget = (normalizedFile === "dashboard.html" || (isHigherTrack && normalizedFile === "university-dashboard.html")) ? "home" :
     normalizedFile === "study-plan.html" ? "planner" :
     normalizedFile === "ai-learning.html" ? "learn" :
-    normalizedFile === "ai-quiz-setup.html" ? "quiz" : "more";
+    normalizedFile === "profile.html" ? "profile" : "more";
   bottom.querySelectorAll("[data-at-bottom]").forEach(el => {
     const active = el.dataset.atBottom === bottomTarget;
     if (active) { el.classList.add("at-nav-active"); el.setAttribute("aria-current","page"); }
@@ -443,16 +485,26 @@
       }
       return { item, active: false };
     };
-    links.forEach(link => {
-      const label = link.querySelector('span')?.textContent.trim() || link.textContent.trim();
-      if (aiToolLabels.has(label)) {
-        const { item, active } = makeSidebarItem(link);
-        aiSubnav.append(item);
-        aiGroupActive = aiGroupActive || active;
-      } else {
+    if (!file.startsWith("admin-")) {
+      const exactLinks = [
+        ["Dashboard", isHigherTrack ? "university-dashboard.html" : "dashboard.html", "home"],
+        ["AI Tutor", "ai-tutor.html", "tutor"],
+        ["Notes", "notes.html", "notes"],
+        ["Quiz", "ai-quiz-setup.html", "quiz"],
+        ["Study Plan", "study-plan.html", "planner"],
+        ["Videos", "educational-videos.html", "videos"],
+        ["Profile", "profile.html", "user"],
+        ["Settings", "dashboard.html?view=settings", "settings"]
+      ];
+      exactLinks.forEach(([label, href, key]) => {
+        const link = document.createElement("a");
+        link.href = href;
+        link.innerHTML = icon(key) + "<span>" + label + "</span>";
         nav.append(makeSidebarItem(link).item);
-      }
-    });
+      });
+    } else {
+      links.forEach(link => nav.append(makeSidebarItem(link).item));
+    }
     aiGroup.classList.toggle('is-expanded', aiGroupActive);
     aiToggle.classList.toggle('is-active', aiGroupActive);
     aiToggle.setAttribute('aria-expanded', String(aiGroupActive));
@@ -466,7 +518,18 @@
         const expanded = aiToggle.getAttribute('aria-expanded') === 'true';
         aiToggle.setAttribute('aria-expanded', String(!expanded));
         aiGroup.classList.toggle('is-expanded', !expanded);
-        aiSubnav.hidden = expanded;
+        if (expanded) {
+          aiSubnav.classList.add('is-closing');
+          window.setTimeout(() => {
+            aiSubnav.hidden = true;
+            aiSubnav.classList.remove('is-closing');
+            window.StudyTracerMotion?.updateIndicators?.();
+          }, window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : 180);
+        } else {
+          aiSubnav.classList.remove('is-closing');
+          aiSubnav.hidden = false;
+          requestAnimationFrame(() => window.StudyTracerMotion?.updateIndicators?.());
+        }
       });
     }
     const brand = document.createElement('a');
@@ -475,7 +538,7 @@
     brand.innerHTML = '<span class="at-nav-brand-mark">A</span><span>Academic <b>Tracker</b></span>';
     const footer = document.createElement('div');
     footer.className = 'at-app-sidebar-footer';
-    footer.innerHTML = '<a href="profile.html">' + icon('user') + '<span>Profile &amp; settings</span></a><a href="index.html">' + icon('home') + '<span>Website home</span></a>';
+    footer.innerHTML = '<a href="index.html">' + icon('home') + '<span>Website home</span></a>';
     appSidebar.append(brand, nav, footer);
     document.body.insertBefore(appSidebar, document.body.firstChild);
     document.body.classList.add('at-has-generated-sidebar');
@@ -527,6 +590,7 @@
       if (sidebarNative) sidebarNative.closest('.app-shell, .uni-shell')?.classList.toggle('is-sidebar-collapsed');
       else appSidebar.classList.toggle('is-collapsed');
       syncAppSidebar();
+      window.setTimeout(() => window.StudyTracerMotion?.updateIndicators?.(), 240);
     } else if (appSidebar.classList.contains('is-drawer-open')) closeAppSidebar(false);
     else {
       appSidebar.classList.add('is-drawer-open');

@@ -143,7 +143,7 @@
     $("task-title").textContent = action === "quiz" ? "Set up your quiz" : copy.title;
     $("task-description").textContent = action === "quiz" ? "Create practice questions from a subject, topic or your own notes." : copy.description;
     $("content-label").textContent = copy.label;
-    $("content").placeholder = copy.placeholder;
+    $("content").placeholder = document.body.classList.contains("ai-tutor-page") && action === "tutor" ? "Ask anything…" : copy.placeholder;
     $("submit-label").textContent = copy.button;
     $("result-title").textContent = action === "quiz" ? "Your quiz" : copy.result;
     const quizOptions = $("quiz-options");
@@ -439,9 +439,21 @@
     if (pendingTutorMessage) {
       state.conversation.push(pendingTutorMessage);
       renderTutorConversation($("result-content"), topic || content, ($("subject")?.value || "").trim());
+      const thinkingCard = el("article", "tutor-message tutor-message-tutor at-tutor-message-enter");
+      thinkingCard.id = "tutor-thinking-indicator";
+      thinkingCard.setAttribute("role", "status");
+      thinkingCard.setAttribute("aria-label", "AI Tutor is thinking");
+      thinkingCard.append(el("p", "tutor-message-label", "AI TUTOR"));
+      const bubble = el("div", "at-thinking-bubble");
+      const dots = el("span", "at-thinking");
+      dots.setAttribute("aria-hidden", "true");
+      dots.append(el("i"), el("i"), el("i"));
+      bubble.append(dots, el("span", "", "Thinking through your question…"));
+      thinkingCard.append(bubble);
+      $("result-content").append(thinkingCard);
       $("result-title").textContent = "Your tutoring conversation";
       $("result-panel").hidden = false;
-      $("result-content").lastElementChild?.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
+      thinkingCard.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
     } else {
       $("result-panel").hidden = true;
     }
@@ -482,6 +494,10 @@
             body: JSON.stringify({ data: { subject: ($("subject")?.value || "").trim(), topic: String(topic || content).slice(0, 160), messages: state.conversation.slice(-10).map(message => ({ ...message, content: String(message.content || "").slice(0, 1800) })), updatedAt: new Date().toISOString() } })
           }).then(() => api("/api/learning/progress/award", { method: "POST", body: JSON.stringify({ action: "tutor-session-completed", reference: state.conversationId }) })).catch(error => { console.warn("Could not save tutor conversation or award learning XP", error); setNotice("Your tutor reply is ready, but account sync or XP could not be confirmed.", true); });
           renderTutorConversation($("result-content"), topic || content, ($("subject")?.value || "").trim());
+          const latestTutorBody = $("result-content").querySelector(".tutor-message-tutor:last-of-type .tutor-message-body");
+          if (latestTutorBody && window.StudyTracerMotion?.streamText) {
+            window.StudyTracerMotion.streamText(latestTutorBody, renderSafeMarkdown, state.answer);
+          }
           $("result-title").textContent = "Your tutoring conversation";
           $("content").value = "";
           $("char-count").textContent = "0 / 12,000 characters";

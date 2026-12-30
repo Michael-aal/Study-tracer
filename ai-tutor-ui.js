@@ -99,7 +99,9 @@
 
   message.addEventListener("input", () => {
     message.style.height = "auto";
-    message.style.height = Math.min(message.scrollHeight, 160) + "px";
+    const maxHeight = 124;
+    message.style.height = Math.min(message.scrollHeight, maxHeight) + "px";
+    message.style.overflowY = message.scrollHeight > maxHeight ? "auto" : "hidden";
   });
   message.addEventListener("keydown", event => {
     if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;

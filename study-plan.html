@@ -2,7 +2,8 @@
 <html lang="en" data-theme="dark"><head>
   <meta charset="utf-8">
   <script src="theme-init.js"></script>
-  <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090B09"><title>Study Planner Â· Academic Tracker</title>
+  <script src="icon-system.js" defer></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F1EFE8"><title>Study Planner · Academic Tracker</title>
 <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="study-tools.css"><link rel="stylesheet" href="study-planner-import.css"><link rel="stylesheet" href="global-navigation.css">
 
   <link rel="stylesheet" href="tool-video-background.css">
@@ -11,17 +12,17 @@
     <script src="global-theme.js" data-global-theme defer></script>
 </head>
 <body data-tool-video="study-plan" class="study-planner-page"><main class="study-tool-main">
-<a class="tool-back" href="ai-learning.html">â† AI Learning</a>
-<section class="study-tool-intro"><span class="tool-eyebrow">YOUR TIME, YOUR PLAN</span><h1>Study <span>Planner</span></h1><p>Plan when you will study and get reminders. This is a schedule toolâ€”not a quiz generator.</p></section>
+<a class="tool-back" href="ai-learning.html">← AI Learning</a>
+<section class="study-tool-intro"><span class="tool-eyebrow">YOUR TIME, YOUR PLAN</span><h1>Study <span>Planner</span></h1><p>Plan when you will study and get reminders. This is a schedule tool—not a quiz generator.</p></section>
 
 <section class="planner-import-hub tool-card" aria-labelledby="planner-create-heading">
-  <div class="planner-card-heading"><div><span class="tool-eyebrow">ONE PLANNER Â· TWO WAYS</span><h2 id="planner-create-heading">Create your timetable</h2><p>Import your school timetable or enter study sessions yourself. Both end up in the same schedule below.</p></div></div>
+  <div class="planner-card-heading"><div><span class="tool-eyebrow">ONE PLANNER · TWO WAYS</span><h2 id="planner-create-heading">Create your timetable</h2><p>Import your school timetable or enter study sessions yourself. Both end up in the same schedule below.</p></div></div>
   <div class="planner-create-options">
-    <article class="planner-create-option"><div class="planner-option-icon" aria-hidden="true">â–¤</div><h3>Convert PDF to timetable</h3><p>Extract days, subjects and times from a text-based PDF, review the rows, then add the confirmed sessions.</p>
+    <article class="planner-create-option"><div class="planner-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><h3>Convert PDF to timetable</h3><p>Extract days, subjects and times from a text-based PDF, review the rows, then add the confirmed sessions.</p>
       <label class="planner-upload-control" for="planner-pdf-file">Choose timetable PDF<input id="planner-pdf-file" type="file" accept="application/pdf,.pdf"></label>
       <p class="planner-import-hint">Scanned/image-only PDFs may need OCR and may not extract automatically.</p>
     </article>
-    <article class="planner-create-option"><div class="planner-option-icon" aria-hidden="true">ï¼‹</div><h3>Enter it manually</h3><p>Add one study session at a time, including the topic, date, time and reminder.</p><button type="button" class="secondary-tool-button" id="planner-manual-focus">Add a session manually</button></article>
+    <article class="planner-create-option"><div class="planner-option-icon" aria-hidden="true">+</div><h3>Enter it manually</h3><p>Add one study session at a time, including the topic, date, time and reminder.</p><button type="button" class="secondary-tool-button" id="planner-manual-focus">Add a session manually</button></article>
   </div>
   <div id="planner-pdf-status" class="tool-status" role="status" aria-live="polite"></div>
   <section id="planner-pdf-review" class="planner-pdf-review" hidden aria-labelledby="planner-pdf-review-heading">
@@ -31,14 +32,14 @@
   </section>
 </section>
 <section class="planner-layout">
-<section class="tool-card planner-form-card"><div class="planner-card-heading"><div><span class="tool-eyebrow">ADD A SESSION</span><h2>Schedule study time</h2></div><span class="planner-clock" aria-hidden="true">â—·</span></div>
+<section class="tool-card planner-form-card"><div class="planner-card-heading"><div><span class="tool-eyebrow">ADD A SESSION</span><h2>Schedule study time</h2></div><span class="planner-clock" aria-hidden="true">◷</span></div>
 <form id="planner-form">
 <label>What are you studying?<input id="planner-title" maxlength="120" placeholder="e.g. Revise quadratic equations" required></label>
 <div class="summary-fields"><label>Subject<input id="planner-subject" maxlength="100" placeholder="e.g. Mathematics"></label><label>Day / date<input id="planner-date" type="date" required></label></div>
 <div class="summary-fields"><label>Start time<input id="planner-start" type="time" required></label><label>End time<input id="planner-end" type="time" required></label></div>
 <label>Repeat session<select id="planner-repeat"><option value="none">Does not repeat</option><option value="daily">Every day</option><option value="weekly">Every week on this day</option></select></label>
 <label>Remind me<select id="planner-remind"><option value="0">At start time</option><option value="5">5 minutes before</option><option value="10">10 minutes before</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option></select></label>
-<button class="primary-tool-button" type="submit">ï¼‹ Save study session</button>
+<button class="primary-tool-button" type="submit">+ Save study session</button>
 <p id="planner-message" class="tool-status" role="status"></p>
 </form></section>
 <section class="tool-card planner-sessions-card"><div class="planner-card-heading"><div><span class="tool-eyebrow">YOUR SCHEDULE</span><h2>Upcoming sessions</h2><p>Sessions are saved on this device and account browser.</p></div><button id="enable-notifications" type="button" class="secondary-tool-button">Enable reminders</button></div>

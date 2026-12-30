@@ -1,4 +1,4 @@
-/* Focused mobile landing-page polish. Loaded after legacy landing styles to avoid cascade conflicts. */
+﻿/* Focused mobile landing-page polish. Loaded after legacy landing styles to avoid cascade conflicts. */
 @media (max-width: 720px) {
   html, body {
     width: 100%;
@@ -119,7 +119,7 @@
     justify-content: center;
     margin-top: 4px !important;
     min-height: 46px;
-    color: #fff !important;
+    color: var(--st-ink) !important;
   }
 
   .section-wrap {

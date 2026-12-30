@@ -1,4 +1,4 @@
-/* Dark-mode consistency guard for every Academic Tracker route.
+﻿/* Dark-mode consistency guard for every Academic Tracker route.
    White text is allowed; white/light surfaces are not. */
 html[data-theme="dark"] {
   color-scheme: dark !important;
@@ -74,7 +74,7 @@ html[data-theme="dark"] :where(a,.form-meta a,.inline-link,.auth-switch a,.terms
 html[data-theme="dark"] :where(.button,.btn,.button-primary,.primary,.submit-button,.cta-button,.btn-primary,button[type="submit"]) {
   background: linear-gradient(135deg,var(--st-accent),var(--st-accent)) !important;
   color: var(--st-text) !important;
-  border-color: var(--st-accent) !important;
+  border-color: var(--st-accent-text) !important;
 }
 html[data-theme="dark"] :where(.secondary,.button-secondary,.icon-button,.menu-trigger,.menu-toggle,.show-password,.at-theme-toggle,.calc-key,.track-card) {
   color: var(--st-text) !important;
@@ -129,7 +129,7 @@ html[data-theme="dark"] .at-notes-drawer {
 
 
 /* -------------------------------------------------------------------------
-   Global contrast audit — dark theme hardening.
+   Global contrast audit â€” dark theme hardening.
    Keep every known light utility surface dark in dark mode, including nodes
    inserted later by feature scripts. Light theme rules are intentionally untouched.
    ------------------------------------------------------------------------- */
@@ -164,7 +164,7 @@ html[data-theme="dark"] :where(select option, optgroup) {
 }
 html[data-theme="dark"] :where(input, textarea, select, [contenteditable="true"]) {
   color: var(--st-text) !important;
-  caret-color: var(--st-accent) !important;
+  caret-color: var(--st-accent-text) !important;
   background-color: var(--st-surface) !important;
   border-color: var(--st-border) !important;
 }
@@ -203,7 +203,7 @@ html[data-theme="dark"] #at-nav-menu #at-nav-install-app:hover,
 html[data-theme="dark"] #at-nav-menu #at-nav-install-app:focus-visible {
   color: var(--st-text) !important;
   background: var(--st-green) !important;
-  border-color: var(--st-accent) !important;
+  border-color: var(--st-accent-text) !important;
 }
 
 /* Keep the floating Quick Notes launcher from covering an open navigation menu. */
@@ -217,8 +217,8 @@ html[data-theme="dark"] .at-notes-launcher {
   color: var(--st-text-on-brand) !important;
   -webkit-text-fill-color: var(--st-text-on-brand) !important;
   background: linear-gradient(135deg,var(--st-accent),var(--st-accent)) !important;
-  background-color: var(--st-accent) !important;
-  border-color: var(--st-accent) !important;
+  background-color: var(--st-accent-text) !important;
+  border-color: var(--st-accent-text) !important;
 }
 html[data-theme="dark"] .at-nav-popover {
   z-index: 1301 !important;
@@ -259,9 +259,9 @@ html[data-theme="dark"] :where(
   [class*="bg-zinc-50"],[class*="bg-neutral-50"],[class*="bg-stone-50"],
   [class*="bg-slate-100"],[class*="bg-gray-100"],[class*="bg-zinc-100"],
   [class*="bg-neutral-100"],[class*="bg-stone-100"],
-  [style*="background: white"],[style*="background-color: white"],
+  [style*="background: white"],[style*="background-color: var(--st-ink)"],
   [style*="background:#fff"],[style*="background: #fff"],
-  [style*="background-color:#fff"],[style*="background-color: #fff"],
+  [style*="background-color:var(--st-ink)"],[style*="background-color: var(--st-ink)"],
   [style*="background: rgb(255, 255, 255)"],
   [style*="background-color: rgb(255, 255, 255)"]
 ) {
@@ -277,9 +277,9 @@ html[data-theme="dark"] :where(
   [class*="bg-zinc-50"],[class*="bg-neutral-50"],[class*="bg-stone-50"],
   [class*="bg-slate-100"],[class*="bg-gray-100"],[class*="bg-zinc-100"],
   [class*="bg-neutral-100"],[class*="bg-stone-100"],
-  [style*="background: white"],[style*="background-color: white"],
+  [style*="background: white"],[style*="background-color: var(--st-ink)"],
   [style*="background:#fff"],[style*="background: #fff"],
-  [style*="background-color:#fff"],[style*="background-color: #fff"],
+  [style*="background-color:var(--st-ink)"],[style*="background-color: var(--st-ink)"],
   [style*="background: rgb(255, 255, 255)"],
   [style*="background-color: rgb(255, 255, 255)"]
 ) :where(h1,h2,h3,h4,h5,h6,p,span,strong,em,small,label,li,a,svg) {

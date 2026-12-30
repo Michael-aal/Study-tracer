@@ -1,21 +1,18 @@
 ﻿<!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-
   <meta charset="utf-8">
   <script src="theme-init.js"></script>
+  <script src="icon-system.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090B09">
-  <meta name="description" content="Academic Tracker is a calm, dark-mode academic workspace to organize subjects, track scores and GPA/CGPA, plan study sessions, and revise with focused AI tools.">
+  <meta name="theme-color" content="#F1EFE8">
+  <meta name="description" content="Academic Tracker helps secondary school and university students organize subjects, track scores and GPA/CGPA, plan study sessions, and revise with focused AI tools.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="landing-study-tracer.css">
-
-  <title>Academic Tracker â€” Calm academic tracking &amp; study workspace</title>
-  <link rel="stylesheet" href="landing-professional.css">
-
   <link rel="stylesheet" href="tokens.css">
-    <script src="global-theme.js" data-global-theme defer></script>
+  <link rel="stylesheet" href="landing-professional.css">
+  <script src="global-theme.js" data-global-theme defer></script>
+  <title>Academic Tracker — Study smarter, track clearly, perform better</title>
 </head>
 <body class="st-landing">
   <header class="st-header">
@@ -28,6 +25,7 @@
       </a>
       <nav class="st-nav" id="site-nav" aria-label="Primary navigation">
         <a href="#features">Features</a>
+        <a href="#study-in-action">Studying</a>
         <a href="#preview">Preview</a>
         <a href="#how-it-works">How it works</a>
         <a href="#faq">FAQ</a>
@@ -35,6 +33,9 @@
       <div class="st-nav-actions">
         <a class="st-btn st-btn-secondary st-btn-sm" href="login.html">Log in</a>
         <a class="st-btn st-btn-primary st-btn-sm" href="register.html">Get started</a>
+        <button class="st-theme-control at-nav-icon-button" id="landing-theme-toggle" type="button" data-theme-control-icon-only="true" aria-label="Switch color theme" title="Switch color theme">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </button>
         <button class="st-menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -43,32 +44,31 @@
   </header>
 
   <main id="home">
-    <section class="st-hero st-hero-image-led">
-      <div class="st-container">
-        <div class="st-hero-stage reveal visible">
-          <img class="st-hero-image" src="assets/hero-study-tracer.jpg" alt="A calm, violet-lit study workspace with a laptop, notebook and desk accessories" width="1280" height="720" fetchpriority="high">
-          <div class="st-hero-shade" aria-hidden="true"></div>
-          <div class="st-hero-copy">
-            <p class="st-eyebrow"><span class="st-eyebrow-dot" aria-hidden="true"></span> Your academic command centre</p>
-            <h1>Make your progress<br><span class="st-gradient-text">impossible to miss.</span></h1>
-            <p class="st-hero-lede">
-              Bring subjects, assessments, GPA/CGPA, notes, study plans and AI revision into one clear workspace. Know where you stand, then decide what to work on next.
-            </p>
-            <div class="st-hero-actions">
-              <a class="st-btn st-btn-primary" href="register.html">
-                Start tracking
-                <svg class="st-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <a class="st-btn st-btn-glass" href="login.html">Log in</a>
-            </div>
-            <p class="st-hero-note">One focused space for secondary school and university.</p>
+    <section class="st-hero">
+      <div class="st-container st-hero-grid">
+        <div class="st-hero-copy reveal visible">
+          <p class="st-eyebrow"><span class="st-eyebrow-dot" aria-hidden="true"></span> Intelligent academic workspace</p>
+          <h1>Study with focus.<br><span class="st-highlight">Track every result.</span></h1>
+          <p class="st-hero-lede">
+            Academic Tracker helps students organize subjects, record scores and GPA/CGPA, plan revision sessions, and learn with AI-powered study tools in one focused platform.
+          </p>
+          <div class="st-hero-actions">
+            <a class="st-btn st-btn-primary" href="register.html">
+              Start tracking free
+              <svg class="st-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="st-btn st-btn-secondary" href="login.html">Log in</a>
           </div>
-          <div class="st-hero-image-label">
-            <span class="st-hero-label-dot" aria-hidden="true"></span>
-            <span>Plan clearly. Track honestly. Keep moving.</span>
-          </div>
-          <div class="st-hero-index" aria-hidden="true">01 <span>/ YOUR STUDY SPACE</span></div>
+          <p class="st-hero-note">Built for secondary school and university students.</p>
         </div>
+
+        <figure class="st-hero-visual reveal visible">
+          <img src="assets/study-hero.jpg" alt="Focused student studying textbooks and taking notes beneath a library desk lamp" width="1280" height="853" fetchpriority="high">
+          <figcaption class="st-media-caption">
+            <strong>Built for real studying</strong>
+            <span>Books · Notes · Progress</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -76,61 +76,61 @@
       <div class="st-container st-pillars-grid">
         <div class="st-pillar">
           <span class="st-pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="m7 14 4-4 3 2 5-6"/></svg>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="m7 14 4-4 3 2 5-6"/></svg>
           </span>
           <div>
             <strong>Structured tracking</strong>
-            <span>Keep actual scores, targets, and missing marks distinct.</span>
+            <span>Keep actual scores, targets, and missing marks clearly distinct.</span>
           </div>
         </div>
         <div class="st-pillar">
           <span class="st-pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           </span>
           <div>
-            <strong>Intentional planning</strong>
-            <span>Organize study sessions, notes, and active recall in one place.</span>
+            <strong>Intentional study plans</strong>
+            <span>Schedule sessions, write notes, and practise active recall together.</span>
           </div>
         </div>
         <div class="st-pillar">
           <span class="st-pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m9 12 2 2 4-4"/></svg>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m9 12 2 2 4-4"/></svg>
           </span>
           <div>
-            <strong>Quiet &amp; focused</strong>
-            <span>No social feed distractions â€” designed solely for your progress.</span>
+            <strong>Distraction-free focus</strong>
+            <span>Light and dark modes designed solely around your learning.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="st-section st-student-gallery" id="student-stories">
+    <section class="st-section" id="study-in-action">
       <div class="st-container">
         <div class="st-section-head reveal">
-          <p class="st-eyebrow">Learning in motion</p>
-          <h2>Real study energy. Smarter ways to learn.</h2>
-          <p>From focused solo sessions to collaborative learning, Academic Tracker fits the way students use technology to move forward.</p>
+          <p class="st-eyebrow">Studying in action</p>
+          <h2>Designed for how students actually learn.</h2>
+          <p>Whether you are solving equations, reading textbooks, watching lessons, or revising with digital tools, Academic Tracker keeps your academic work organized.</p>
         </div>
         <div class="st-photo-grid">
           <figure class="st-photo-card st-photo-card-featured reveal">
-            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="University students collaborating around a laptop" loading="lazy" width="1200" height="900">
-            <figcaption><strong>Learn together</strong><span>Collaborative study</span></figcaption>
+            <img src="assets/study-laptop-library.jpg" alt="University student studying an open textbook alongside a laptop inside a library" loading="lazy" width="1280" height="853">
+            <figcaption><strong>Research &amp; coursework</strong><span>Textbooks paired with digital tools</span></figcaption>
           </figure>
           <figure class="st-photo-card reveal">
-            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Student working with a laptop and digital tools" loading="lazy" width="900" height="700">
-            <figcaption><strong>Study digitally</strong><span>Technology in reach</span></figcaption>
+            <img src="assets/study-math-notebook.jpg" alt="Student solving mathematics equations by hand in a grid notebook" loading="lazy" width="1280" height="853">
+            <figcaption><strong>Problem solving</strong><span>Step-by-step practice</span></figcaption>
           </figure>
           <figure class="st-photo-card reveal">
-            <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Student concentrating during a study session" loading="lazy" width="900" height="700">
-            <figcaption><strong>Stay focused</strong><span>One task at a time</span></figcaption>
+            <img src="assets/study-focused-laptop.jpg" alt="Student wearing headphones deeply concentrated on a laptop study session" loading="lazy" width="1200" height="800">
+            <figcaption><strong>Focused revision</strong><span>One session at a time</span></figcaption>
           </figure>
           <figure class="st-photo-card reveal">
-            <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Student writing and organizing study notes" loading="lazy" width="900" height="700">
-            <figcaption><strong>Capture ideas</strong><span>Notes that make sense</span></figcaption>
+            <img src="assets/study-classroom.jpg" alt="Students writing notes and revising academic materials at classroom desks" loading="lazy" width="1280" height="853">
+            <figcaption><strong>Class preparation</strong><span>Ready for assessments</span></figcaption>
           </figure>
           <figure class="st-photo-card reveal">
-            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Laptop on a modern workspace ready for digital learning" loading="lazy" width="900" height="700">
-            <figcaption><strong>Use your tools</strong><span>A connected workspace</span></figcaption>
+            <img src="assets/study-digital-review.jpg" alt="Student pointing at educational content on a laptop screen while studying" loading="lazy" width="1200" height="800">
+            <figcaption><strong>Guided learning</strong><span>Review lessons clearly</span></figcaption>
           </figure>
         </div>
       </div>
@@ -141,7 +141,7 @@
         <div class="st-section-head reveal">
           <p class="st-eyebrow">Academic toolkit</p>
           <h2>Everything needed to stay on top of your term.</h2>
-          <p>Focused tools tailored to how secondary school and higher-institution students actually measure progress and revise.</p>
+          <p>Focused tools tailored to how secondary school and university students measure performance and prepare for exams.</p>
         </div>
         <div class="st-features-grid">
           <article class="st-feature-card reveal">
@@ -163,28 +163,28 @@
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg>
             </span>
             <h3>AI Tutor &amp; quizzes</h3>
-            <p>Work through difficult concepts step by step, summarize lesson notes, generate revision quizzes, and practice with timed exams.</p>
+            <p>Work through difficult concepts step by step, summarize notes, generate revision quizzes, and prepare with structured practice.</p>
           </article>
           <article class="st-feature-card reveal">
             <span class="st-feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             </span>
             <h3>Study planner &amp; focus shield</h3>
-            <p>Schedule repeatable study sessions around your courses and keep a dedicated focus mode ready when revising.</p>
+            <p>Schedule repeatable study sessions around your subjects and use a dedicated focus timer during revision blocks.</p>
           </article>
           <article class="st-feature-card reveal">
             <span class="st-feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
             </span>
-            <h3>Notes &amp; memory mastery</h3>
-            <p>Keep notes accessible from any workspace page and reinforce key ideas using active recall flashcards and spaced review.</p>
+            <h3>Educational videos &amp; notes</h3>
+            <p>Search lesson videos, save them to your library, write study notes, and review key facts with spaced repetition flashcards.</p>
           </article>
           <article class="st-feature-card reveal">
             <span class="st-feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
             </span>
             <h3>Installable &amp; backup-ready</h3>
-            <p>Install Academic Tracker to your home screen as a Progressive Web App, sync with your account, and export your data anytime.</p>
+            <p>Install Academic Tracker on your device as a Progressive Web App, sync with your account, and export your data anytime.</p>
           </article>
         </div>
       </div>
@@ -193,13 +193,13 @@
     <section class="st-section" id="preview">
       <div class="st-container st-split">
         <div class="reveal">
-          <p class="st-eyebrow">Interface &amp; progress</p>
-          <h2 style="margin:0 0 14px;font-size:clamp(28px,3.6vw,40px);line-height:1.16;letter-spacing:-0.03em">See your standing without the guesswork.</h2>
-          <p style="margin:0 0 24px;color:var(--st-text-secondary);font-size:16px">
-            Configure your own tests, continuous assessments, and exams. Compare recorded scores against your targets and immediately see which subjects need attention next.
+          <p class="st-eyebrow">Progress overview</p>
+          <h2 style="margin:0 0 14px;font-family:var(--st-font-heading);font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-0.03em">See your standing without the guesswork.</h2>
+          <p style="margin:0 0 24px;color:var(--text-secondary);font-size:16px">
+            Configure your own tests, continuous assessments, and exams. Compare recorded scores against your targets to decide what deserves your next study session.
           </p>
-          <figure class="st-media-frame" style="margin:0">
-            <img src="assets/tracking-progress.jpg" alt="Abstract layered dark glass planes illuminated by an ascending violet light beam" width="1280" height="720" loading="lazy">
+          <figure class="st-media-frame">
+            <img src="assets/study-chalkboard-math.jpg" alt="Student solving trigonometry and algebra equations on a chalkboard" style="object-position:center 38%">
           </figure>
         </div>
 
@@ -210,21 +210,21 @@
           </div>
           <div class="st-preview-body">
             <div class="st-preview-row">
-              <div><strong>Mathematics</strong><br><small>Sample layout Â· Target 80%</small></div>
+              <div><strong>Mathematics</strong><br><small>Sample layout · Target 80%</small></div>
               <strong>CA1 + CA2 + Exam</strong>
               <div class="st-preview-track"><i style="width:76%"></i></div>
             </div>
             <div class="st-preview-row">
-              <div><strong>English Language</strong><br><small>Sample layout Â· Target 75%</small></div>
+              <div><strong>English Language</strong><br><small>Sample layout · Target 75%</small></div>
               <strong>Recorded</strong>
               <div class="st-preview-track"><i style="width:84%"></i></div>
             </div>
             <div class="st-preview-row">
-              <div><strong>Physics</strong><br><small>Sample layout Â· 1 mark pending</small></div>
-              <strong style="color:var(--st-accent-soft)">Pending</strong>
+              <div><strong>Physics</strong><br><small>Sample layout · 1 mark pending</small></div>
+              <strong>Pending</strong>
               <div class="st-preview-track"><i style="width:52%"></i></div>
             </div>
-            <p class="st-preview-disclaimer">Conceptual layout showing how Academic Tracker separates recorded marks, targets, and pending assessments. Sign in to view your own live academic records.</p>
+            <p class="st-preview-disclaimer">Conceptual layout showing how Academic Tracker keeps recorded marks, targets, and pending assessments separate. Sign in to view your own live academic records.</p>
           </div>
         </div>
       </div>
@@ -232,10 +232,10 @@
 
     <section class="st-section" id="pathways">
       <div class="st-container st-split">
-        <figure class="st-media-frame reveal" style="margin:0">
-          <img src="assets/focused-study.jpg" alt="Quiet architectural study desk with open notebook and desk lamp casting soft violet twilight glow" width="1280" height="720" loading="lazy">
+        <figure class="st-media-frame reveal">
+          <img src="assets/study-library-deep.jpg" alt="Focused student studying at a library desk surrounded by textbooks" style="object-position:center 44%">
           <figcaption class="st-media-caption">
-            <strong>Calm evening workflow</strong>
+            <strong>Built for real routines</strong>
             <span>Secondary &amp; University tracks</span>
           </figcaption>
         </figure>
@@ -247,8 +247,8 @@
             <button class="st-pathway-tab" type="button" data-pathway="university" aria-pressed="false">University</button>
             <button class="st-pathway-tab" type="button" data-pathway="routine" aria-pressed="false">Study routine</button>
           </div>
-          <h2 id="pathway-title" style="margin:0 0 12px;font-size:clamp(26px,3.2vw,36px);line-height:1.18;letter-spacing:-0.025em">Start with the way you study.</h2>
-          <p id="pathway-description" style="margin:0;color:var(--st-text-secondary);font-size:15px">Keep secondary-school subjects and assessment results organised without relying on memory or scattered notes.</p>
+          <h2 id="pathway-title" style="margin:0 0 12px;font-family:var(--st-font-heading);font-size:clamp(26px,3.2vw,36px);line-height:1.18;letter-spacing:-0.025em">Start with the way you study.</h2>
+          <p id="pathway-description" style="margin:0;color:var(--text-secondary);font-size:15px">Keep secondary-school subjects and assessment results organized without relying on memory or scattered notes.</p>
           <ul class="st-pathway-points" id="pathway-points">
             <li>Set up subjects and the tests or exams you use.</li>
             <li>Enter marks as teachers return results.</li>
@@ -262,23 +262,23 @@
       <div class="st-container">
         <div class="st-section-head reveal">
           <p class="st-eyebrow">How it works</p>
-          <h2>Three quiet steps to a clearer term.</h2>
+          <h2>Three clear steps to a more organized term.</h2>
         </div>
         <div class="st-steps-grid">
           <article class="st-step reveal">
             <span class="st-step-num">01</span>
             <h3>Choose your track</h3>
-            <p>Select secondary school or higher institution when registering so your dashboard matches your structure.</p>
+            <p>Select secondary school or higher institution when registering so your dashboard matches your academic structure.</p>
           </article>
           <article class="st-step reveal">
             <span class="st-step-num">02</span>
             <h3>Record your assessments</h3>
-            <p>Add subjects or courses, set targets and grading weights, and enter marks as results come back.</p>
+            <p>Add subjects or courses, configure targets and grading weights, and enter marks as results arrive.</p>
           </article>
           <article class="st-step reveal">
             <span class="st-step-num">03</span>
             <h3>Plan &amp; revise</h3>
-            <p>Review summaries and use Study Planner, Notes, Memory Mastery, or AI tools to focus your next session.</p>
+            <p>Review summaries and use Study Planner, Videos, Notes, Memory Mastery, or AI tools to guide your next session.</p>
           </article>
         </div>
       </div>
@@ -293,11 +293,11 @@
         <div class="st-faq-list">
           <details class="st-faq-item">
             <summary>Who is Academic Tracker built for?</summary>
-            <p>Personal academic tracking for secondary school and university or polytechnic students. It is designed for individual students rather than school-wide administration.</p>
+            <p>Personal academic tracking for secondary school, university, and polytechnic students. It is designed for individual learners rather than school-wide administration.</p>
           </details>
           <details class="st-faq-item">
             <summary>Can I customize tests, CAs, and exams?</summary>
-            <p>Yes. Configure assessment counts and maximum marks for your subjects or courses so your tracking mirrors how you are graded.</p>
+            <p>Yes. Configure assessment counts and maximum marks for your subjects or courses so tracking mirrors how you are graded.</p>
           </details>
           <details class="st-faq-item">
             <summary>Does Academic Tracker support GPA and CGPA?</summary>
@@ -305,7 +305,7 @@
           </details>
           <details class="st-faq-item">
             <summary>What happens to unrecorded marks?</summary>
-            <p>Leave them blank until confirmed. Missing assessments stay visually separate from confirmed zero scores.</p>
+            <p>Leave them blank until confirmed. Missing assessments stay visibly separate from confirmed zero scores.</p>
           </details>
           <details class="st-faq-item">
             <summary>Can I install it on my phone or export my data?</summary>
@@ -318,9 +318,9 @@
     <section class="st-section">
       <div class="st-container">
         <div class="st-cta-box reveal">
-          <p class="st-eyebrow" style="justify-content:center">Ready when you are</p>
-          <h2>Bring calm structure to your <span class="st-gradient-text">academic progress.</span></h2>
-          <p>Create your account to set up your subjects, courses, and study workspace.</p>
+          <p class="st-eyebrow" style="justify-content:center"><span class="st-eyebrow-dot" aria-hidden="true"></span> Ready when you are</p>
+          <h2>Bring calm structure to your academic progress.</h2>
+          <p>Create your account to set up your subjects, courses, and focused study workspace.</p>
           <div class="st-cta-actions">
             <a class="st-btn st-btn-primary" href="register.html">Get started</a>
             <a class="st-btn st-btn-secondary" href="login.html">Log in to existing account</a>
@@ -340,13 +340,14 @@
       </a>
       <div class="st-footer-links">
         <a href="#features">Features</a>
+        <a href="#study-in-action">Studying</a>
         <a href="#preview">Preview</a>
         <a href="#how-it-works">How it works</a>
         <a href="#faq">FAQ</a>
         <a href="login.html">Log in</a>
         <a href="register.html">Register</a>
       </div>
-      <p class="st-footer-note">Â© <span id="footer-year"></span> Academic Tracker. Personal academic productivity workspace.</p>
+      <p class="st-footer-note">© <span id="footer-year"></span> Academic Tracker. Personal academic productivity workspace.</p>
     </div>
   </footer>
 
