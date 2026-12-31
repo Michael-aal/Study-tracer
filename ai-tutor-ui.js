@@ -99,7 +99,7 @@
 
   message.addEventListener("input", () => {
     message.style.height = "auto";
-    message.style.height = Math.min(message.scrollHeight, 160) + "px";
+    message.style.height = Math.min(message.scrollHeight, 120) + "px";
   });
   message.addEventListener("keydown", event => {
     if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;

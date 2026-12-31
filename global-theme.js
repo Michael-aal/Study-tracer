@@ -1,82 +1,92 @@
-/* Academic Tracker — dark-mode-only theme & PWA bootstrap. */
+/* Shared saved theme control and PWA install prompt handling. */
 (() => {
   "use strict";
+  const THEME_KEY = "study-tracer-theme";
+  const themes = ["light", "dark", "system"];
+  const themeNames = { light: "Light", dark: "Dark", system: "System" };
   const root = document.documentElement;
-  root.dataset.theme = "dark";
-  root.style.colorScheme = "dark";
+  const systemQuery = window.matchMedia?.("(prefers-color-scheme: dark)");
 
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (themeColor) {
-    themeColor.setAttribute("content", "#080808");
-  } else {
-    const meta = document.createElement("meta");
-    meta.name = "theme-color";
-    meta.content = "#080808";
-    document.head.appendChild(meta);
+  function preference() {
+    const value = root.dataset.themePreference;
+    return themes.includes(value) ? value : "system";
   }
 
-  // Ensure the centralized Academic Tracker dark design layers load on every page.
-  const ensureStylesheet = (href, attr, value = "true") => {
-    if (!document.querySelector(`link[${attr}]`) && !document.querySelector(`link[href="${href}"]`)) {
+  function apply(value) {
+    const selected = themes.includes(value) ? value : "system";
+    const resolved = selected === "system" ? (systemQuery?.matches ? "dark" : "light") : selected;
+    root.dataset.themePreference = selected;
+    root.dataset.theme = resolved;
+    root.style.colorScheme = resolved;
+    try { localStorage.setItem(THEME_KEY, selected); } catch (_) {}
+    const color = document.querySelector('meta[name="theme-color"]');
+    if (color) color.content = resolved === "dark" ? "#101010" : "#F1EFE8";
+    document.querySelectorAll(".st-theme-control").forEach(control => {
+      const label = themeNames[selected];
+      const labelNode = control.querySelector(".at-nav-theme-label, .st-theme-label");
+      if (labelNode) labelNode.textContent = label;
+      control.setAttribute("aria-label", `Color theme: ${label}. Activate to change theme.`);
+      control.title = `Color theme: ${label}`;
+      control.setAttribute("aria-live", "polite");
+    });
+  }
+
+  function addThemeControl() {
+    if (document.querySelector(".st-theme-control")) return;
+    const actions = document.querySelector(".st-nav-actions");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `st-theme-control${actions ? "" : " st-theme-control--floating"}`;
+    button.innerHTML = '<span class="st-theme-icon" aria-hidden="true"></span><span class="st-theme-label"></span>';
+    button.addEventListener("click", () => {
+      const current = preference();
+      apply(themes[(themes.indexOf(current) + 1) % themes.length]);
+    });
+    if (actions) actions.append(button);
+    else document.body.append(button);
+    window.StudyTracerIcons?.render(button.querySelector(".st-theme-icon"), "theme", 20);
+    apply(preference());
+  }
+
+  function ensurePwaAssets() {
+    if (!document.querySelector('link[rel="manifest"]')) {
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = "./manifest.webmanifest";
+      document.head.append(link);
+    }
+    if (!document.querySelector('link[rel="icon"]')) {
+      const link = document.createElement("link");
+      link.rel = "icon";
+      link.type = "image/svg+xml";
+      link.href = "./assets/icon.svg";
+      document.head.append(link);
+    }
+    if (!document.querySelector("[data-pwa-install-styles]")) {
       const link = document.createElement("link");
       link.rel = "stylesheet";
-      link.href = href;
-      link.setAttribute(attr, value);
-      document.head.appendChild(link);
+      link.href = "./pwa-install.css";
+      link.dataset.pwaInstallStyles = "true";
+      document.head.append(link);
     }
-  };
-  ensureStylesheet("dark-mode-guard.css", "data-dark-mode-guard");
-  ensureStylesheet("vibrant-refresh.css", "data-vibrant-refresh");
-  ensureStylesheet("theme-page-overrides.css", "data-page-theme-overrides");
-  ensureStylesheet("study-track-dark-overhaul.css", "data-study-track-dark-overhaul");
-  ensureStylesheet("futuristic-theme.css", "data-futuristic-theme");
-  // Load last so every route uses the same black/yellow/grey contrast and hierarchy.
-  ensureStylesheet("visual-hierarchy-contrast.css", "data-visual-hierarchy-contrast");
-
-  // Remove any stale theme toggle buttons from cached markup.
-  const removeStaleToggles = () => {
-    document.querySelectorAll("#at-theme-toggle, .at-theme-toggle").forEach(el => el.remove());
-  };
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", removeStaleToggles, { once: true });
-  } else {
-    removeStaleToggles();
+    if (!document.querySelector("[data-pwa-install]")) {
+      const script = document.createElement("script");
+      script.src = "./pwa-install.js";
+      script.dataset.pwaInstall = "true";
+      document.head.append(script);
+    }
   }
 
-  // Keep persisted preference aligned with dark-only mode without throwing if storage is blocked.
-  try { localStorage.setItem("academic-tracker-theme", "dark"); } catch (_) {}
-
-  // Capture the browser install event early, before the install UI script loads.
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
     window.__AT_DEFERRED_INSTALL_PROMPT = event;
   });
-
-  // Ensure web manifest and PWA install prompt are available on every page.
-  if (!document.querySelector('link[rel="manifest"]')) {
-    const manifestLink = document.createElement("link");
-    manifestLink.rel = "manifest";
-    manifestLink.href = "./manifest.webmanifest";
-    document.head.appendChild(manifestLink);
-  }
-  if (!document.querySelector('link[rel="icon"]')) {
-    const iconLink = document.createElement("link");
-    iconLink.rel = "icon";
-    iconLink.type = "image/svg+xml";
-    iconLink.href = "./assets/icon.svg";
-    document.head.appendChild(iconLink);
-  }
-  if (!document.querySelector('link[data-pwa-install-styles]')) {
-    const installStyles = document.createElement("link");
-    installStyles.rel = "stylesheet";
-    installStyles.href = "./pwa-install.css";
-    installStyles.dataset.pwaInstallStyles = "true";
-    document.head.appendChild(installStyles);
-  }
-  if (!document.querySelector('script[data-pwa-install]')) {
-    const installScript = document.createElement("script");
-    installScript.src = "./pwa-install.js";
-    installScript.dataset.pwaInstall = "true";
-    document.head.appendChild(installScript);
-  }
+  ensurePwaAssets();
+  document.addEventListener("DOMContentLoaded", addThemeControl, { once: true });
+  document.querySelectorAll(".st-theme-control").forEach(control => control.addEventListener("click", () => {
+    const current = preference();
+    apply(themes[(themes.indexOf(current) + 1) % themes.length]);
+  }));
+  systemQuery?.addEventListener?.("change", () => { if (preference() === "system") apply("system"); });
+  apply(preference());
 })();

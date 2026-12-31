@@ -1,9 +1,6 @@
 /* Shared navigation for all Academic Tracker app routes. */
 (() => {
   "use strict";
-  // Enforce dark mode exclusively across all Academic Tracker routes.
-  document.documentElement.dataset.theme = "dark";
-  document.documentElement.style.colorScheme = "dark";
   if (document.body.classList.contains("at-has-global-navigation")) return;
   const initialFile = location.pathname.split("/").pop() || "dashboard.html";
   if (["index.html","login.html","register.html","admin-login.html","reset-password.html"].includes(initialFile)) return;
@@ -41,30 +38,8 @@
     for (let i = routes.length - 1; i >= 0; i--) if (routes[i][0] === "University Dashboard") routes.splice(i, 1);
   }
 
-  const icons = {
-    home:'<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/>',
-    focus:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
-    menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
-    user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-    learn:'<path d="M12 18V5"/><path d="M15 13a4 4 0 0 1-3-4 4 4 0 0 1-3 4"/><path d="M18 7a3 3 0 0 0-6-2 3 3 0 0 0-6 2 3 3 0 0 0-1 5 3 3 0 0 0 2 5 3 3 0 0 0 5 2 3 3 0 0 0 5-2 3 3 0 0 0 2-5 3 3 0 0 0-1-5Z"/>',
-    challenge:'<path d="M8 4 5 8l7 12 7-12-3-4H8Z"/><path d="m5 8 7 2 7-2M12 10v10"/>',
-    quiz:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16h3"/>',
-    subjects:'<path d="M4 5h16M4 12h16M4 19h16"/><circle cx="7" cy="5" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="7" cy="19" r="1"/>',
-    scores:'<path d="M4 19V5M4 19h16"/><path d="m7 15 3-4 3 2 5-7"/>',
-    reports:'<path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
-    tutor:'<path d="M12 3 2.5 8 12 13l9.5-5L12 3Z"/><path d="M6 11v5c4 3 8 3 12 0v-5M22 8v7"/>',
-    videos:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
-    memory:'<path d="M12 3a4 4 0 0 0-7 3 4 4 0 0 0-1 7 4 4 0 0 0 4 7h4V3Z"/><path d="M12 3a4 4 0 0 1 7 3 4 4 0 0 1 1 7 4 4 0 0 1-4 7h-4M8 9h.01M16 9h.01M8 14h.01M16 14h.01"/>',
-    planner:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    notes:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
-    university:'<path d="m2 9 10-6 10 6-10 6L2 9Z"/><path d="M6 11v6c4 3 8 3 12 0v-6M22 9v7"/>',
-    notifications:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
-    support:'<path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8M8 13h5"/>',
-    settings:'<circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 4-2-1-2 1v2H9v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V4h6v2l2 1 2-1 2 4-2 1v2Z"/>',
-    install:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v8m-3-3 3 3 3-3M8 17h8"/>',
-    more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
-  };
-  const icon = (name) => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (icons[name] || icons.more) + '</svg>';
+  const iconAliases = { home:"home", focus:"focus", menu:"menu", theme:"theme", learn:"brain", challenge:"trophy", quiz:"quiz", subjects:"book", scores:"chart", reports:"chart", tutor:"brain", videos:"video", memory:"memory", planner:"planner", notes:"notes", university:"university", notifications:"notification", support:"messages", settings:"settings", install:"install", more:"more" };
+  const icon = name => `<span class="at-nav-icon" data-icon="${iconAliases[name] || "more"}" aria-hidden="true"></span>`;
   const file = location.pathname.split("/").pop() || "dashboard.html";
   if (file.startsWith("admin-")) routes.push(["Admin AI","admin-ai.html","more"],["Admin setup","admin-setup.html","more"],["Admin support","admin-support.html","more"]);
   const authPage = file === "login.html" || file === "register.html";
@@ -81,7 +56,7 @@
     <div class="at-nav-actions">
       <button class="at-nav-icon-button at-nav-notification-button" id="at-nav-notifications" type="button" aria-label="Notifications" title="Notifications"><span class="at-nav-notification-icon">${icon("notifications")}</span><span class="at-nav-notification-dot" id="at-nav-notification-dot" hidden></span></button>
       <button class="at-nav-icon-button" id="at-nav-menu-toggle" type="button" aria-label="Open page menu" aria-expanded="false" aria-controls="at-nav-menu">${icon("menu")}</button>
-      <a class="at-nav-icon-button at-nav-profile-link" href="profile.html" aria-label="Open profile" title="Profile">${icon("user")}</a>
+      <button class="at-nav-icon-button st-theme-control at-nav-theme-toggle" id="at-nav-theme-toggle" type="button" aria-label="Color theme: System. Activate to change theme." title="Color theme: System">${icon("theme")}<span class="at-nav-theme-label">System</span></button>
     </div>
     <div class="at-nav-popover at-nav-menu" id="at-nav-menu" hidden>
       <div class="at-nav-menu-heading">Your workspace</div>
