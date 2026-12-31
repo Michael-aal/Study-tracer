@@ -72,6 +72,7 @@
   const titleNode = header.querySelector(".at-nav-page-title");
   titleNode.textContent = currentTitle;
   document.body.insertBefore(header, document.body.firstChild);
+  header.querySelectorAll("[data-icon]").forEach(slot => window.StudyTracerIcons?.render(slot, slot.dataset.icon, 20));
 
   // Keep legacy handlers in the DOM, but prevent duplicate headers and navigation.
   document.querySelectorAll("header:not(.at-global-header)").forEach(el => {
@@ -93,6 +94,7 @@
     <a href="ai-quiz-setup.html" data-at-bottom="quiz">${icon("quiz")}<span class="at-nav-label">Only Quiz</span></a>
     <button type="button" id="at-nav-more-toggle" data-at-bottom="more" aria-label="Open more pages" aria-expanded="false" aria-controls="at-nav-menu">${icon("more")}<span class="at-nav-label">More</span></button>`;
   document.body.appendChild(bottom);
+  bottom.querySelectorAll("[data-icon]").forEach(slot => window.StudyTracerIcons?.render(slot, slot.dataset.icon, 20));
 
   // Universal notes access is available on every authenticated app page.
   const notesScript = document.createElement("script");

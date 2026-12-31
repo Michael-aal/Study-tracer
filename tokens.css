@@ -1002,6 +1002,7 @@ html[data-theme="light"] body[data-mode] .auth-card {
   background: var(--st-card) !important;
   border: 1px solid var(--st-border-color) !important;
   border-radius: var(--st-radius-card) !important;
+  padding: clamp(22px, 4vw, 36px);
   box-shadow: var(--st-shadow-card) !important;
   animation: none;
 }
@@ -1026,6 +1027,14 @@ html[data-theme] body.st-landing :is(.st-btn-secondary,.st-btn-ghost,.st-btn-gla
   border: 1px solid var(--st-border-color) !important;
 }
 html[data-theme] body.st-landing :is(.st-header,.st-hero-stage,.st-feature-card,.st-preview-card,.st-step,.st-faq-item,.st-brand-mark,.st-btn-primary) { box-shadow: none !important; }
+html[data-theme] body.st-landing .st-hero-image { opacity: .7 !important; filter: grayscale(.65); }
+html[data-theme="light"] body.st-landing .st-hero-shade { background: #FFFFFF !important; opacity: .22 !important; }
+html[data-theme="dark"] body.st-landing .st-hero-shade { background: #101010 !important; opacity: .46 !important; }
+html[data-theme="light"] body.st-landing .st-hero-index,
+html[data-theme="light"] body.st-landing .st-hero-index span {
+  color: var(--st-ink) !important;
+  -webkit-text-fill-color: var(--st-ink) !important;
+}
 html[data-theme] body .at-install-banner,
 html[data-theme] body .at-install-help-panel,
 html[data-theme] body .at-install-instructions {
@@ -1045,4 +1054,5 @@ html[data-theme] body.st-landing .st-gradient-text {
 }
 @media (max-width: 560px) {
   html[data-theme] body.st-landing .st-nav-actions > .st-btn { display: none !important; }
+  html[data-theme] body.st-landing .st-hero-image { height: 40% !important; object-position: 58% 40%; }
 }
