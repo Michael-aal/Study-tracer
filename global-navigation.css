@@ -52,10 +52,10 @@
 .at-has-global-navigation .mobile-nav,
 .at-has-global-navigation .ai-mobile-menu,
 .at-has-global-navigation .ai-global-nav { display:none!important; }
-.at-has-global-navigation .main { width:100%; max-width:1480px; margin-inline:auto; padding:clamp(18px,3vw,36px) clamp(14px,3vw,36px) 32px; }
+.at-has-global-navigation .main { width:100%; max-width:1560px; margin-inline:auto; padding:clamp(18px,3vw,36px) clamp(14px,3vw,36px) 32px; }
 .at-has-global-navigation .ai-shell { min-height:calc(100svh - 68px); }
 .at-has-global-navigation .ai-shell > main,
-.at-has-global-navigation .quiz-page-shell > main { width:min(100% - 28px,1160px); margin-inline:auto; }
+.at-has-global-navigation .quiz-page-shell > main { width:min(100% - 28px,1320px); margin-inline:auto; }
 .at-has-global-navigation .quiz-page-shell { min-height:calc(100svh - 68px); }
 .at-has-global-navigation .quiz-page-footer { padding-bottom:24px; }
 .at-has-global-navigation .at-legacy-header { display:none!important; }
@@ -573,8 +573,8 @@ html[data-theme="dark"] .at-notification-toast{--at-menu-surface:var(--st-raised
 @media(max-width:1199px){
   .at-has-generated-sidebar{padding-left:0}
   .at-has-generated-sidebar .at-global-header{width:100%;margin-left:0}
-  .at-app-sidebar:not(.at-app-sidebar-native){transform:translateX(-105%);width:min(320px,86vw);padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:22px 0 60px rgba(0,0,0,.48)}
-  .at-app-sidebar:not(.at-app-sidebar-native).is-drawer-open{transform:translateX(0)}
+  .at-app-sidebar:not(.at-app-sidebar-native){transform:translateX(calc(-100% - 24px));width:min(320px,86vw);padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:none}
+  .at-app-sidebar:not(.at-app-sidebar-native).is-drawer-open{transform:translateX(0);box-shadow:16px 0 36px rgba(17,17,17,.2)}
   .at-app-sidebar-scrim{position:fixed;inset:0;z-index:1240;display:none;border:0;background:rgba(var(--st-bg-rgb), .7);backdrop-filter:blur(3px)}
   .at-app-sidebar-scrim.is-visible{display:block}
   #at-nav-menu-toggle.at-sidebar-toggle{display:grid}
@@ -653,6 +653,14 @@ html[data-theme="dark"] body button#at-notes-launcher.at-notes-launcher span{
 html[data-theme="dark"] body :is(a,button,[role="button"],input[type="button"],input[type="submit"]):hover:not(.button-primary):not(.primary):not(.submit-button):not(.cta-button):not(.quiz-submit):not(.quiz-finish):not(.at-notes-launcher):not([disabled]) {
   color: var(--st-accent) !important;
   -webkit-text-fill-color: var(--st-accent) !important;
+}
+@media(max-width:560px){
+  html[data-theme] body.ai-tutor-page #at-notes-launcher{
+    width:44px !important;height:44px !important;min-width:44px !important;
+    justify-content:center !important;padding:0 !important;
+  }
+  html[data-theme] body.ai-tutor-page #at-notes-launcher span{display:none !important}
+  html[data-theme] body.ai-tutor-page #at-notes-launcher svg{width:16px !important;height:16px !important}
 }
 
 /* Generated sidebars on tool pages use the same layout rules; dashboards retain
@@ -740,10 +748,11 @@ body.at-has-generated-sidebar .app-shell > .main {
 @media(max-width:1199px){
   .at-app-sidebar:not(.at-app-sidebar-native){
     background:rgba(var(--st-bg-rgb),.97) !important;
-    box-shadow:22px 0 60px rgba(0,0,0,.56) !important;
-    -webkit-backdrop-filter:blur(52px) saturate(115%) !important;
-    backdrop-filter:blur(52px) saturate(115%) !important;
+    box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
   }
+  .at-app-sidebar:not(.at-app-sidebar-native).is-drawer-open{box-shadow:18px 0 42px rgba(0,0,0,.24) !important;-webkit-backdrop-filter:blur(20px) saturate(110%) !important;backdrop-filter:blur(20px) saturate(110%) !important}
 }
 @supports not ((backdrop-filter:blur(1px))){
   .at-app-sidebar:not(.at-app-sidebar-native){background:var(--st-bg) !important}

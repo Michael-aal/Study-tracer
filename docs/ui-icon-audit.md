@@ -25,6 +25,9 @@ The shared renderer uses local SVG path data from [Lucide](https://lucide.dev/ic
 | Shared navigation, Study Planner | Calendar | `calendar-days` | Replaced hand-built nav glyph with the shared set. |
 | Shared navigation, Notes | Notes | `notebook-pen` | Replaced hand-built nav glyph with the shared set. |
 | Shared navigation, Focus Shield | Focus | `target` | Replaced hand-built nav glyph with the shared set. |
+| AI Tutor prompt cards | Explain a topic | `target` | Added the missing Lucide path so the card no longer falls back to a book glyph. |
+| AI Tutor prompt cards | Work through an example | `calculator` | Added the missing Lucide path so the card no longer falls back to a book glyph. |
+| AI Tutor prompt cards | Homework and notes | `book-open` | Uses the shared education icon for reading and study material. |
 | AI Tutor composer | Attach study notes | `paperclip` | Replaced custom inline SVG; button retains its accessible label. |
 | AI Tutor composer | Voice input | `mic` | Replaced custom inline SVG; button retains its accessible label. |
 | AI Tutor composer | Send message | `send` | Replaced custom inline SVG; button retains its accessible label. |

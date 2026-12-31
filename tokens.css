@@ -939,10 +939,9 @@ html[data-theme] body :is(button:disabled, input:disabled, select:disabled, text
 /* Subtle responsive rules */
 @media (max-width: 760px) {
   html[data-theme] body .at-mobile-nav {
-    display: grid !important;
-    background: var(--st-section) !important;
-    border-color: var(--st-border-color) !important;
+    display: none !important;
   }
+  html[data-theme] body.at-has-global-navigation { padding-bottom: 0 !important; }
   html[data-theme] body .at-theme-select {
     min-width: 82px !important;
     max-width: 96px !important;
@@ -956,6 +955,17 @@ html[data-theme] body :is(button:disabled, input:disabled, select:disabled, text
   html[data-theme] body .st-header-inner { gap: 8px; }
   html[data-theme] body .st-brand { min-width: 0; }
   html[data-theme] body .st-brand-word { overflow: hidden; text-overflow: ellipsis; }
+}
+html[data-theme] body .at-mobile-nav { display: none !important; }
+html[data-theme] body.at-has-global-navigation .mobile-nav { display: none !important; }
+@media (max-width: 560px) {
+  html[data-theme] body .at-global-header :is(svg,[data-icon] svg),
+  html[data-theme] body .at-app-sidebar :is(svg,[data-icon] svg),
+  html[data-theme] body .at-nav-popover :is(svg,[data-icon] svg),
+  html[data-theme] body .ai-tutor-page :is(button,[role="button"]) svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
 }
 @media (min-width: 761px) {
   html[data-theme] body .at-mobile-nav { display: none !important; }
@@ -1056,3 +1066,9 @@ html[data-theme] body.st-landing .st-gradient-text {
   html[data-theme] body.st-landing .st-nav-actions > .st-btn { display: none !important; }
   html[data-theme] body.st-landing .st-hero-image { height: 40% !important; object-position: 58% 40%; }
 }
+
+/* Give repeated dashboard and tool cards room to read as separate items. */
+html[data-theme] body.at-has-global-navigation :is(
+  .stats-grid, .content-grid, .dashboard-grid, .ai-tool-grid,
+  .feature-grid, .report-grid, .tutor-prompt-grid
+) { gap: clamp(14px, 1.5vw, 20px); }

@@ -54,6 +54,10 @@ function setLauncherPosition(x,y,persist=false){
 function launcherPosition(){const r=launcher.getBoundingClientRect();return {x:r.left,y:r.top};}
 function restoreLauncherPosition(){
  try{const p=JSON.parse(localStorage.getItem(positionKey)||"null");if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))setLauncherPosition(p.x,p.y);}catch(_){}
+ if(document.body.classList.contains("ai-tutor-page")){
+  const launcherRect=launcher.getBoundingClientRect();
+  setLauncherPosition(window.innerWidth-launcherRect.width-12,76);
+ }
 }
 launcher.addEventListener("pointerdown",event=>{
  if(event.button!==undefined&&event.button!==0)return;

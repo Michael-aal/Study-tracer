@@ -31,17 +31,28 @@
     });
   }
 
+  function bindControl(control) {
+    if (!control || control.dataset.themeControlBound === "true") return;
+    control.dataset.themeControlBound = "true";
+    control.addEventListener("click", () => {
+      const current = preference();
+      apply(themes[(themes.indexOf(current) + 1) % themes.length]);
+    });
+  }
+
   function addThemeControl() {
-    if (document.querySelector(".st-theme-control")) return;
+    const existing = document.querySelector(".st-theme-control");
+    if (existing) {
+      bindControl(existing);
+      apply(preference());
+      return;
+    }
     const actions = document.querySelector(".st-nav-actions");
     const button = document.createElement("button");
     button.type = "button";
     button.className = `st-theme-control${actions ? "" : " st-theme-control--floating"}`;
     button.innerHTML = '<span class="st-theme-icon" aria-hidden="true"></span><span class="st-theme-label"></span>';
-    button.addEventListener("click", () => {
-      const current = preference();
-      apply(themes[(themes.indexOf(current) + 1) % themes.length]);
-    });
+    bindControl(button);
     if (actions) actions.append(button);
     else document.body.append(button);
     window.StudyTracerIcons?.render(button.querySelector(".st-theme-icon"), "theme", 20);
@@ -83,10 +94,7 @@
   });
   ensurePwaAssets();
   document.addEventListener("DOMContentLoaded", addThemeControl, { once: true });
-  document.querySelectorAll(".st-theme-control").forEach(control => control.addEventListener("click", () => {
-    const current = preference();
-    apply(themes[(themes.indexOf(current) + 1) % themes.length]);
-  }));
+  document.querySelectorAll(".st-theme-control").forEach(bindControl);
   systemQuery?.addEventListener?.("change", () => { if (preference() === "system") apply("system"); });
   apply(preference());
 })();
