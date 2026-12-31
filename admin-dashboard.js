@@ -179,13 +179,13 @@
     const grad = defs.firstChild;
     const gradId = grad.getAttribute("id");
     grad.append(
-      svgEl("stop", { offset: "0%", "stop-color": "#FACC15", "stop-opacity": "0.95" }),
-      svgEl("stop", { offset: "100%", "stop-color": "#FACC15", "stop-opacity": "0.45" })
+      svgEl("stop", { offset: "0%", "stop-color": "#E9C75A", "stop-opacity": "0.95" }),
+      svgEl("stop", { offset: "100%", "stop-color": "#E9C75A", "stop-opacity": "0.45" })
     );
 
     const gridLines = [0, 0.5, 1].map(ratio => {
       const y = padTop + plotH * (1 - ratio);
-      return svgEl("line", { x1: 0, y1: y, x2: width, y2: y, stroke: "rgba(250, 204, 21,0.12)", "stroke-width": 1 });
+      return svgEl("line", { x1: 0, y1: y, x2: width, y2: y, stroke: "rgba(233, 199, 90, 0.16)", "stroke-width": 1 });
     });
 
     const bars = series.map((pt, idx) => {

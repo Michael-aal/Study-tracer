@@ -1,21 +1,20 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+
   <meta charset="utf-8">
-  <script>document.documentElement.dataset.theme="dark";</script>
+  <script src="theme-init.js"></script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090B09">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="Securely configure the Academic Tracker administrator account.">
   <link rel="stylesheet" href="auth.css">
   <title>Admin setup · Academic Tracker</title>
-  <link rel="stylesheet" href="visual-refresh.css">
-<link rel="stylesheet" href="site-design-system.css">  <link rel="stylesheet" href="premium-theme.css">
   <script src="icon-system.js" defer></script>
   <link rel="stylesheet" href="global-navigation.css">
-  <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
-  <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
-  <script src="global-theme.js" data-global-theme defer></script>
-  <link rel="stylesheet" href="academic-ui-refinement.css">
+
+  <link rel="stylesheet" href="tokens.css">
+    <script src="global-theme.js" data-global-theme defer></script>
 </head>
 <body data-mode="admin-setup">
   <aside class="auth-side">
@@ -30,7 +29,7 @@
   <main class="auth-main">
     <div class="auth-card">
       <a class="mobile-brand" href="index.html"><span class="brand-icon">A</span><span>Academic<span class="brand-muted"> Tracker</span></span></a>
-      <a class="back-link" href="login.html">← Back to login</a>
+      <a class="back-link" href="login.html"><span data-icon="arrow-left" aria-hidden="true"></span> Back to login</a>
       <div class="eyebrow">ONE-TIME ADMIN PROMOTION</div>
       <h2>Configure admin access.</h2>
       <p class="auth-subtitle">First create the account through Register. Then enter the same credentials and the server-only setup secret configured in Render.</p>
@@ -113,6 +112,6 @@
     });
   })();
   </script>
-  <script src="global-navigation.js"></script>
+  <script src="global-navigation.js" defer></script>
 </body>
 </html>

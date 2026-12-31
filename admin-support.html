@@ -1,20 +1,19 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+
   <meta charset="utf-8">
-  <script>document.documentElement.dataset.theme="dark";</script><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090B09">
+  <script src="theme-init.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="Private user conversations for Academic Tracker administrators.">
   <link rel="stylesheet" href="support.css">
   <title>Admin messages · Academic Tracker</title>
-  <link rel="stylesheet" href="visual-refresh.css">
-<link rel="stylesheet" href="site-design-system.css">  <link rel="stylesheet" href="premium-theme.css">
   <script src="icon-system.js" defer></script>
   <link rel="stylesheet" href="global-navigation.css">
-  <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
-  <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
-  <script src="global-theme.js" data-global-theme defer></script>
-  <link rel="stylesheet" href="academic-ui-refinement.css">
+
+  <link rel="stylesheet" href="tokens.css">
+    <script src="global-theme.js" data-global-theme defer></script>
 </head>
 <body data-mode="admin">
   <main class="admin-shell">
@@ -29,20 +28,20 @@
     <section class="admin-layout">
       <aside class="people-card">
         <div class="people-heading"><strong>Users</strong><span id="user-count" class="count-pill">0</span></div>
-        <label class="search-label"><span>⌕</span><input id="user-search" type="search" placeholder="Search name or email…" autocomplete="off"></label>
+        <label class="search-label"><span data-icon="search" aria-hidden="true"></span><input id="user-search" type="search" placeholder="Search name or email…" autocomplete="off"></label>
         <div id="user-list" class="user-list"><p class="empty-state">Loading users…</p></div>
       </aside>
       <section class="chat-card admin-chat">
         <div id="chat-header" class="chat-header"><div class="avatar">?</div><div class="chat-person"><strong>Select a user</strong><span>Choose someone from the list to start messaging.</span></div></div>
         <div id="message-list" class="message-list"><p class="empty-state">Your selected conversation will appear here.</p></div>
         <div class="admin-chat-tools"><label for="status-select">Conversation status</label><select id="status-select" disabled><option value="OPEN">Open</option><option value="IN_PROGRESS">In progress</option><option value="RESOLVED">Resolved</option></select></div>
-        <form id="message-form" class="message-form"><label class="sr-only" for="message-input">Write a private message</label><textarea id="message-input" maxlength="4000" rows="2" placeholder="Select a user before replying…" required disabled></textarea><button id="send-button" type="submit" disabled>Send reply ↗</button></form>
+        <form id="message-form" class="message-form"><label class="sr-only" for="message-input">Write a private message</label><textarea id="message-input" maxlength="4000" rows="2" placeholder="Select a user before replying…" required disabled></textarea><button id="send-button" type="submit" disabled>Send reply <span data-icon="send" aria-hidden="true"></span></button></form>
         <p id="notice" class="notice" role="status"></p>
       </section>
     </section>
     <footer class="support-footer">Administrator access is checked by the backend for every protected request.</footer>
   </main>
   <script src="support.js"></script>
-  <script src="global-navigation.js"></script>
+  <script src="global-navigation.js" defer></script>
 </body>
 </html>

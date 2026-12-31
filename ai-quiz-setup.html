@@ -1,30 +1,30 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+
   <meta charset="utf-8">
-  <script>document.documentElement.dataset.theme="dark";</script>
+  <script src="theme-init.js"></script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090B09">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="Create a quiz from a subject, topic or your own notes.">
   <link rel="stylesheet" href="ai-learning.css">
   <title>Quiz · Academic Tracker</title>
-  <link rel="stylesheet" href="visual-refresh.css">
-<link rel="stylesheet" href="site-design-system.css">  <link rel="stylesheet" href="premium-theme.css">
   <link rel="stylesheet" href="ai-tool-pages.css">
   <script src="icon-system.js" defer></script>
   <script src="ai-navigation.js" defer></script>
   <link rel="stylesheet" href="global-navigation.css">
-  <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
-  <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
-  <script src="global-theme.js" data-global-theme defer></script>
+
   <link rel="stylesheet" href="tool-video-background.css">
-  <link rel="stylesheet" href="academic-ui-refinement.css">
+
+  <link rel="stylesheet" href="tokens.css">
+    <script src="global-theme.js" data-global-theme defer></script>
 </head>
 <body data-tool-video="ai-quiz-setup" class="ai-tool-page" data-ai-tool="quiz">
   <div class="ai-shell">
     <header class="ai-topbar">
       <a class="ai-brand" href="dashboard.html"><span class="ai-brand-mark">A</span><span>Academic <span>Tracker</span></span></a>
-      <nav class="ai-global-nav" aria-label="Main navigation"><a href="dashboard.html">My tracker</a><a href="ai-learning.html">AI Learning</a><a href="profile.html">Profile</a><div class="ai-more-wrap"><button id="ai-more-toggle" type="button" aria-expanded="false" aria-controls="ai-more-menu">More <span aria-hidden="true">⌄</span></button><div class="ai-more-menu" id="ai-more-menu" hidden><a href="memory-mastery.html">Memory Mastery</a><a href="educational-videos.html">Educational videos</a><a href="support.html">Messages</a></div></div><button id="signout" type="button">Sign out</button></nav><button class="ai-mobile-menu-toggle" id="ai-mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="ai-mobile-menu" aria-label="Open navigation menu">☰</button><div class="ai-mobile-menu" id="ai-mobile-menu" hidden><a href="dashboard.html">My tracker</a><a href="ai-learning.html">AI Learning home</a><a href="profile.html">Profile</a><a href="memory-mastery.html">Memory Mastery</a><a href="educational-videos.html">Educational videos</a><a href="support.html">Messages</a><button id="mobile-signout" type="button">Sign out</button></div>
+      <nav class="ai-global-nav" aria-label="Main navigation"><a href="dashboard.html">My tracker</a><a href="ai-learning.html">AI Learning</a><a href="profile.html">Profile</a><div class="ai-more-wrap"><button id="ai-more-toggle" type="button" aria-expanded="false" aria-controls="ai-more-menu">More <span data-icon="chevron-down" aria-hidden="true"></span></button><div class="ai-more-menu" id="ai-more-menu" hidden><a href="memory-mastery.html">Memory Mastery</a><a href="educational-videos.html">Educational videos</a><a href="support.html">Messages</a></div></div><button id="signout" type="button">Sign out</button></nav><button class="ai-mobile-menu-toggle" id="ai-mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="ai-mobile-menu" aria-label="Open navigation menu"><span data-icon="menu" aria-hidden="true"></span></button><div class="ai-mobile-menu" id="ai-mobile-menu" hidden><a href="dashboard.html">My tracker</a><a href="ai-learning.html">AI Learning home</a><a href="profile.html">Profile</a><a href="memory-mastery.html">Memory Mastery</a><a href="educational-videos.html">Educational videos</a><a href="support.html">Messages</a><button id="mobile-signout" type="button">Sign out</button></div>
     </header>
     <main>
       <section class="ai-tool-page-hero"><a class="back-link" href="ai-learning.html">← All learning tools</a><h1>Quiz</h1><p>Create practice questions to test your understanding.</p></section>
@@ -39,8 +39,8 @@
             <label class="full-label" for="content" id="content-label">What would you like help understanding?</label>
             <textarea id="content" rows="7" maxlength="12000" placeholder="Ask a question, or paste your notes here…"></textarea>
             <div class="form-foot"><span id="char-count">0 / 12,000 characters</span><span>Be specific for a better explanation.</span></div>
-            <div id="quiz-options" class="quiz-options" hidden><label for="question-count">Questions</label><select id="question-count"><option value="3">3 questions</option><option value="5" selected>5 questions</option><option value="8">8 questions</option><option value="10">10 questions</option></select><label for="quiz-difficulty">Difficulty</label><select id="quiz-difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select><label for="quiz-time-limit" class="quiz-time-label"><span aria-hidden="true">◷</span> Time per question</label><select id="quiz-time-limit"><option value="0" selected>No timer</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select><p class="quiz-time-help">When time runs out, the question closes and the quiz moves on.</p></div>
-            <div class="submit-row"><p>AI can make mistakes. Check important facts with your textbook or teacher.</p><button id="submit-learning" type="submit"><span>✦</span> <span id="submit-label">Help me understand</span></button></div>
+            <div id="quiz-options" class="quiz-options" hidden><label for="question-count">Questions</label><select id="question-count"><option value="3">3 questions</option><option value="5" selected>5 questions</option><option value="8">8 questions</option><option value="10">10 questions</option></select><label for="quiz-difficulty">Difficulty</label><select id="quiz-difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select><label for="quiz-time-limit" class="quiz-time-label"><span data-icon="timer" aria-hidden="true"></span> Time per question</label><select id="quiz-time-limit"><option value="0" selected>No timer</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select><p class="quiz-time-help">When time runs out, the question closes and the quiz moves on.</p></div>
+            <div class="submit-row"><p>AI can make mistakes. Check important facts with your textbook or teacher.</p><button id="submit-learning" type="submit"><span data-icon="sparkles" aria-hidden="true"></span> <span id="submit-label">Help me understand</span></button></div>
           </form>
           <section id="result-panel" class="result-panel" aria-live="polite" hidden><div class="result-top"><div><span class="result-label">YOUR STUDY RESPONSE</span><h3 id="result-title">Ready to learn</h3></div><button id="copy-result" type="button">Copy answer</button></div><div id="result-content" class="result-content"></div></section>
           <div id="notice" class="notice" role="status"></div>
@@ -50,7 +50,7 @@
     </main>
   </div>
   <script src="ai-learning.js"></script>
-  <script src="global-navigation.js"></script>
+  <script src="global-navigation.js" defer></script>
   <script src="tool-video-background.js" defer></script>
 </body>
 </html>

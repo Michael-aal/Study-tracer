@@ -136,11 +136,11 @@ body[data-mode] .field select {
   }
   body[data-mode] .brand { position: relative; z-index: 1; font-size: 19px; color: var(--st-text); }
   body[data-mode] .brand-icon {
-    width: 44px; height: 44px; border-radius: 14px;
-    background: linear-gradient(145deg, var(--st-accent), var(--st-accent));
-    color: var(--st-bg); box-shadow: 0 10px 28px rgba(var(--st-accent-rgb), .25);
+    width: 42px; height: 42px; border-radius: 12px;
+    background: #E9C75A;
+    color: #101010; box-shadow: none;
   }
-  body[data-mode] .brand-muted { color: var(--st-accent); }
+  body[data-mode] .brand-muted { color: var(--st-accent-text); }
   body[data-mode] .side-message {
     position: relative; z-index: 1;
     width: min(100%, 560px);
@@ -153,17 +153,17 @@ body[data-mode] .field select {
   body[data-mode] .side-message h1 {
     max-width: 560px;
     margin: 24px 0 22px;
-    color: var(--st-text-secondary);
-    font-size: clamp(48px, 5vw, 70px);
-    line-height: 1.06;
-    letter-spacing: -3.4px;
+    color: var(--st-ink);
+    font-size: clamp(44px, 4.6vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
   }
   body[data-mode] .gradient-text {
-    background: linear-gradient(100deg, var(--st-accent) 5%, var(--st-accent) 58%, var(--st-text-secondary) 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+    background: none;
+    color: var(--st-accent-text);
   }
   body[data-mode] .side-message p {
-    max-width: 460px; color: var(--st-accent); font-size: 15px; line-height: 1.85;
+    max-width: 460px; color: var(--st-muted); font-size: 15px; line-height: 1.75;
   }
   body[data-mode] .side-benefits { gap: 15px; margin-top: 38px; }
   body[data-mode] .side-benefits div { color: var(--st-text-secondary); font-size: 13px; }
@@ -198,26 +198,26 @@ body[data-mode] .field select {
   body[data-mode] .field { color: var(--st-text-secondary); font-size: 12px; gap: 9px; }
   body[data-mode] .field input,
   body[data-mode] .field select {
-    min-height: 54px; padding: 14px 16px;
-    border: 1px solid var(--st-border); border-radius: 13px;
-    background: var(--st-bg); color: var(--st-text-secondary); font-size: 14px;
+    min-height: 48px; padding: 12px 14px;
+    border: 1px solid var(--st-border-color); border-radius: 10px;
+    background: var(--st-card); color: var(--st-ink); font-size: 15px;
   }
   body[data-mode] .field input:focus,
   body[data-mode] .field select:focus {
     border-color: var(--st-accent);
-    box-shadow: 0 0 0 4px rgba(var(--st-accent-rgb), .13);
+    box-shadow: 0 0 0 3px rgba(233, 199, 90, .2);
   }
-  body[data-mode] .field input::placeholder { color: var(--st-text-muted); }
-  body[data-mode] .show-password { color: var(--st-accent); font-size: 11px; }
+  body[data-mode] .field input::placeholder { color: var(--st-muted); }
+  body[data-mode] .show-password { color: var(--st-ink); font-size: 12px; }
   body[data-mode] .submit-button {
-    min-height: 56px; margin-top: 3px; border-radius: 14px;
-    background: linear-gradient(105deg, var(--st-accent), var(--st-accent) 58%, var(--st-accent));
-    color: var(--st-bg); font-size: 14px; letter-spacing: .1px;
-    box-shadow: 0 12px 28px rgba(var(--st-accent-rgb), .2);
+    min-height: 50px; margin-top: 4px; border-radius: 999px;
+    background: var(--st-primary);
+    color: var(--st-primary-ink); font-size: 14px; letter-spacing: .1px;
+    box-shadow: none;
   }
-  body[data-mode] .submit-button:hover { filter: brightness(1.08); transform: translateY(-2px); }
-  body[data-mode] .auth-switch { color: var(--st-text-muted); font-size: 13px; margin-top: 25px; }
-  body[data-mode] .auth-switch a { color: var(--st-accent); }
+  body[data-mode] .submit-button:hover { filter: none; transform: translateY(-1px); }
+  body[data-mode] .auth-switch { color: var(--st-muted); font-size: 13px; margin-top: 22px; }
+  body[data-mode] .auth-switch a { color: var(--st-accent-text); text-decoration: underline; text-underline-offset: 3px; }
   body[data-mode] .privacy-note { color: var(--st-text-muted); font-size: 11px; margin-top: 22px; }
   body[data-mode] .track-picker legend { color: var(--st-text-secondary); font-size: 12px; }
   body[data-mode] .track-picker { gap: 12px; }
@@ -227,11 +227,11 @@ body[data-mode] .field select {
     padding: 17px 18px; border-color: var(--st-border);
     border-radius: 14px; background: var(--st-bg);
   }
-  body[data-mode] .track-card strong { color: var(--st-text-secondary); font-size: 14px; }
-  body[data-mode] .track-card small { color: var(--st-text-muted); font-size: 12px; }
+  body[data-mode] .track-card strong { color: var(--st-ink); font-size: 14px; }
+  body[data-mode] .track-card small { color: var(--st-muted); font-size: 12px; }
   body[data-mode] .track-option input:checked + .track-card {
-    border-color: var(--st-accent); background: rgba(var(--st-accent-rgb), .11);
-    box-shadow: inset 0 0 0 1px rgba(var(--st-accent-rgb), .18);
+    border-color: #E9C75A; background: var(--st-accent-soft);
+    box-shadow: inset 0 0 0 1px #E9C75A;
   }
   body[data-mode] .higher-fields { gap: 17px; }
   body[data-mode] .form-error.show { background: rgba(127,29,29,.22); border-color: #7f343f; }

@@ -1,21 +1,20 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+
   <meta charset="utf-8">
-  <script>document.documentElement.dataset.theme="dark";</script><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090B09"><link rel="stylesheet" href="ai-learning.css">
+  <script src="theme-init.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000"><link rel="stylesheet" href="ai-learning.css">
   <title>AI Service Status · Academic Tracker</title>
   <style>
-    .admin-wrap{max-width:850px;margin:54px auto;padding:0 22px}.admin-card{background:#151A15;border:1px solid rgba(41, 49, 41,.15);border-radius:18px;padding:26px}.admin-card h1{font-size:32px;letter-spacing:-.04em;margin:8px 0}.admin-card>p{color:#9CA39C}.status-row{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid rgba(41, 49, 41,.15)}.status-row:last-of-type{border:0}.status-row span{color:#9CA39C}.status-value{font-weight:750}.status-value.good{color:#FACC15}.status-value.bad{color:#ffaaa5}.setup-note{background:#1D241D;border:1px solid rgba(41, 49, 41,.15);border-radius:12px;padding:16px;margin-top:24px;color:#D4D4D4;font-size:13px;white-space:pre-wrap}.admin-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.admin-actions a,.admin-actions button{padding:10px 13px;border-radius:10px;border:1px solid rgba(41, 49, 41,.2);background:#1D241D;color:#FFFFFF;cursor:pointer}.admin-error{color:#ffaaa5}.usage-card{margin-top:18px;background:#151A15;border:1px solid rgba(41, 49, 41,.15);border-radius:18px;padding:22px}.usage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.usage-list{display:grid;gap:10px;margin-top:16px}.usage-item{padding:14px;border:1px solid rgba(41, 49, 41,.15);border-radius:12px;background:#090B09}.usage-item strong{display:block;color:#FFFFFF;overflow-wrap:anywhere}.usage-meta{margin-top:6px;color:#9CA39C;font-size:12px;line-height:1.6}.usage-empty{color:#9CA39C;font-size:13px}.usage-refresh{padding:9px 12px;border-radius:9px;border:1px solid rgba(41, 49, 41,.2);background:#1D241D;color:#FFFFFF;cursor:pointer}
+    .admin-wrap{max-width:850px;margin:48px auto;padding:0 22px}.admin-card{background:var(--st-card);border:1px solid var(--st-border-color);border-radius:14px;padding:26px}.admin-card h1{font-size:32px;letter-spacing:-.04em;margin:8px 0}.admin-card>p{color:var(--st-muted)}.status-row{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid var(--st-border-color)}.status-row:last-of-type{border:0}.status-row span{color:var(--st-muted)}.status-value{font-weight:700;color:var(--st-ink)}.status-value.good{color:var(--st-accent-text)}.status-value.bad{color:var(--st-error)}.setup-note{background:var(--st-interactive);border:1px solid var(--st-border-color);border-radius:12px;padding:16px;margin-top:24px;color:var(--st-ink);font-size:13px;white-space:pre-wrap}.admin-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.admin-actions a,.admin-actions button{padding:10px 14px;border-radius:10px;border:1px solid var(--st-border-color);background:var(--st-card);color:var(--st-ink);cursor:pointer;text-decoration:none}.admin-error{color:var(--st-error)}.usage-card{margin-top:18px;background:var(--st-card);border:1px solid var(--st-border-color);border-radius:14px;padding:22px}.usage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.usage-list{display:grid;gap:10px;margin-top:16px}.usage-item{padding:14px;border:1px solid var(--st-border-color);border-radius:12px;background:var(--st-page)}.usage-item strong{display:block;color:var(--st-ink);overflow-wrap:anywhere}.usage-meta{margin-top:6px;color:var(--st-muted);font-size:12px;line-height:1.6}.usage-empty{color:var(--st-muted);font-size:13px}.usage-refresh{padding:9px 12px;border-radius:9px;border:1px solid var(--st-border-color);background:var(--st-card);color:var(--st-ink);cursor:pointer}
   </style>
-  <link rel="stylesheet" href="visual-refresh.css">
-<link rel="stylesheet" href="site-design-system.css">  <link rel="stylesheet" href="premium-theme.css">
   <script src="icon-system.js" defer></script>
   <link rel="stylesheet" href="global-navigation.css">
-  <link rel="stylesheet" href="dark-mode-guard.css" data-dark-mode-guard>
-  <link rel="stylesheet" href="theme-page-overrides.css" data-page-theme-overrides>
-  <script src="global-theme.js" data-global-theme defer></script>
-  <link rel="stylesheet" href="academic-ui-refinement.css">
+
+  <link rel="stylesheet" href="tokens.css">
+    <script src="global-theme.js" data-global-theme defer></script>
 </head>
 <body>
   <header class="ai-topbar"><a class="ai-brand" href="dashboard.html"><span class="ai-brand-mark">A</span><span>Academic <span>Tracker</span></span></a><nav><a href="ai-learning.html">AI learning</a><a href="admin-support.html">Support inbox</a><button id="signout" type="button">Sign out</button></nav></header>
@@ -98,6 +97,6 @@
     load(); loadUsage();
   })();
   </script>
-  <script src="global-navigation.js"></script>
+  <script src="global-navigation.js" defer></script>
 </body>
 </html>

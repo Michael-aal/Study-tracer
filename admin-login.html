@@ -1,16 +1,19 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+
   <meta charset="utf-8">
+  <script src="theme-init.js"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090B09">
+  <meta name="theme-color" content="#000000">
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="Secure administrator sign-in for Academic Tracker.">
-  <link rel="stylesheet" href="site-design-system.css">
   <link rel="stylesheet" href="admin-login.css">
+  <script src="icon-system.js" defer></script>
   <title>Administrator Sign in · Academic Tracker</title>
-  <link rel="stylesheet" href="futuristic-theme.css">
-  <link rel="stylesheet" href="academic-ui-refinement.css">
+
+  <link rel="stylesheet" href="tokens.css">
+    <script src="global-theme.js" data-global-theme defer></script>
 </head>
 <body>
   <main class="admin-auth-shell">
@@ -20,14 +23,14 @@
         <span class="eyebrow">RESTRICTED ACCESS</span>
         <h1>Manage the platform.<br><span>Protect the progress.</span></h1>
         <p>The administrator portal is a separate entry point for authorised Academic Tracker administrators.</p>
-        <div class="security-note"><span aria-hidden="true">◇</span><span>Administrator permissions are verified securely by the API before access is granted.</span></div>
+        <div class="security-note"><span data-icon="shield" aria-hidden="true"></span><span>Administrator permissions are verified securely by the API before access is granted.</span></div>
       </div>
       <p class="aside-foot">Academic Tracker · Administration</p>
     </section>
     <section class="admin-auth-main">
       <form class="admin-auth-card" id="admin-login-form" novalidate>
         <a class="mobile-brand" href="index.html"><span class="brand-mark">A</span> Academic Tracker</a>
-        <a class="back-link" href="login.html">← Student sign in</a>
+        <a class="back-link" href="login.html"><span data-icon="arrow-left" aria-hidden="true"></span> Student sign in</a>
         <div class="eyebrow">ADMINISTRATOR PORTAL</div>
         <h2>Welcome back.</h2>
         <p class="intro">Sign in with your authorised administrator account.</p>
@@ -38,7 +41,7 @@
           <span class="password-field"><input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="toggle-password" aria-label="Show password" aria-pressed="false">Show</button></span>
         </label>
         <p class="form-message error" id="form-error" role="alert" aria-live="polite"></p>
-        <button class="submit-button" id="submit-button" type="submit"><span>Sign in to Admin Console</span><span aria-hidden="true">→</span></button>
+        <button class="submit-button" id="submit-button" type="submit"><span>Sign in to Admin Console</span><span data-icon="arrow" aria-hidden="true"></span></button>
         <p class="footnote">Access is limited to approved administrator accounts. <a href="login.html">Return to regular login</a>.</p>
       </form>
     </section>

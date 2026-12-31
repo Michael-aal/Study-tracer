@@ -3,8 +3,8 @@
   --challenge-raised: var(--st-raised, #171522);
   --challenge-border: var(--st-border, rgba(190, 180, 220, .18));
   --challenge-text: var(--st-text, #f4f1fa);
-  --challenge-muted: var(--st-text-secondary, #aaa5b8);
-  --challenge-accent: var(--st-accent, #9b79ff);
+  --challenge-muted: var(--st-muted, #C4C4C4);
+  --challenge-accent: var(--st-accent, #E9C75A);
 }
 .challenge-page, .challenge-page * { box-sizing: border-box; }
 .challenge-page {
@@ -38,7 +38,7 @@
 .challenge-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 .challenge-field { display:grid; gap:7px; min-width:0; color:var(--challenge-muted); font-size:12px; font-weight:750; }
 .challenge-field input,.challenge-field select { width:100%; min-height:47px; padding:0 13px; border:1px solid var(--challenge-border); border-radius:11px; outline:none; color:var(--challenge-text); background:var(--challenge-raised); font:inherit; font-size:13px; }
-.challenge-field input::placeholder { color:#777183; }
+.challenge-field input::placeholder { color: var(--st-muted); }
 .challenge-field input:focus,.challenge-field select:focus { border-color:var(--challenge-accent); box-shadow:0 0 0 3px rgba(145,112,255,.14); }
 .challenge-field select { color-scheme:dark; }
 .challenge-form-note { display:flex; align-items:flex-start; gap:9px; margin:17px 0 0; padding:12px 13px; border:1px solid var(--challenge-border); border-radius:12px; color:var(--challenge-muted); background:rgba(255,255,255,.018); font-size:12px; line-height:1.55; }
