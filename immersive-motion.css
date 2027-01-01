@@ -1,7 +1,7 @@
 /* Study Tracer immersive motion layer
    Additive only: consumes the existing theme tokens and never replaces page surfaces. */
 .st-hero-stage { isolation: isolate; }
-.st-hero-stage > :not(.st-3d-canvas) { position: relative; z-index: 2; }
+.st-hero-stage .st-hero-copy { position: relative; z-index: 3; }
 .st-hero-stage .st-hero-image,
 .st-hero-stage .st-hero-shade { z-index: 0; }
 .st-3d-canvas {
