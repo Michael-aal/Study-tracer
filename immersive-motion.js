@@ -6,6 +6,7 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const smallScreen = window.matchMedia('(max-width: 700px)').matches;
+  let mobileViewport = smallScreen;
   const lowMemory = Number(navigator.deviceMemory || 8) <= 3;
   const lowCpu = Number(navigator.hardwareConcurrency || 8) <= 4;
 
@@ -314,6 +315,7 @@
         const aspect = w / h;
         const mobile = w <= 700;
         const compact = w <= 980;
+        mobileViewport = mobile;
 
         // Recompose the objects instead of simply shrinking a desktop scene
         // until it becomes unreadable on a narrow screen.
@@ -372,7 +374,7 @@
         target.rotation.z = .15 + Math.sin(t * .3) * .06;
         camera.position.x += (pointer.x * .28 - camera.position.x) * .02;
         camera.position.y += (-pointer.y * .2 + .15 - camera.position.y) * .02;
-        camera.lookAt(0, smallScreen ? .12 : 0, 0);
+        camera.lookAt(0, mobileViewport ? .12 : 0, 0);
         renderer.render(scene, camera);
       };
       animate();
