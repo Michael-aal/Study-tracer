@@ -1,0 +1,56 @@
+/* Study Tracer immersive motion layer
+   Additive only: consumes the existing theme tokens and never replaces page surfaces. */
+.st-hero-stage { isolation: isolate; }
+.st-hero-stage > :not(.st-3d-canvas) { position: relative; z-index: 2; }
+.st-hero-stage .st-hero-image,
+.st-hero-stage .st-hero-shade { z-index: 0; }
+.st-3d-canvas {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .92;
+  mix-blend-mode: screen;
+}
+html[data-theme="light"] .st-3d-canvas { mix-blend-mode: multiply; opacity: .54; }
+.st-hero-stage .st-hero-copy,
+.st-hero-stage .st-hero-image-label,
+.st-hero-stage .st-hero-index { z-index: 3; }
+.st-hero-stage .st-hero-copy { perspective: 1100px; }
+.st-hero-stage .st-hero-copy > * { transform-style: preserve-3d; }
+.st-feature-card,
+.st-step,
+.st-photo-card {
+  transform: translateZ(0);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 260ms cubic-bezier(.2,.75,.25,1), border-color 260ms ease, box-shadow 260ms ease;
+}
+.st-feature-card:hover,
+.st-step:hover,
+.st-photo-card:hover {
+  border-color: var(--st-accent) !important;
+  box-shadow: 0 18px 44px rgba(0,0,0,.16);
+}
+.st-btn, .st-nav a, .st-brand-mark, .st-pillar-icon, .st-feature-icon {
+  transition: transform 220ms cubic-bezier(.2,.75,.25,1), box-shadow 220ms ease, background-color 220ms ease;
+}
+.st-btn:hover { transform: translateY(-3px); }
+.st-btn:active { transform: translateY(-1px) scale(.985); }
+.st-brand-mark:hover, .st-pillar-icon:hover, .st-feature-icon:hover { transform: translateY(-3px) rotate(-5deg); }
+@media (hover: none), (max-width: 700px) {
+  .st-3d-canvas { opacity: .48; }
+  .st-feature-card, .st-step, .st-photo-card { will-change: auto; }
+  .st-feature-card:hover, .st-step:hover, .st-photo-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-3d-canvas { display: none !important; }
+  .st-feature-card, .st-step, .st-photo-card, .st-btn, .st-nav a,
+  .st-brand-mark, .st-pillar-icon, .st-feature-icon {
+    transition: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
