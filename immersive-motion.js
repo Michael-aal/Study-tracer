@@ -23,7 +23,7 @@
   }
 
   // Keep the static hero and all page content available on constrained devices.
-  if (reduceMotion || smallScreen || lowMemory || lowCpu || !window.WebGLRenderingContext) return;
+  if (reduceMotion || lowMemory || lowCpu || !window.WebGLRenderingContext) return;
 
   let renderer;
   let frame = 0;
@@ -61,7 +61,7 @@
       camera.position.set(0, .15, 9.2);
 
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, smallScreen ? .85 : 1.25));
       renderer.setSize(width, height, false);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -311,8 +311,40 @@
       const resize = () => {
         const w = Math.max(1, stage.clientWidth);
         const h = Math.max(1, stage.clientHeight);
-        camera.aspect = w / h;
+        const aspect = w / h;
+        const mobile = w <= 700;
+        const compact = w <= 980;
+
+        // Recompose the objects instead of simply shrinking a desktop scene
+        // until it becomes unreadable on a narrow screen.
+        if (mobile) {
+          studySet.position.set(0, -.82, -.45);
+          studySet.scale.setScalar(.72);
+          futureSet.position.set(0, 1.18, -1.15);
+          futureSet.scale.setScalar(.76);
+          camera.fov = 43;
+        } else if (compact) {
+          studySet.position.set(1.05, -.48, -.45);
+          studySet.scale.setScalar(.86);
+          futureSet.position.set(1.2, .28, -1.15);
+          futureSet.scale.setScalar(.88);
+          camera.fov = 38;
+        } else {
+          studySet.position.set(2.05, -.48, -.45);
+          studySet.scale.setScalar(1);
+          futureSet.position.set(2.45, .28, -1.15);
+          futureSet.scale.setScalar(1);
+          camera.fov = 34;
+        }
+
+        camera.aspect = aspect;
+        // Fit the full composition in portrait and landscape viewports.
+        const compositionWidth = mobile ? 4.25 : compact ? 5.0 : 5.8;
+        const verticalFov = THREE.MathUtils.degToRad(camera.fov);
+        const fitDistance = compositionWidth / (2 * Math.tan(verticalFov / 2) * Math.max(.35, aspect));
+        camera.position.z = Math.max(mobile ? 10.5 : 9.2, fitDistance * 1.08);
         camera.updateProjectionMatrix();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? .85 : compact ? 1 : 1.25));
         renderer.setSize(w, h, false);
       };
       resizeObserver = new ResizeObserver(resize);
@@ -340,7 +372,7 @@
         target.rotation.z = .15 + Math.sin(t * .3) * .06;
         camera.position.x += (pointer.x * .28 - camera.position.x) * .02;
         camera.position.y += (-pointer.y * .2 + .15 - camera.position.y) * .02;
-        camera.lookAt(0, 0, 0);
+        camera.lookAt(0, smallScreen ? .12 : 0, 0);
         renderer.render(scene, camera);
       };
       animate();
