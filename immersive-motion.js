@@ -206,6 +206,96 @@
       studySet.add(timer);
       sceneResources.push(clockFace.geometry, clockFace.material);
 
+      // Futuristic learning objects: holographic sphere, orbital paths, data cube,
+      // floating glass panels, and a restrained progress target.
+      const futureSet = new THREE.Group();
+      futureSet.position.set(-1.75, .05, -.7);
+      futureSet.rotation.set(.08, .16, -.04);
+      scene.add(futureSet);
+
+      const holoGold = new THREE.MeshPhysicalMaterial({
+        color: accent, metalness: .42, roughness: .2, transparent: true,
+        opacity: .72, transmission: .18, thickness: .45, clearcoat: .8,
+        emissive: accent, emissiveIntensity: .22
+      });
+      const holoGlass = new THREE.MeshPhysicalMaterial({
+        color: '#dce5e8', metalness: .18, roughness: .16, transparent: true,
+        opacity: .24, transmission: .45, thickness: .3, clearcoat: 1
+      });
+      const holoLine = new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: .72 });
+      const holoDim = new THREE.MeshBasicMaterial({ color: '#f1efe8', transparent: true, opacity: .28 });
+      sceneResources.push(holoGold, holoGlass, holoLine, holoDim);
+
+      // A layered learning sphere: translucent core, latitude/longitude wireframe,
+      // and three slim orbital paths. This is intentionally a physical-looking object.
+      const sphereCore = new THREE.Mesh(new THREE.SphereGeometry(.76, 36, 28), holoGold);
+      futureSet.add(sphereCore);
+      const sphereWire = new THREE.Mesh(
+        new THREE.SphereGeometry(.79, 24, 18),
+        new THREE.MeshBasicMaterial({ color: '#f1efe8', wireframe: true, transparent: true, opacity: .2 })
+      );
+      futureSet.add(sphereWire);
+      sceneResources.push(sphereWire.geometry, sphereWire.material);
+      const orbitGroup = new THREE.Group();
+      futureSet.add(orbitGroup);
+      for (let i = 0; i < 3; i++) {
+        const orbit = new THREE.Mesh(new THREE.TorusGeometry(.98 + i * .12, .009, 6, 100), i === 1 ? holoDim : holoLine);
+        orbit.rotation.set(.55 + i * .52, .28 + i * .42, .18 + i * .3);
+        orbitGroup.add(orbit);
+      }
+
+      // Small glass data cube with metallic edges, floating beside the sphere.
+      const dataCube = new THREE.Group();
+      const cubeGlass = new THREE.Mesh(new THREE.BoxGeometry(.48, .48, .48), holoGlass);
+      dataCube.add(cubeGlass);
+      const cubeEdges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(.51, .51, .51)),
+        new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: .9 })
+      );
+      dataCube.add(cubeEdges);
+      dataCube.position.set(1.05, .62, .05);
+      dataCube.rotation.set(.35, .5, .25);
+      futureSet.add(dataCube);
+      sceneResources.push(cubeGlass.geometry, cubeEdges.geometry, cubeEdges.material);
+
+      // Two translucent interface panes with restrained gold data traces.
+      function makeGlassPanel(x, y, z, rotationY = 0) {
+        const panel = new THREE.Group();
+        const glass = new THREE.Mesh(new THREE.PlaneGeometry(.78, .48), holoGlass);
+        panel.add(glass);
+        const border = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.PlaneGeometry(.78, .48)),
+          holoLine
+        );
+        panel.add(border);
+        for (let i = 0; i < 3; i++) {
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(.42 - i * .07, .012, .008), holoLine);
+          bar.position.set(-.06 + i * .025, .09 - i * .085, .012);
+          panel.add(bar);
+        }
+        panel.position.set(x, y, z);
+        panel.rotation.y = rotationY;
+        panel.rotation.x = -.12;
+        futureSet.add(panel);
+        sceneResources.push(glass.geometry, border.geometry, ...panel.children.filter(child => child.isMesh && child.geometry).map(child => child.geometry));
+        return panel;
+      }
+      const panelA = makeGlassPanel(-1.18, -.72, .16, .22);
+      const panelB = makeGlassPanel(.82, -.82, -.12, -.28);
+
+      // A compact progress target: concentric rings around a luminous centre.
+      const target = new THREE.Group();
+      for (let i = 0; i < 3; i++) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(.22 + i * .09, .012, 8, 64), i === 1 ? holoDim : holoLine);
+        target.add(ring);
+      }
+      const targetCore = new THREE.Mesh(new THREE.SphereGeometry(.055, 16, 12), holoGold);
+      target.add(targetCore);
+      target.position.set(-1.05, .94, .15);
+      target.rotation.set(.45, -.35, .15);
+      futureSet.add(target);
+      sceneResources.push(targetCore.geometry);
+
       // Soft studio lighting: broad fill plus warm key and a subtle rim.
       scene.add(new THREE.HemisphereLight(0xf6f0e5, 0x28231a, 2.0));
       const key = new THREE.DirectionalLight(0xffedc8, 3.1);
@@ -238,6 +328,16 @@
         studySet.rotation.x = -.12 + pointer.y + Math.sin(t * .3) * .018;
         studySet.position.y = -.48 + Math.sin(t * .55) * .035;
         timer.rotation.z = .1 + Math.sin(t * .25) * .025;
+        futureSet.rotation.y = .16 + pointer.x * .55 + Math.sin(t * .2) * .025;
+        futureSet.rotation.x = .08 + pointer.y * .45;
+        sphereCore.scale.setScalar(1 + Math.sin(t * .8) * .012);
+        orbitGroup.rotation.y = t * .12;
+        orbitGroup.rotation.z = Math.sin(t * .24) * .08;
+        dataCube.rotation.y = .5 + t * .16;
+        dataCube.rotation.x = .35 + Math.sin(t * .35) * .08;
+        panelA.position.y = -.72 + Math.sin(t * .42) * .025;
+        panelB.position.y = -.82 + Math.sin(t * .42 + 1.4) * .025;
+        target.rotation.z = .15 + Math.sin(t * .3) * .06;
         camera.position.x += (pointer.x * .28 - camera.position.x) * .02;
         camera.position.y += (-pointer.y * .2 + .15 - camera.position.y) * .02;
         camera.lookAt(0, 0, 0);
