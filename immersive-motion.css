@@ -47,9 +47,13 @@ html[data-theme="light"] .st-3d-canvas {
 .st-btn:active { transform: translateY(-1px) scale(.985); }
 .st-brand-mark:hover, .st-pillar-icon:hover, .st-feature-icon:hover { transform: translateY(-3px) rotate(-5deg); }
 @media (hover: none), (max-width: 700px) {
-  .st-3d-canvas { opacity: .48; -webkit-mask-image: none; mask-image: none; }
+  .st-3d-canvas { opacity: .32; -webkit-mask-image: none; mask-image: none; }
   .st-feature-card, .st-step, .st-photo-card { will-change: auto; }
   .st-feature-card:hover, .st-step:hover, .st-photo-card:hover { transform: none; }
+}
+@media (max-width: 700px) {
+  .st-hero-stage { overflow: hidden; }
+  .st-3d-canvas { max-height: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .st-3d-canvas { display: none !important; }
