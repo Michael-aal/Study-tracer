@@ -1,6 +1,6 @@
-const CACHE_NAME = "study-tracer-v1";
+const CACHE_NAME = "study-tracer-v2";
 const APP_SHELL = [
-  "./", "./index.html", "./landing-study-tracer.css", "./landing.js",
+  "./", "./index.html", "./landing-study-tracer.css", "./landing.js", "./immersive-motion.css", "./immersive-motion.js",
   "./assets/hero-study-tracer.jpg", "./assets/tracking-progress.jpg", "./assets/focused-study.jpg",
   "./login.html", "./register.html", "./auth.css", "./auth.js",
   "./dashboard.html", "./dashboard-auth.js",
