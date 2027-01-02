@@ -131,7 +131,7 @@
     const department = String(departmentInput?.value || '').trim().toLowerCase() === 'other'
       ? String(departmentOther?.value || '').trim()
       : String(departmentInput?.value || '').trim();
-    if (!department) return showMessage(errorBox, 'Choose your department or academic track.');
+    if (mode === 'register' && !department) return showMessage(errorBox, 'Choose your department or academic track.');
     if (higher && (!institutionName.value.trim() || !studyLevel.value)) return showMessage(errorBox, 'Enter your institution, department or course, and current level.');
     if (adminSetup && (!adminPinSent || !/^\d{6}$/.test(adminPin?.value.trim() || ''))) return showMessage(errorBox, 'Request a PIN and enter the 6-digit code sent to your administrator email.');
     const body = mode === 'register' ? { name, email, password: pass, educationTrack: selectedTrack(), institutionName: institutionName?.value.trim(), department, studyLevel: studyLevel?.value, referralCode: (() => { try { return sessionStorage.getItem("academic-tracker-referral") || new URLSearchParams(location.search).get("ref") || ""; } catch (_) { return ""; } })() } : { email, password: pass };
