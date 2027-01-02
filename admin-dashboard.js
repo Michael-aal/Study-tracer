@@ -312,11 +312,42 @@
 
   function updateAdminChrome(user) {
     const name = user.name || user.email || "Administrator";
+    const role = String(user.role || "").toUpperCase();
     $("ad-admin-name").textContent = name;
     $("ad-admin-email").textContent = user.email || "";
     $("ad-admin-avatar").textContent = name.trim().slice(0, 1).toUpperCase() || "A";
-    $("ad-role-pill").textContent = String(user.role || "ADMIN").toUpperCase();
+    $("ad-topbar-profile-name").textContent = name;
+    const topbarAvatar = $("ad-topbar-avatar");
+    const initials = name.trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toUpperCase() || "A";
+    topbarAvatar.replaceChildren();
+    const avatarUrl = user.socialProfile?.avatarUrl;
+    if (typeof avatarUrl === "string" && /^https:\/\//i.test(avatarUrl)) {
+      const image = document.createElement("img");
+      image.src = avatarUrl;
+      image.alt = "";
+      image.addEventListener("error", () => { topbarAvatar.textContent = initials; }, { once: true });
+      topbarAvatar.append(image);
+    } else {
+      topbarAvatar.textContent = initials;
+    }
+    const category = user.isAdmin || /ADMIN|DEVELOPER|^DEV$/.test(role)
+      ? "Developer"
+      : String(user.educationTrack || "").toUpperCase() === "HIGHER" ? "University Student" : "Student";
+    $("ad-role-pill").textContent = category;
   }
+
+  function renderDashboardDate() {
+    const dateNode = $("ad-dashboard-date");
+    const now = new Date();
+    const day = now.getDate();
+    const ordinal = day % 100 >= 11 && day % 100 <= 13 ? "th" : ({ 1:"st", 2:"nd", 3:"rd" }[day % 10] || "th");
+    const month = new Intl.DateTimeFormat("en", { month: "long" }).format(now);
+    dateNode.textContent = day + ordinal + " " + month + " " + now.getFullYear();
+    dateNode.dateTime = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(day).padStart(2, "0")].join("-");
+    const nextLocalMidnight = new Date(now.getFullYear(), now.getMonth(), day + 1);
+    window.setTimeout(renderDashboardDate, nextLocalMidnight.getTime() - now.getTime() + 50);
+  }
+  renderDashboardDate();
 
   function setRecoveryBadge(count) {
     const badgeEl = $("nav-recovery-badge");
@@ -342,6 +373,7 @@
     const wasOpen = sidebar.classList.contains("is-open");
     sidebar.classList.toggle("is-open", val);
     scrim.classList.toggle("is-open", val);
+    document.body.classList.toggle("ad-drawer-open", val);
     sidebar.setAttribute("aria-hidden", String(!desktop && !val));
     // aria-hidden alone does not remove off-canvas controls from keyboard navigation.
     sidebar.inert = !desktop && !val;
@@ -367,13 +399,13 @@
   function syncSidebarMode() {
     if (desktopSidebarMedia.matches) {
       setMobileDrawer(false, { skipFocus: true });
+      shell.classList.remove("is-collapsed");
       sidebar.classList.remove("is-open");
       scrim.classList.remove("is-open");
       sidebar.setAttribute("aria-hidden", "false");
       sidebar.inert = false;
-      mobileMenuBtn.setAttribute("aria-expanded", String(!shell.classList.contains("is-collapsed")));
-      mobileMenuBtn.setAttribute("aria-label", shell.classList.contains("is-collapsed")
-        ? "Expand navigation" : "Collapse navigation");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+      mobileMenuBtn.setAttribute("aria-label", "Open navigation menu");
       document.body.style.overflow = previousBodyOverflow;
     } else {
       shell.classList.remove("is-collapsed");
@@ -388,12 +420,7 @@
   }
 
   mobileMenuBtn.addEventListener("click", () => {
-    if (desktopSidebarMedia.matches) {
-      const collapsed = shell.classList.toggle("is-collapsed");
-      mobileMenuBtn.setAttribute("aria-expanded", String(!collapsed));
-      mobileMenuBtn.setAttribute("aria-label", collapsed ? "Expand navigation" : "Collapse navigation");
-      return;
-    }
+    if (desktopSidebarMedia.matches) return;
     setMobileDrawer(!sidebar.classList.contains("is-open"));
   });
   scrim.addEventListener("click", () => setMobileDrawer(false));
@@ -449,8 +476,8 @@
       history.replaceState(null, "", "#" + route);
     }
     setMobileDrawer(false);
-    $("ad-page-title").textContent = ROUTES[route].title;
-    $("ad-page-subtitle").textContent = ROUTES[route].subtitle;
+    $("ad-page-title").textContent = "Dashboard";
+    $("ad-page-subtitle").textContent = ROUTES[route].title + " · " + ROUTES[route].subtitle;
     document.querySelectorAll(".ad-nav-item[data-route]").forEach(item => {
       const active = item.getAttribute("data-route") === route;
       item.classList.toggle("is-active", active);

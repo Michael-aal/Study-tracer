@@ -531,7 +531,7 @@ html[data-theme="dark"] body :is(
   .submit-row button, .tutor-composer-bottom button, #submit-learning
 )) * {
   color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  -webkit-text-fill-color: #000000 !important;
 }
 html[data-theme="dark"] body :is(
   button, .button, .btn, [role="button"]
@@ -664,10 +664,11 @@ html[data-theme="dark"] body :is(
   .english-lesson[aria-expanded="true"], .english-answer.correct,
   .notes-list-item[aria-current="true"]
 ) {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  background: linear-gradient(145deg, #38311D, #24221B) !important;
-  border-color: rgba(245,197,66,.68) !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  background: #E9C75A !important;
+  background-color: #E9C75A !important;
+  border-color: #E9C75A !important;
 }
 html[data-theme="dark"] body :is(
   .nav-link.active, .uni-nav .uni-nav-active,
@@ -677,7 +678,7 @@ html[data-theme="dark"] body :is(
   .english-lesson[aria-expanded="true"], .english-answer.correct,
   .notes-list-item[aria-current="true"]
 ) * {
-  color: #FFFFFF !important;
+  color: #000000 !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
 

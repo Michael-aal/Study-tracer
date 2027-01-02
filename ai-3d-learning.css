@@ -1,0 +1,295 @@
+.ai3d-page {
+  min-height: 100vh;
+  background: var(--st-page);
+  color: var(--st-text);
+}
+.ai3d-main {
+  width: calc(100% - 32px);
+  max-width: none;
+  margin: 0 auto;
+  padding: 32px 0 70px;
+}
+.ai3d-feature {
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid #000;
+  border-radius: 24px;
+  background: #000;
+  color: #fff;
+}
+.ai3d-kicker, .ai3d-label {
+  margin: 0;
+  color: var(--st-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+.ai3d-feature h1 {
+  margin: 14px 0 16px;
+  font: 800 clamp(38px, 6vw, 68px)/1.02 var(--st-font-heading);
+  letter-spacing: -.065em;
+}
+.ai3d-feature h1 span { color: var(--st-accent); }
+.ai3d-feature > p:last-child {
+  max-width: 680px;
+  margin: 0;
+  color: #C0C0C0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.ai3d-workspace {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 280px;
+  gap: 14px;
+  margin-top: 14px;
+  align-items: start;
+}
+.ai3d-card {
+  border: 1px solid var(--st-border);
+  border-radius: 18px;
+  background: var(--st-card);
+  color: var(--st-text);
+}
+.ai3d-topic-panel, .ai3d-explanation-panel {
+  padding: 18px;
+}
+.ai3d-subjects, .ai3d-topics {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+}
+.ai3d-subjects button, .ai3d-topics button {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--st-border);
+  border-radius: 10px;
+  background: var(--st-interactive);
+  color: var(--st-text);
+  padding: 9px 11px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ai3d-subjects button[aria-selected="true"], .ai3d-topics button[aria-selected="true"] {
+  border-color: var(--st-accent);
+  background: var(--st-accent);
+  color: var(--st-text-on-brand);
+}
+.ai3d-topic-label { margin-top: 22px; }
+.ai3d-object-panel {
+  overflow: hidden;
+  padding: 18px;
+}
+.ai3d-object-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+.ai3d-object-head h2 {
+  margin: 6px 0 0;
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: -.04em;
+}
+.ai3d-load-status {
+  color: var(--st-text-muted);
+  font-size: 10px;
+}
+.ai3d-introduction {
+  margin: 12px 0 15px;
+  color: var(--st-text-secondary);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.ai3d-stage {
+  position: relative;
+  width: 100%;
+  min-height: 470px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 16px;
+  background: #000;
+  color: #fff;
+  touch-action: none;
+}
+.ai3d-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.ai3d-stage-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #C0C0C0;
+  font-size: 12px;
+}
+.ai3d-hotspot {
+  position: absolute;
+  z-index: 3;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--st-accent);
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+.ai3d-hotspot:hover, .ai3d-hotspot[aria-pressed="true"] {
+  background: var(--st-accent);
+  color: #000;
+}
+.ai3d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ai3d-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--st-border);
+  border-radius: 10px;
+  background: var(--st-interactive);
+  color: var(--st-text);
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 750;
+}
+.ai3d-controls button:hover { border-color: var(--st-accent); }
+.ai3d-controls button:focus-visible, .ai3d-subjects button:focus-visible,
+.ai3d-topics button:focus-visible, .ai3d-hotspot:focus-visible {
+  outline: 2px solid var(--st-accent);
+  outline-offset: 3px;
+}
+.ai3d-control-help {
+  margin: 9px 0 0;
+  color: var(--st-text-muted);
+  font-size: 10px;
+}
+.ai3d-explanation-panel h2 {
+  margin: 10px 0 8px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.ai3d-explanation-panel > p:not(.ai3d-label) {
+  margin: 0;
+  color: var(--st-text-secondary);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.ai3d-hotspot-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 18px;
+}
+.ai3d-hotspot-list button {
+  min-height: 40px;
+  border: 1px solid var(--st-border);
+  border-radius: 9px;
+  background: var(--st-interactive);
+  color: var(--st-text);
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+}
+.ai3d-hotspot-list button[aria-pressed="true"] {
+  border-color: var(--st-accent);
+  color: var(--st-accent);
+}
+.ai3d-lessons {
+  margin-top: 14px;
+  padding: clamp(20px, 3vw, 32px);
+}
+.ai3d-lessons h2 {
+  margin: 8px 0 18px;
+  font-size: 26px;
+}
+.ai3d-lesson-sections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ai3d-lesson-section {
+  padding: 16px;
+  border: 1px solid var(--st-border);
+  border-radius: 13px;
+  background: var(--st-interactive);
+}
+.ai3d-lesson-section h3 {
+  margin: 0 0 7px;
+  font-size: 14px;
+}
+.ai3d-lesson-section p {
+  margin: 0;
+  color: var(--st-text-secondary);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.ai3d-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+}
+.ai3d-fallback-object {
+  width: 180px;
+  height: 180px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--st-accent);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #C0C0C0 25%, #2A2C31 62%, #000);
+  color: #000;
+  font-size: 18px;
+  font-weight: 900;
+}
+.ai3d-fallback p {
+  max-width: 430px;
+  margin: 18px auto 0;
+  color: #C0C0C0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+html[data-theme="dark"] .ai3d-card {
+  background: #000;
+  border-color: rgba(255,255,255,.08);
+}
+html[data-theme="light"] .ai3d-card {
+  background: #fff;
+}
+html[data-theme="light"] .ai3d-feature {
+  background: #000;
+  border-color: #000;
+}
+@media (max-width: 1023px) {
+  .ai3d-workspace { grid-template-columns: 190px minmax(0, 1fr); }
+  .ai3d-explanation-panel { grid-column: 1 / -1; }
+  .ai3d-stage { min-height: 430px; }
+}
+@media (max-width: 700px) {
+  .ai3d-main { width: calc(100% - 20px); max-width: none; padding-top: 14px; }
+  .ai3d-feature { padding: 28px 20px; border-radius: 18px; }
+  .ai3d-workspace { grid-template-columns: 1fr; }
+  .ai3d-topic-panel { display: grid; grid-template-columns: 1fr; }
+  .ai3d-subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai3d-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai3d-stage { min-height: 360px; }
+  .ai3d-lesson-sections { grid-template-columns: 1fr; }
+  .ai3d-explanation-panel { grid-column: auto; }
+  .ai3d-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ai3d-controls button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai3d-hotspot, .ai3d-controls button { transition: none; }
+}

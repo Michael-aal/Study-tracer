@@ -49,11 +49,11 @@ function clampLauncher(x,y){
 function setLauncherPosition(x,y,persist=false){
  const p=clampLauncher(x,y);
  launcher.style.left=p.x+"px";launcher.style.top=p.y+"px";launcher.style.right="auto";launcher.style.bottom="auto";
- if(persist){try{localStorage.setItem(positionKey,JSON.stringify(p));}catch(_){}}
+ if(persist){try{localStorage.setItem(positionKey,JSON.stringify({...p,vw:window.innerWidth,vh:window.innerHeight}));}catch(_){}}
 }
 function launcherPosition(){const r=launcher.getBoundingClientRect();return {x:r.left,y:r.top};}
 function restoreLauncherPosition(){
- try{const p=JSON.parse(localStorage.getItem(positionKey)||"null");if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))setLauncherPosition(p.x,p.y);}catch(_){}
+ try{const p=JSON.parse(localStorage.getItem(positionKey)||"null");if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&Number.isFinite(p.vw)&&p.vw>0&&Number.isFinite(p.vh)&&p.vh>0)setLauncherPosition(p.x*window.innerWidth/p.vw,p.y*window.innerHeight/p.vh);else setLauncherPosition(window.innerWidth-launcher.offsetWidth-12,window.innerHeight-launcher.offsetHeight-24);}catch(_){setLauncherPosition(window.innerWidth-launcher.offsetWidth-12,window.innerHeight-launcher.offsetHeight-24);}
  if(document.body.classList.contains("ai-tutor-page")){
   const launcherRect=launcher.getBoundingClientRect();
   setLauncherPosition(window.innerWidth-launcherRect.width-12,76);
@@ -86,11 +86,11 @@ launcher.addEventListener("keydown",event=>{
  const step=event.shiftKey?32:12,p=launcherPosition();let x=p.x,y=p.y;
  if(event.key==="ArrowLeft")x-=step;else if(event.key==="ArrowRight")x+=step;
  else if(event.key==="ArrowUp")y-=step;else if(event.key==="ArrowDown")y+=step;
- else if(event.key==="Home"){x=window.innerWidth-launcher.offsetWidth-18;y=window.innerHeight-launcher.offsetHeight-(window.innerWidth<=760?104:24);}
+ else if(event.key==="Home"){x=window.innerWidth-launcher.offsetWidth-18;y=window.innerHeight-launcher.offsetHeight-24;}
  else return;
  event.preventDefault();setLauncherPosition(x,y,true);
 });
-window.addEventListener("resize",()=>{const p=launcherPosition();setLauncherPosition(p.x,p.y,true);});
+window.addEventListener("resize",()=>{let p=launcherPosition();try{const saved=JSON.parse(localStorage.getItem(positionKey)||"null");if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)&&Number.isFinite(saved.vw)&&saved.vw>0&&Number.isFinite(saved.vh)&&saved.vh>0)p={x:saved.x*window.innerWidth/saved.vw,y:saved.y*window.innerHeight/saved.vh};else p={x:window.innerWidth-launcher.offsetWidth-12,y:window.innerHeight-launcher.offsetHeight-24};}catch(_){p={x:window.innerWidth-launcher.offsetWidth-12,y:window.innerHeight-launcher.offsetHeight-24};}setLauncherPosition(p.x,p.y);});
 requestAnimationFrame(restoreLauncherPosition);
 launcher.addEventListener("click",()=>{if(!suppressLauncherClick)open();});
 close.addEventListener("click",shut);backdrop.addEventListener("click",shut);fresh.addEventListener("click",reset);save.addEventListener("click",saveNote);

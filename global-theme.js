@@ -29,6 +29,9 @@
       control.title = `Color theme: ${label}`;
       control.setAttribute("aria-live", "polite");
     });
+    document.querySelectorAll(".at-theme-segmented [data-theme-value]").forEach(segment => {
+      segment.setAttribute("aria-pressed", String(segment.dataset.themeValue === resolved));
+    });
   }
 
   function bindControl(control) {
@@ -40,14 +43,29 @@
     });
   }
 
+  function bindThemeSegment(segment) {
+    if (!segment || segment.dataset.themeSegmentBound === "true") return;
+    segment.dataset.themeSegmentBound = "true";
+    segment.addEventListener("click", () => {
+      const selected = segment.dataset.themeValue;
+      if (selected === "light" || selected === "dark") apply(selected);
+    });
+  }
+
   function addThemeControl() {
+    const segmentedControls = document.querySelectorAll(".at-theme-segmented");
+    if (segmentedControls.length) {
+      segmentedControls.forEach(control => control.querySelectorAll('[data-theme-value="light"], [data-theme-value="dark"]').forEach(bindThemeSegment));
+      apply(preference());
+      return;
+    }
     const existing = document.querySelector(".st-theme-control");
     if (existing) {
       bindControl(existing);
       apply(preference());
       return;
     }
-    const actions = document.querySelector(".st-nav-actions");
+    const actions = document.querySelector("body.st-landing .st-nav-action-links") || document.querySelector(".st-nav-actions");
     const button = document.createElement("button");
     button.type = "button";
     button.className = `st-theme-control${actions ? "" : " st-theme-control--floating"}`;

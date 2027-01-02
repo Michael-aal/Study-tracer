@@ -170,7 +170,7 @@
     setNotice("");
   }
 
-  function renderTutorConversation(host, videoQuery, subject) {
+  function renderTutorConversation(host) {
     host.replaceChildren();
     state.conversation.forEach((message, index) => {
       const card = el("article", "tutor-message tutor-message-" + message.role);
@@ -178,15 +178,6 @@
       const body = el("div", "tutor-message-body");
       renderSafeMarkdown(body, message.content);
       card.append(body);
-      if (message.role === "tutor" && index === state.conversation.length - 1) {
-        const query = [subject, videoQuery].filter(Boolean).join(" ").slice(0, 180);
-        if (query) {
-          const link = el("a", "tutor-video-link");
-          link.append(iconSlot("play"), document.createTextNode(" Watch a related educational video"));
-          link.href = "educational-videos.html?search=" + encodeURIComponent(query) + (subject ? "&subject=" + encodeURIComponent(subject) : "");
-          card.append(link);
-        }
-      }
       host.append(card);
     });
   }
@@ -447,7 +438,7 @@
     setNotice("Preparing your study response. This may take a few seconds.");
     if (pendingTutorMessage) {
       state.conversation.push(pendingTutorMessage);
-      renderTutorConversation($("result-content"), topic || content, ($("subject")?.value || "").trim());
+      renderTutorConversation($("result-content"));
       $("result-title").textContent = "Your tutoring conversation";
       $("result-panel").hidden = false;
       $("result-content").lastElementChild?.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
@@ -490,7 +481,7 @@
             method: "PUT",
             body: JSON.stringify({ data: { subject: ($("subject")?.value || "").trim(), topic: String(topic || content).slice(0, 160), messages: state.conversation.slice(-10).map(message => ({ ...message, content: String(message.content || "").slice(0, 1800) })), updatedAt: new Date().toISOString() } })
           }).then(() => api("/api/learning/progress/award", { method: "POST", body: JSON.stringify({ action: "tutor-session-completed", reference: state.conversationId }) })).catch(error => { console.warn("Could not save tutor conversation or award learning XP", error); setNotice("Your tutor reply is ready, but account sync or XP could not be confirmed.", true); });
-          renderTutorConversation($("result-content"), topic || content, ($("subject")?.value || "").trim());
+          renderTutorConversation($("result-content"));
           $("result-title").textContent = "Your tutoring conversation";
           $("content").value = "";
           $("char-count").textContent = "0 / 12,000 characters";
@@ -504,7 +495,7 @@
     } catch (error) {
       if (pendingTutorMessage && state.conversation[state.conversation.length - 1] === pendingTutorMessage) {
         state.conversation.pop();
-        renderTutorConversation($("result-content"), topic || content, ($("subject")?.value || "").trim());
+        renderTutorConversation($("result-content"));
         $("result-panel").hidden = state.conversation.length === 0;
       }
       setNotice(error.message || "The request could not be completed.", true);
@@ -545,7 +536,7 @@
       state.conversationId = latest.recordId;
       state.conversation = latest.data.messages;
       state.answer = [...state.conversation].reverse().find(message => message.role === "tutor")?.content || "";
-      renderTutorConversation($("result-content"), latest.data.topic || "", latest.data.subject || "");
+      renderTutorConversation($("result-content"));
       $("result-title").textContent = "Your saved tutoring conversation";
       $("result-panel").hidden = false;
     }).catch(error => console.warn("Could not restore tutor history", error));

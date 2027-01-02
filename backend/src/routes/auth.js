@@ -6,8 +6,9 @@ const { Prisma } = require("@prisma/client");
 const { prisma } = require("../prisma");
 const { retryTransientDatabaseRead } = require("../database-retry");
 const { requireAuth } = require("../middleware/auth");
-const { cleanString, TERMS } = require("../validation");
+const { cleanString, departmentForUser, TERMS } = require("../validation");
 const { writeAuditLog } = require("../audit");
+const { ownProfile } = require("../profile-visibility");
 const router = express.Router();
 
 // Count failed logins rather than successful ones so legitimate users are not
@@ -34,7 +35,8 @@ const publicUser = user => ({
   isAdmin: ["ADMIN", "DEVELOPER", "DEV"].includes(String(user.role || "").toUpperCase()),
   educationTrack: user.educationTrack || "SECONDARY",
   institutionName: user.institutionName || null,
-  programme: user.programme || null,
+  department: departmentForUser(user),
+  programme: user.programme || (String(user.educationTrack || "").toUpperCase() === "HIGHER" ? departmentForUser(user) : null),
   studyLevel: user.studyLevel || null,
   currentAcademicYear: user.currentAcademicYear,
   currentTerm: user.currentTerm,
@@ -57,16 +59,17 @@ router.post("/register", registrationLimiter, async (req, res, next) => {
     const password = req.body?.password;
     const educationTrack = req.body?.educationTrack;
     const institutionName = cleanString(req.body?.institutionName, 160);
-    const programme = cleanString(req.body?.programme, 160);
+    const department = cleanString(req.body?.department, 160);
     const studyLevel = cleanString(req.body?.studyLevel, 40);
     if (process.env.ADMIN_EMAIL && email === process.env.ADMIN_EMAIL.trim().toLowerCase()) return res.status(403).json({ error: "This email is reserved for the configured administrator. Sign in to its existing account." });
     if (name.length < 2) return res.status(400).json({ error: "Name must be at least 2 characters." });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: "Enter a valid email address." });
     if (typeof password !== "string" || password.length < 10 || Buffer.byteLength(password, "utf8") > 72) return res.status(400).json({ error: "Password must be at least 10 characters and no more than 72 UTF-8 bytes." });
     if (!["SECONDARY", "HIGHER"].includes(educationTrack)) return res.status(400).json({ error: "Choose secondary school or higher institution." });
-    if (educationTrack === "HIGHER" && (!institutionName || !programme || !studyLevel)) return res.status(400).json({ error: "Enter your institution, programme, and study level." });
+    if (!department) return res.status(400).json({ error: "Choose your department or academic track." });
+    if (educationTrack === "HIGHER" && (!institutionName || !studyLevel)) return res.status(400).json({ error: "Enter your institution, department or course, and study level." });
     const passwordHash = await bcrypt.hash(password, 12);
-    const user = await prisma.user.create({ data: { name, email, passwordHash, role: "USER", educationTrack, institutionName: educationTrack === "HIGHER" ? institutionName : null, programme: educationTrack === "HIGHER" ? programme : null, studyLevel: educationTrack === "HIGHER" ? studyLevel : null } });
+    const user = await prisma.user.create({ data: { name, email, passwordHash, role: "USER", educationTrack, institutionName: educationTrack === "HIGHER" ? institutionName : null, department, studyLevel: educationTrack === "HIGHER" ? studyLevel : null } });
     // Record referral attribution at registration. A referral stays PENDING;
     // rewards are not issued until a separate eligibility review approves it.
     const referralCode = cleanString(req.body?.referralCode, 24).toUpperCase();
@@ -222,9 +225,16 @@ router.post("/logout", requireAuth, async (req, res, next) => {
 });
 router.get("/me", requireAuth, async (req, res, next) => {
   try {
-    const user = await retryTransientDatabaseRead(() => prisma.user.findUnique({ where: { id: req.userId } }));
+    const [user, profile] = await Promise.all([
+      retryTransientDatabaseRead(() => prisma.user.findUnique({ where: { id: req.userId } })),
+      retryTransientDatabaseRead(() => prisma.communityProfile.findUnique({
+        where: { userId: req.userId },
+        select: { username: true, avatarUrl: true }
+      }))
+    ]);
     if (!user) return res.status(401).json({ error: "Account not found. Please log in again." });
-    res.json({ user: publicUser(user) });
+    res.set("Cache-Control", "private, no-store");
+    res.json({ user: { ...publicUser(user), socialProfile: ownProfile(profile) } });
   } catch (error) { next(error); }
 });
 router.patch("/me", requireAuth, async (req, res, next) => {
@@ -248,7 +258,7 @@ router.patch("/me", requireAuth, async (req, res, next) => {
       if (!["Semester 1", "Semester 2"].includes(req.body.currentSemester)) return res.status(400).json({ error: "Choose Semester 1 or Semester 2." });
       data.currentSemester = req.body.currentSemester;
     }
-    for (const field of ["institutionName", "programme", "studyLevel"]) {
+    for (const field of ["institutionName", "department", "programme", "studyLevel"]) {
       if (req.body?.[field] !== undefined) {
         const value = cleanString(req.body[field], field === "studyLevel" ? 40 : 160);
         if (!value) return res.status(400).json({ error: field + " cannot be blank." });

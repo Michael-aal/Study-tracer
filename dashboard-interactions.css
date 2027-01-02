@@ -1,0 +1,19 @@
+.dashboard-hold-button,.dashboard-drag-button{position:relative;overflow:hidden;touch-action:pan-y}
+.dashboard-hold-label,.dashboard-drag-label{position:relative;z-index:2}
+.dashboard-hold-progress{position:absolute;inset:auto 0 0 0;height:100%;width:var(--hold-progress,0%);background:rgba(var(--st-accent-rgb),.22);pointer-events:none;transition:none}
+.dashboard-hold-button[data-interaction-state="loading"] .dashboard-hold-progress{width:100%;animation:dashboard-loading-pulse .7s ease-in-out infinite alternate}
+.dashboard-interaction-status{position:absolute;z-index:3;inset:auto 8px 3px;display:block;color:var(--st-text-muted);font-size:9px;line-height:1;text-align:center;pointer-events:none}
+.dashboard-hold-button.is-success,.dashboard-drag-button.is-success{box-shadow:0 0 0 2px rgba(var(--st-green-rgb),.35)}
+.dashboard-hold-button.is-success .dashboard-hold-label::after,.dashboard-drag-button.is-success .dashboard-drag-label::after{position:absolute;top:50%;content:"✓";color:var(--st-green);font-weight:900;transform:translateY(-50%)}
+.dashboard-hold-button.is-success .dashboard-hold-label::after{right:8px}
+.dashboard-drag-button.is-success .dashboard-drag-label::after{right:70px}
+.dashboard-drag-label{padding-right:68px}
+.dashboard-drag-track{position:absolute;z-index:2;inset:5px 5px 5px auto;width:58px;border:1px solid var(--line);border-radius:999px;background:var(--st-interactive)}
+.dashboard-drag-fill{position:absolute;inset:0 auto 0 0;width:var(--drag-progress,0%);border-radius:inherit;background:rgba(var(--st-accent-rgb),.25)}
+.dashboard-drag-handle{position:absolute;top:50%;left:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--st-accent);color:var(--st-text-on-brand);font-size:20px;font-weight:900;transform:translateY(-50%);touch-action:pan-y;cursor:grab;transition:left .18s cubic-bezier(.34,1.56,.64,1)}
+.dashboard-drag-button[data-dragging="true"] .dashboard-drag-handle{transition:none}
+.dashboard-drag-button[data-interaction-state="confirm"] .dashboard-drag-track{border-color:var(--st-accent)}
+.dashboard-drag-button[data-interaction-state="loading"] .dashboard-drag-handle{animation:dashboard-loading-pulse .7s ease-in-out infinite alternate}
+.dashboard-drag-button[data-interaction-state="error"]{border-color:#F28C28!important}
+@keyframes dashboard-loading-pulse{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dashboard-hold-progress,.dashboard-drag-handle,.dashboard-drag-button.is-success{animation:none!important;transition:none!important}}

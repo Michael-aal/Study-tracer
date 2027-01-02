@@ -43,15 +43,23 @@
       closeMenus();
     }
   });
-  const sourceAvatar = document.getElementById("profile-shortcut-avatar");
   const targetAvatar = document.getElementById("menu-profile-avatar");
   const targetName = document.getElementById("menu-profile-name");
-  try {
-    const user = JSON.parse(localStorage.getItem("academic-tracker-user") || "null");
-    if (user) {
-      const name = String(user.name || "Student");
-      if (targetName) targetName.textContent = name;
-      if (targetAvatar && sourceAvatar) targetAvatar.textContent = sourceAvatar.textContent;
-    }
-  } catch {}
+  function renderAccount(user) {
+    if (!user) return;
+    const name = String(user.name || "Student");
+    const initials = name.trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toUpperCase() || "A";
+    if (targetName) targetName.textContent = name;
+    if (!targetAvatar) return;
+    const avatarUrl = user.socialProfile?.avatarUrl;
+    if (typeof avatarUrl === "string" && /^https:\/\//i.test(avatarUrl)) {
+      const image = document.createElement("img");
+      image.src = avatarUrl;
+      image.alt = "";
+      image.addEventListener("error", () => { targetAvatar.textContent = initials; }, { once: true });
+      targetAvatar.replaceChildren(image);
+    } else targetAvatar.textContent = initials;
+  }
+  try { renderAccount(JSON.parse(localStorage.getItem("academic-tracker-user") || "null")); } catch {}
+  window.addEventListener("academic-tracker-user-updated", event => renderAccount(event.detail));
 })();

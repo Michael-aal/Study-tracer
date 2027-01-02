@@ -1,0 +1,37 @@
+/* Authentication-only yellow/background cleanup. */
+body[data-mode] {
+  background-image:none!important;
+}
+body[data-mode] :is(.auth-main,.auth-side,.auth-card,.admin-auth-main,.admin-auth-aside) {
+  background-image:none!important;
+}
+body[data-mode] .auth-main,
+body[data-mode] .admin-auth-main {
+  background:var(--st-page)!important;
+  background-color:var(--st-page)!important;
+}
+body[data-mode] .auth-side,
+body[data-mode] .admin-auth-aside {
+  background:var(--st-bg)!important;
+  background-color:var(--st-bg)!important;
+}
+body[data-mode] .auth-card,
+body[data-mode] .admin-auth-card {
+  background:var(--st-card)!important;
+  background-color:var(--st-card)!important;
+}
+body[data-mode] :is(.auth-side,.admin-auth-aside)::before,
+body[data-mode] :is(.auth-side,.admin-auth-aside)::after,
+body[data-mode] .auth-main::before,
+body[data-mode] .auth-main::after {
+  content:none!important;
+  background:none!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+body[data-mode] :is(.button.primary,.submit-button,button[type="submit"]) {
+  background:var(--st-primary)!important;
+  background-image:none!important;
+  color:var(--st-primary-ink)!important;
+  box-shadow:none!important;
+}

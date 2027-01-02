@@ -1,0 +1,135 @@
+/* AI Learning first featured card and dark card contract. */
+html[data-theme="light"] body.ai-hub-page .ai-hub-hero,
+html[data-theme="light"] body.ai-tool-page .ai-tool-page-hero,
+html[data-theme="light"] body.ai-tutor-page .tutor-welcome,
+html[data-theme="light"] body.english-studio-page .english-hero,
+html[data-theme="light"] body.level-up-page .level-hero,
+html[data-theme="light"] body.notes-summary-page .study-tool-intro,
+html[data-theme="light"] body.study-planner-page .study-tool-intro,
+html[data-theme="light"] body[data-tool-video="memory-mastery"] .mm-hero,
+html[data-theme="light"] body[data-tool-video="educational-videos"] .ev-hero,
+html[data-theme="light"] body[data-tool-video="educational-videos"] .ev-watch-player,
+html[data-theme="light"] body[data-tool-video="quiz"] .quiz-overview-row {
+  background:#000000!important;
+  background-color:#000000!important;
+  background-image:none!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  color:#FFFFFF!important;
+}
+html[data-theme="light"] body:is(.ai-hub-page,.ai-tool-page,.english-studio-page,.level-up-page,.notes-summary-page,.study-planner-page) :is(.ai-hub-hero,.ai-tool-page-hero,.tutor-welcome,.english-hero,.level-hero,.study-tool-intro) :is(h1,h2,h3,p,strong,small,span) {
+  color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;
+}
+html[data-theme="dark"] body:is(.ai-hub-page,.ai-tool-page,.english-studio-page,.level-up-page,.notes-summary-page,.study-planner-page) :is(
+  .card,.panel,.ai-tool-card,.ai-hub-extras>div,.tutor-side-card,.tutor-composer-panel,
+  .tutor-chat-panel,.tutor-welcome,.tutor-heading,.tutor-prompt-grid button,
+  .quick-help-list button,.quiz-question-card,.quiz-overview-row,.quiz-finish-panel,
+  .quiz-loading-card,.quiz-result-stat,.quiz-review-card,.english-activity-card,
+  .level-progress-card,.level-badge,.mm-panel,.mm-stat,.mm-flashcard,
+  .ev-search-panel,.ev-player-panel,.ev-list-panel,.ev-library-panel,.ev-video-card,
+  .study-tool-intro,.planner-card,.planner-create-option,.planner-session,
+  .notes-library,.notes-editor-panel,.card,.panel,.tool-card,.resource-card,.feature-card,
+  .step-card,.faq-item,.testimonial-card,.stat-card,.cta-panel,.chart-card,
+  .preview-window,.question-card,.quiz-card,.note-card,.planner-card,.summary-card,
+  .flashcard,.chat-card,.english-dictionary-panel,.english-lesson-panel,
+  .english-practice-panel,.english-ai-panel,.story-card,.story-reader,
+  .story-generator,.story-vocab
+) {
+  background:#000000!important;
+  background-color:#000000!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.08)!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] body[data-tool-video="memory-mastery"] :is(
+  .card,.panel,.tool-card,.resource-card,.feature-card,.stat-card,.chart-card,
+  .preview-window,.question-card,.quiz-card,.note-card,.planner-card,.summary-card,
+  .flashcard,.chat-card,.mm-panel,.mm-stat,.mm-flashcard
+) {
+  background:#000000!important;
+  background-color:#000000!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.08)!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] body[data-tool-video="educational-videos"] :is(
+  .card,.panel,.tool-card,.resource-card,.feature-card,.stat-card,.chart-card,
+  .preview-window,.question-card,.quiz-card,.note-card,.planner-card,.summary-card,
+  .flashcard,.chat-card,.ev-search-panel,.ev-player-panel,.ev-list-panel,
+  .ev-library-panel,.ev-video-card,.ev-saved-card,.ev-watch-details
+) {
+  background:#000000!important;
+  background-color:#000000!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.08)!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] body[data-tool-video="quiz"] :is(
+  .card,.panel,.tool-card,.resource-card,.feature-card,.stat-card,.chart-card,
+  .preview-window,.question-card,.quiz-card,.note-card,.planner-card,.summary-card,
+  .flashcard,.chat-card,.quiz-question-card,.quiz-overview-row,.quiz-finish-panel,
+  .quiz-loading-card,.quiz-result-stat,.quiz-review-card
+) {
+  background:#000000!important;
+  background-color:#000000!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.08)!important;
+  box-shadow:none!important;
+}
+
+/* AI Tutor: silver/light-grey surfaces replace yellow background fills. */
+html[data-theme="light"] body.ai-tutor-page :is(
+  .tutor-prompt-grid button,.quick-help-list button,.tutor-side-card,.tutor-composer-panel,
+  .tutor-chat-messages .tutor-message,.tutor-chat-top button,.side-outline-button,
+  .tutor-status,.tutor-context input,.tutor-composer textarea,
+  .tutor-prompt-grid button>span:first-child,.side-icon,.quick-help-list button
+) {
+  background:#E5E7EB!important;
+  background-image:none!important;
+  border-color:#D1D5DB!important;
+}
+html[data-theme="light"] body.ai-tutor-page :is(.tutor-avatar,.welcome-orb) {
+  background:#E5E7EB!important;
+  background-image:none!important;
+  color:#4B5563!important;
+  border:1px solid #D1D5DB!important;
+  box-shadow:none!important;
+}
+html[data-theme] body.ai-tutor-page :is(.active,[aria-pressed="true"],.tutor-prompt-grid button.active,.quick-help-list button.active) {
+  background:rgba(var(--st-accent-rgb),.24)!important;
+  background-color:rgba(var(--st-accent-rgb),.24)!important;
+  background-image:none!important;
+  border-color:var(--st-accent)!important;
+  color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;
+}
+html[data-theme="light"] body.ai-tutor-page :is(.active,[aria-pressed="true"],.tutor-prompt-grid button.active,.quick-help-list button.active) {
+  color:#101010!important;
+  -webkit-text-fill-color:#101010!important;
+}
+html[data-theme] body.ai-tutor-page :is(.active,[aria-pressed="true"],.tutor-prompt-grid button.active,.quick-help-list button.active) :is(span,strong,small,svg,i) {
+  color:inherit!important;
+  -webkit-text-fill-color:inherit!important;
+  stroke:currentColor;
+}
+html[data-theme="light"] body.ai-tutor-page .tutor-chat-messages .tutor-message-student {
+  background:#D1D5DB!important;
+  background-image:none!important;
+}
+html[data-theme="dark"] body.ai-tutor-page :is(
+  .tutor-prompt-grid button,.quick-help-list button,.tutor-side-card,.tutor-composer-panel,
+  .tutor-chat-messages .tutor-message,.tutor-chat-top button,.side-outline-button,
+  .tutor-status,.tutor-context input,.tutor-composer textarea,
+  .tutor-prompt-grid button>span:first-child,.side-icon,.quick-help-list button
+) {
+  background:#2A2C31!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.08)!important;
+}
+html[data-theme="dark"] body.ai-tutor-page :is(.tutor-avatar,.welcome-orb) {
+  background:#2A2C31!important;
+  background-image:none!important;
+  color:#FFFFFF!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  box-shadow:none!important;
+}

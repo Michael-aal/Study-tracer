@@ -386,6 +386,8 @@ button, input, select, textarea {
   min-width: 0;
 }
 
+.ad-topbar-heading { min-width:0; }
+
 .ad-mobile-menu-btn {
   display: none;
   place-items: center;
@@ -408,6 +410,14 @@ button, input, select, textarea {
   text-overflow: ellipsis;
 }
 
+.ad-topbar-date {
+  display:block;
+  margin-top:2px;
+  color:var(--st-text-muted);
+  font-size:11px;
+  line-height:1.35;
+}
+
 .ad-topbar-sub {
   margin: 1px 0 0;
   font-size: 12px;
@@ -418,6 +428,83 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width:0;
+}
+
+.ad-topbar-profile {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  max-width:240px;
+  padding:5px 10px 5px 6px;
+  border:1px solid var(--st-border);
+  border-radius:14px;
+  background:var(--st-raised);
+}
+
+.ad-topbar-avatar {
+  display:grid;
+  place-items:center;
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  overflow:hidden;
+  border:1px solid var(--st-border);
+  border-radius:50%;
+  color:var(--st-text);
+  background:var(--st-interactive);
+  font-size:12px;
+  font-weight:800;
+}
+
+.ad-topbar-avatar img { width:100%; height:100%; object-fit:cover; }
+
+.ad-topbar-profile-name {
+  min-width:0;
+  overflow:hidden;
+  color:var(--st-text);
+  font-size:12px;
+  font-weight:700;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.ad-account-rolebar {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px clamp(16px, 3vw, 32px);
+  color:var(--st-text-secondary);
+  font-size:10px;
+}
+
+.ad-account-rolebar strong {
+  padding:4px 10px;
+  border:1px solid rgba(var(--st-accent-rgb),.24);
+  border-radius:999px;
+  color:var(--st-text);
+  background:rgba(var(--st-accent-rgb),.08);
+  font-size:10px;
+}
+
+.ad-theme-segmented {
+  gap:2px;
+  padding:3px;
+}
+
+.ad-theme-segment {
+  flex-basis:32px;
+  width:32px;
+  height:32px;
+}
+
+.ad-theme-segment svg { width:17px; height:17px; }
+
+.ad-theme-segment[data-theme-value="light"][aria-pressed="true"] { color:#101010; background:#fff; border-color:#DCD9D0; }
+.ad-theme-segment[data-theme-value="dark"][aria-pressed="true"] { color:#fff; background:#101010; border-color:#494949; }
+
+.ad-theme-segment:focus-visible { outline:2px solid var(--st-accent); outline-offset:2px; }
 }
 
 .ad-env-pill {
@@ -1163,7 +1250,7 @@ button, input, select, textarea {
 }
 
 /* Responsive layout
-   Desktop >=1200px: fixed sidebar, expanded by default; toggle to icon rail.
+   Desktop >=1200px: fixed, expanded sidebar.
    Tablet 768-1199px and mobile <768px: off-canvas drawer. */
 @media (min-width: 1200px) {
   .ad-main {
@@ -1179,12 +1266,8 @@ button, input, select, textarea {
   .ad-shell.is-collapsed .ad-main {
     margin-left: var(--ad-sidebar-collapsed-w);
   }
-  .ad-mobile-menu-btn {
-    display: grid;
-  }
-  .ad-mobile-menu-btn[aria-expanded="false"] {
-    /* Expanded desktop navigation: button offers collapse. */
-  }
+  .ad-mobile-menu-btn,
+  .ad-collapse-btn { display:none !important; }
   .ad-scrim {
     display: none !important;
   }
@@ -1219,7 +1302,7 @@ button, input, select, textarea {
     overscroll-behavior: contain;
   }
   .ad-collapse-btn {
-    display: none;
+    display: none !important;
   }
   .ad-mobile-menu-btn {
     display: grid;
@@ -1285,6 +1368,7 @@ button, input, select, textarea {
   .ad-topbar-right {
     gap: 6px;
   }
+  .ad-account-rolebar { padding-inline:12px; }
   .ad-content {
     padding-inline: 12px;
   }
@@ -1294,6 +1378,22 @@ button, input, select, textarea {
 }
 
 @media (max-width: 520px) {
+  .ad-topbar {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    align-items:start;
+    gap:6px;
+    padding-block:8px;
+  }
+  .ad-topbar-left { gap:8px; }
+  .ad-topbar-title { font-size:15px; }
+  .ad-topbar-right { grid-row:2; justify-content:space-between; gap:4px; width:100%; }
+  .ad-topbar-profile { gap:5px; max-width:120px; padding:4px 6px 4px 4px; }
+  .ad-topbar-avatar { flex-basis:34px; width:34px; height:34px; }
+  .ad-topbar-profile-name { max-width:70px; font-size:11px; }
+  .ad-theme-segmented { gap:1px; padding:2px; }
+  .ad-theme-segment { flex-basis:28px; width:28px; height:28px; }
+  #ad-refresh-btn { width:36px; min-width:36px; padding-inline:8px; font-size:0; }
   .ad-kpi-grid {
     grid-template-columns: 1fr;
   }
@@ -1303,6 +1403,25 @@ button, input, select, textarea {
   .ad-feed-time {
     grid-column: 2;
   }
+}
+
+html[data-theme="dark"] body.admin-console .ad-topbar-profile,
+html[data-theme="dark"] body.admin-console .ad-theme-segmented,
+html[data-theme="dark"] body.admin-console .ad-topbar-right .ad-btn,
+html[data-theme="dark"] body.admin-console .ad-mobile-menu-btn {
+  background:var(--st-interactive,#2A2C31);
+  border-color:var(--st-border-color,rgba(255,255,255,.08));
+}
+html[data-theme="dark"] body.admin-console .ad-theme-segment[data-theme-value="dark"][aria-pressed="true"] {
+  background:var(--st-interactive,#2A2C31);
+  border-color:var(--st-border-color,rgba(255,255,255,.08));
+}
+html[data-theme="dark"] body.admin-console .ad-topbar-right .ad-btn:hover,
+html[data-theme="dark"] body.admin-console .ad-mobile-menu-btn:hover,
+html[data-theme="dark"] body.admin-console .ad-theme-segment:hover,
+html[data-theme="dark"] body.admin-console .ad-topbar-profile:hover {
+  background:var(--st-interactive-hover,#34363C);
+  border-color:var(--st-border-color,rgba(255,255,255,.08));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -8,6 +8,8 @@
   const errorBox = $("profile-error");
   const successBox = $("profile-success");
   let currentUser = null;
+  let pendingAvatarFile = null;
+  let avatarPreviewUrl = "";
 
   function handleFor(email) {
     const prefix = String(email || "").split("@")[0].toLowerCase();
@@ -25,20 +27,45 @@
     if (success) box.classList.add("success");
     else box.classList.remove("success");
   }
+  function renderAvatar(src, name) {
+    const avatar = $("profile-avatar");
+    avatar.replaceChildren();
+    if (typeof src === "string" && (/^https:\/\//i.test(src) || /^blob:/i.test(src))) {
+      const image = document.createElement("img");
+      image.src = src;
+      image.alt = "Profile picture for " + (name || "student");
+      image.addEventListener("error", () => { avatar.textContent = initials(name); }, { once: true });
+      avatar.append(image);
+    } else avatar.textContent = initials(name);
+  }
+  function renderAcademicDetails(user) {
+    const host = $("profile-academic-rows");
+    const section = host.closest(".profile-academic-details");
+    const track = user.educationTrack === "HIGHER" ? "Higher institution" : user.educationTrack === "SECONDARY" ? "Secondary school" : user.educationTrack;
+    const details = [
+      ["Learning track", track],
+      ["School or institution", user.institutionName],
+      ["Department / course", user.department || user.programme],
+      ["Study level", user.studyLevel]
+    ].filter(([, value]) => typeof value === "string" && value.trim());
+    host.replaceChildren();
+    details.forEach(([label, value]) => {
+      const row = document.createElement("div");
+      row.className = "profile-info-row";
+      const name = document.createElement("span");
+      name.textContent = label;
+      const detail = document.createElement("strong");
+      detail.textContent = value;
+      row.append(name, detail);
+      host.append(row);
+    });
+    section.hidden = details.length === 0;
+  }
   function paint(user) {
     currentUser = user;
     const name = user.name || "Student";
-    const handle = handleFor(user.email);
-    const avatar = $("profile-avatar");
-    avatar.replaceChildren();
-    if (user.socialProfile?.avatarUrl) {
-      const image = document.createElement("img");
-      image.src = user.socialProfile.avatarUrl;
-      image.alt = "Profile picture";
-      avatar.append(image);
-    } else {
-      avatar.textContent = initials(name);
-    }
+    const handle = user.socialProfile?.username ? "@" + user.socialProfile.username : handleFor(user.email);
+    renderAvatar(user.socialProfile?.avatarUrl, name);
     $("profile-heading").textContent = name;
     $("profile-best-subject").textContent = user.socialProfile?.bestSubject || "No best subject set yet";
     $("profile-bio").textContent = user.socialProfile?.bio || "Your study profile";
@@ -46,29 +73,18 @@
     $("profile-email").textContent = user.email || "";
     $("profile-name").value = name;
     $("profile-email-input").value = user.email || "";
-    $("profile-role").textContent = user.isAdmin ? "Administrator" : "Student";
+    $("profile-role").textContent = user.isAdmin ? "Administrator" : (user.department || user.programme || "General");
     $("profile-created").textContent = user.createdAt ? new Date(user.createdAt).toLocaleDateString(undefined, {year:"numeric",month:"short",day:"numeric"}) : "—";
     $("profile-handle-small").textContent = handle;
+    renderAcademicDetails(user);
     localStorage.setItem("academic-tracker-user", JSON.stringify(user));
+    window.dispatchEvent(new CustomEvent("academic-tracker-user-updated", { detail: user }));
   }
   async function loadSocialProfile() {
     const response = await fetch(API_BASE + "/api/community/profile/me", { headers: { Authorization: "Bearer " + token }, cache: "no-store" });
-    if (!response.ok) return;
     const data = await response.json().catch(() => ({}));
-    if (!data.profile) return;
-    currentUser = { ...(currentUser || {}), socialProfile: data.profile };
-    const avatar = $("profile-avatar");
-    avatar.replaceChildren();
-    if (data.profile.avatarUrl) {
-      const image = document.createElement("img");
-      image.src = data.profile.avatarUrl;
-      image.alt = "Profile picture";
-      avatar.append(image);
-    } else {
-      avatar.textContent = initials(currentUser.name);
-    }
-    $("profile-best-subject").textContent = data.profile.bestSubject || "No best subject set yet";
-    $("profile-bio").textContent = data.profile.bio || "Your study profile";
+    if (!response.ok || !data.profile) throw new Error(data.error || "Could not load your profile photo and study details.");
+    paint({ ...(currentUser || {}), socialProfile: data.profile });
   }
   async function loadProfile() {
     try {
@@ -77,7 +93,8 @@
       if (response.status === 401) { localStorage.removeItem("academic-tracker-token"); localStorage.removeItem("academic-tracker-user"); window.location.replace("login.html"); return; }
       if (!response.ok || !data.user) throw new Error(data.error || "Could not load your profile. Please try again.");
       paint(data.user);
-      await loadSocialProfile().catch(() => {});
+      try { await loadSocialProfile(); }
+      catch (error) { message(errorBox, "Your account loaded, but profile photo and study details could not be refreshed: " + error.message); }
     } catch (error) {
       message(errorBox, error instanceof TypeError ? "Could not connect to your account right now. Check your connection and try again." : error.message);
     }
@@ -98,8 +115,7 @@
       const data = await response.json().catch(() => ({}));
       if (response.status === 401) { localStorage.removeItem("academic-tracker-token"); localStorage.removeItem("academic-tracker-user"); window.location.replace("login.html"); return; }
       if (!response.ok || !data.user) throw new Error(data.error || "Your profile could not be saved.");
-      paint(data.user);
-      await loadSocialProfile().catch(() => {});
+      paint({ ...currentUser, ...data.user, socialProfile: currentUser.socialProfile });
       message(successBox, "Your display name has been updated.", true);
     } catch (error) {
       message(errorBox, error instanceof TypeError ? "Could not connect to the API. Your changes have not been saved." : error.message);
@@ -109,13 +125,54 @@
     }
   });
   const avatarInput = $("profile-avatar-file");
-  avatarInput?.addEventListener("change", async () => {
+  const saveAvatarButton = $("save-profile-photo");
+  const cancelAvatarButton = $("cancel-profile-photo");
+  const avatarLabel = $("profile-avatar-upload");
+  function clearAvatarPreview(restore = true) {
+    pendingAvatarFile = null;
+    if (avatarPreviewUrl) URL.revokeObjectURL(avatarPreviewUrl);
+    avatarPreviewUrl = "";
+    saveAvatarButton.hidden = true;
+    cancelAvatarButton.hidden = true;
+    saveAvatarButton.disabled = false;
+    saveAvatarButton.textContent = "Save photo";
+    avatarLabel.textContent = "Choose photo";
+    if (restore) renderAvatar(currentUser?.socialProfile?.avatarUrl, currentUser?.name || "Student");
+  }
+  avatarInput?.addEventListener("change", () => {
     const file = avatarInput.files?.[0];
     if (!file) return;
-    if (!file.type.startsWith("image/")) { message(errorBox, "Choose an image from your phone gallery or files."); avatarInput.value = ""; return; }
-    if (file.size > 8 * 1024 * 1024) { message(errorBox, "Profile pictures must be 8 MB or smaller."); avatarInput.value = ""; return; }
-    const label = $("profile-avatar-upload");
-    if (label) label.textContent = "Uploading…";
+    avatarInput.value = "";
+    if (!["image/jpeg","image/png","image/webp","image/avif"].includes(file.type.toLowerCase())) {
+      clearAvatarPreview();
+      message(errorBox, "Choose a JPG, PNG, WebP or AVIF image.");
+      return;
+    }
+    if (file.size === 0 || file.size > 8 * 1024 * 1024) {
+      clearAvatarPreview();
+      message(errorBox, "Profile pictures must be larger than 0 bytes and no larger than 8 MB.");
+      return;
+    }
+    clearAvatarPreview(false);
+    pendingAvatarFile = file;
+    avatarPreviewUrl = URL.createObjectURL(file);
+    renderAvatar(avatarPreviewUrl, currentUser?.name);
+    saveAvatarButton.hidden = false;
+    cancelAvatarButton.hidden = false;
+    avatarLabel.textContent = "Choose another";
+    $("profile-photo-help").textContent = "Previewing your selected photo. Save it to update your account picture.";
+  });
+  cancelAvatarButton.addEventListener("click", () => {
+    clearAvatarPreview();
+    $("profile-photo-help").textContent = "Choose an image to preview it before saving. JPG, PNG, WebP or AVIF · 8 MB max.";
+    avatarInput.value = "";
+  });
+  saveAvatarButton.addEventListener("click", async () => {
+    const file = pendingAvatarFile;
+    if (!file) return;
+    saveAvatarButton.disabled = true;
+    saveAvatarButton.textContent = "Uploading…";
+    avatarLabel.textContent = "Uploading…";
     try {
       const signatureResponse = await fetch(API_BASE + "/api/community/media-upload-signature", {
         method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
@@ -136,12 +193,20 @@
         body: JSON.stringify({ avatarUrl: result.secure_url })
       });
       const saved = await save.json().catch(() => ({}));
-      if (!save.ok) throw new Error(saved.error || "Could not save your profile picture.");
-      await loadSocialProfile();
+      if (!save.ok || !saved.profile) throw new Error(saved.error || "Could not save your profile picture.");
+      currentUser = { ...currentUser, socialProfile: saved.profile };
+      clearAvatarPreview(false);
+      paint(currentUser);
+      $("profile-photo-help").textContent = "Your profile photo is saved and synced to your account.";
       message(successBox, "Profile picture updated.", true);
-    } catch (error) { message(errorBox, error.message || "Profile picture upload failed."); }
-    finally { avatarInput.value = ""; if (label) label.textContent = "Choose photo"; }
+    } catch (error) {
+      saveAvatarButton.disabled = false;
+      saveAvatarButton.textContent = "Try upload again";
+      avatarLabel.textContent = "Choose another";
+      message(errorBox, error.message || "Profile picture upload failed.");
+    }
   });
+  window.addEventListener("beforeunload", () => { if (avatarPreviewUrl) URL.revokeObjectURL(avatarPreviewUrl); }, { once: true });
   $("profile-signout").addEventListener("click", () => {
     localStorage.removeItem("academic-tracker-token");
     localStorage.removeItem("academic-tracker-user");

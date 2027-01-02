@@ -130,17 +130,21 @@ html[data-theme="dark"] :is(.button-secondary,.btn-secondary,.button.secondary,.
 /* Navigation: dark glass, purple active state, clear contrast */
 html[data-theme="dark"] :is(.sidebar,.uni-sidebar,.admin-sidebar,.dashboard-sidebar,.at-sidebar) {
   color: var(--st-text);
-  background: linear-gradient(180deg, var(--st-bg) 0%, var(--st-bg) 58%, var(--st-bg) 100%) !important;
+  background: var(--dashboard-chrome,#1A1B1E) !important;
   border-color: var(--st-border) !important;
 }
 html[data-theme="dark"] :is(.nav-link.active,.uni-nav-active,.sidebar a.active,.sidebar button.active,.admin-nav-link.active,[aria-current="page"]) {
-  color: #fff !important;
-  background: linear-gradient(105deg, rgba(var(--st-accent-rgb), .48), rgba(var(--st-accent-rgb), .20) 68%, rgba(212, 212, 212,.08)) !important;
-  border-color: rgba(var(--st-accent-rgb), .30) !important;
-  box-shadow: inset 3px 0 0 var(--st-highlight), 0 8px 22px rgba(var(--st-accent-rgb), .12);
+  color: #000000 !important;
+  background: #E9C75A !important;
+  border-color: #E9C75A !important;
+  box-shadow: none;
+}
+html[data-theme="dark"] :is(.nav-link.active,.uni-nav-active,.sidebar a.active,.sidebar button.active,.admin-nav-link.active,[aria-current="page"]) :is(span,strong,small,svg,i) {
+  color:#000000 !important;
+  stroke:currentColor;
 }
 html[data-theme="dark"] :is(.topbar,.compact-topbar,.ai-topbar,.uni-top,.admin-topbar,.at-global-header,.site-header,.st-header) {
-  background: rgba(var(--st-bg-rgb), .82) !important;
+  background: var(--dashboard-chrome,#1A1B1E) !important;
   border-color: var(--st-border) !important;
   backdrop-filter: blur(18px) saturate(140%);
 }

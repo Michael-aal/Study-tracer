@@ -92,6 +92,7 @@
       }
       try { localStorage.setItem('academic-tracker-user', JSON.stringify(data.user)); } catch {}
       applyRole(data.user);
+      window.dispatchEvent(new CustomEvent('academic-tracker-user-updated', { detail: data.user }));
       failureNotice?.remove();
       failureNotice = null;
       return { authorized: true, user: data.user };

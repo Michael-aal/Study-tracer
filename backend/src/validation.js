@@ -10,6 +10,14 @@ function cleanString(value, maxLength) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
+function departmentForUser(user) {
+  const department = cleanString(user?.department, 160);
+  if (department) return department;
+  const programme = cleanString(user?.programme, 160);
+  if (String(user?.educationTrack || "").toUpperCase() === "HIGHER" && programme) return programme;
+  return "General";
+}
+
 function validPeriod(academicYear, term) {
   return typeof academicYear === "string" &&
     academicYear.trim().length > 0 &&
@@ -18,7 +26,7 @@ function validPeriod(academicYear, term) {
 }
 
 function validateTarget(value) {
-  return Number.isInteger(value) && value >= 0 && value <= 100;
+  return value === null || (Number.isInteger(value) && value >= 0 && value <= 100);
 }
 
 function validateScores(body) {
@@ -44,4 +52,4 @@ function validateScores(body) {
   return { value: output };
 }
 
-module.exports = { COMPONENTS, TERMS, cleanString, validPeriod, validateTarget, validateScores };
+module.exports = { COMPONENTS, TERMS, cleanString, departmentForUser, validPeriod, validateTarget, validateScores };

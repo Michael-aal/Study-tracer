@@ -94,7 +94,7 @@ router.get("/export", async (req, res, next) => {
       where: { id: req.userId },
       select: {
         id: true, name: true, email: true, role: true, educationTrack: true,
-        institutionName: true, programme: true, studyLevel: true,
+        institutionName: true, department: true, programme: true, studyLevel: true,
         currentAcademicYear: true, currentTerm: true, currentSemester: true,
         createdAt: true, updatedAt: true
       }

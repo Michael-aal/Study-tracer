@@ -1,9 +1,11 @@
-const CACHE_NAME = "study-tracer-v2-theme";
+const CACHE_NAME = "study-tracer-v11-landing-clarity";
 const APP_SHELL = [
   "./", "./index.html", "./landing-study-tracer.css", "./landing.js",
-  "./assets/hero-study-tracer.jpg", "./assets/hero-student-study.webp", "./assets/tracking-progress.jpg", "./assets/focused-study.jpg",
+  "./landing-professional.css", "./landing-navbar-responsive.css", "./academic-ui-refinement.css",
+  "./motion-scene.css", "./motion.css", "./scene.js", "./grid-scene.js",
+  "./assets/hero-study-tracer.jpg", "./assets/hero-student-study.webp", "./assets/student-collaboration.webp", "./assets/tracking-progress.webp", "./assets/focused-study.webp", "./assets/digital-study.webp",
   "./login.html", "./register.html", "./auth.css", "./auth.js",
-  "./dashboard.html", "./dashboard-auth.js",
+  "./dashboard.html", "./subjects.html", "./subject.html", "./focus.html", "./dashboard-auth.js",
   "./notifications.html", "./notifications.css", "./notifications.js",
   "./site-design-system.css", "./tokens.css", "./theme-init.js", "./styles.css", "./ui-polish.css", "./focus.css",
   "./app.js", "./global-theme.js", "./icon-system.js", "./global-navigation.css", "./global-navigation.js", "./tool-video-background.css", "./tool-video-background.js",

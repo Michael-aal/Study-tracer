@@ -1,6 +1,13 @@
 # Image sources
 
-- Landing hero: `hero-student-study.webp`, cropped and compressed from [Hannah Olinger's Unsplash photo](https://unsplash.com/photos/woman-sitting-in-front-of-black-table-writing-on-white-book-near-window-NXiIVnzBwZ8).
-- License: [Unsplash License](https://unsplash.com/license), which permits free commercial and non-commercial use.
-- Landing page student photos: https://images.unsplash.com/photo-1522202176988-66273c2fd55f, https://images.unsplash.com/photo-1513258496099-48168024aec0, and https://images.unsplash.com/photo-1503676260728-1c00da094a0b.
-- License: [Unsplash License](https://unsplash.com/license).
+These locally stored WebP images are used on the landing page and as tool-page video posters:
+
+- `student-collaboration.webp` — Santi Vedrí, students writing together in Equatorial Guinea: https://images.unsplash.com/photo-1529390079861-591de354faf5
+- `hero-student-study.webp` — Seth Ebenezer Tetteh, student using a laptop in Ghana: https://images.unsplash.com/photo-1694175271713-a6e2cc378980
+- `tracking-progress.webp` — Emmanuel Ikwuegbu, Nigerian classroom: https://images.unsplash.com/photo-1632215861513-130b66fe97f4
+- `focused-study.webp` — Makmot Robin, student reading in a library in South Sudan: https://images.unsplash.com/photo-1716654716572-7b13ad56ba63
+- `digital-study.webp` — WOCinTech, woman using a laptop: https://images.unsplash.com/photo-1573495612522-d994e72e5f56
+
+The photographs are available under the [Unsplash License](https://unsplash.com/license). They are served from the app's own assets directory rather than fetched from Unsplash at runtime.
+
+The landing-page study road and educational objects in `grid-scene.js` are original procedural Three.js geometry; no external 3D models or textures are used.

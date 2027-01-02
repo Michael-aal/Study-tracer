@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 
@@ -14,6 +14,7 @@
 
   <script src="icon-system.js" defer></script>
   <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="dashboard-cleanup.css">
   <script src="global-theme.js" data-global-theme defer></script>
 </head>
 <body class="admin-console">
@@ -81,9 +82,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg>
           <span class="ad-ext-label">AI service status</span>
         </a>
-        <a class="ad-ext-link" href="dashboard.html" title="Student Dashboard">
+        <a class="ad-ext-link" href="dashboard.html" title="Dashboard view">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/></svg>
-          <span class="ad-ext-label">Student view</span>
+          <span class="ad-ext-label">Dashboard view</span>
         </a>
 
         <div class="ad-profile">
@@ -108,19 +109,31 @@
           <button class="ad-mobile-menu-btn" id="ad-mobile-menu-btn" type="button" aria-label="Collapse navigation" aria-expanded="true" aria-controls="ad-sidebar">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
-          <div>
-            <h1 class="ad-topbar-title" id="ad-page-title">Overview</h1>
-            <p class="ad-topbar-sub" id="ad-page-subtitle">Real-time platform metrics and recent activity</p>
+          <div class="ad-topbar-heading">
+            <h1 class="ad-topbar-title" id="ad-page-title">Dashboard</h1>
+            <time class="ad-topbar-date" id="ad-dashboard-date"></time>
+            <p class="ad-topbar-sub" id="ad-page-subtitle">Overview · Real-time platform metrics and recent activity</p>
           </div>
         </div>
         <div class="ad-topbar-right">
-          <span class="ad-env-pill" id="ad-role-pill">Verifying access…</span>
           <button class="ad-btn ad-btn-sm" id="ad-refresh-btn" type="button" title="Refresh current view">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
             Refresh
           </button>
+          <div class="at-theme-segmented ad-theme-segmented" role="group" aria-label="Color theme">
+            <button class="at-theme-segment" type="button" data-theme-value="light" aria-label="Use light theme" aria-pressed="false" title="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+            <button class="at-theme-segment" type="button" data-theme-value="dark" aria-label="Use dark theme" aria-pressed="false" title="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg></button>
+          </div>
+          <div class="ad-topbar-profile" aria-label="Account profile">
+            <span class="ad-topbar-avatar" id="ad-topbar-avatar" aria-hidden="true"></span>
+            <strong class="ad-topbar-profile-name" id="ad-topbar-profile-name"></strong>
+          </div>
         </div>
       </header>
+      <div class="ad-account-rolebar">
+        <span>Account type</span>
+        <strong id="ad-role-pill">Verifying access…</strong>
+      </div>
 
       <main class="ad-content" id="ad-content" aria-live="polite">
         <div class="ad-loading">Verifying administrator permissions…</div>

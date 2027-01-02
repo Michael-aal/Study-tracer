@@ -7,6 +7,12 @@ body[data-mode] {
   min-height: 100svh;
   align-items: stretch;
 }
+/* The shared navigation is inserted before the auth panels. Keep it on its own
+   full-width row so it cannot become a third auth grid column at tablet sizes. */
+body[data-mode] > .at-global-header {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
 body[data-mode] > .auth-side {
   min-width: 0;
   width: 100%;
@@ -252,8 +258,12 @@ body[data-mode] .field select {
     min-height: 100svh;
     padding: 24px clamp(20px, 5vw, 48px) 36px;
   }
-  body[data-mode] .mobile-brand { display: inline-flex; margin-bottom: 20px; }
-  body[data-mode] .auth-card { width: min(620px, 100%); margin-inline: auto; }
+  body[data-mode]:not(.at-has-global-navigation) > .auth-main { padding-top: 72px; }
+  body[data-mode] .mobile-brand { display: flex; width: fit-content; margin: 0 0 20px; }
+  body[data-mode] .auth-card { width: min(620px, 100%); margin-inline: auto; padding: clamp(22px, 4.5vw, 34px); }
+}
+@media (max-width: 560px) {
+  body[data-mode] .auth-card { padding: 22px 20px; }
 }
 @media (min-width: 761px) and (max-height: 900px) {
   body[data-mode] > .auth-main { align-items: start; overflow-y: auto; }

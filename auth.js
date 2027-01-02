@@ -11,8 +11,14 @@
   const confirm = document.getElementById('confirm-password');
   const trackInputs = [...document.querySelectorAll('input[name="educationTrack"]')];
   const higherFields = document.getElementById('higher-fields');
+  const secondaryFields = document.getElementById('secondary-fields');
   const institutionName = document.getElementById('institution-name');
-  const programme = document.getElementById('programme');
+  const secondaryDepartment = document.getElementById('secondary-department');
+  const secondaryDepartmentOther = document.getElementById('secondary-department-other');
+  const secondaryDepartmentOtherField = document.getElementById('secondary-department-other-field');
+  const higherDepartment = document.getElementById('higher-department');
+  const higherDepartmentOther = document.getElementById('higher-department-other');
+  const higherDepartmentOtherField = document.getElementById('higher-department-other-field');
   const studyLevel = document.getElementById('study-level');
   const safeReturnTo = (() => {
     try {
@@ -33,11 +39,24 @@
   }
   const showMessage = (box, message) => { errorBox.classList.remove('show'); successBox.classList.remove('show'); box.textContent = message; box.classList.add('show'); };
   const selectedTrack = () => trackInputs.find(input => input.checked)?.value || 'SECONDARY';
+  const syncDepartmentOther = () => {
+    const higher = selectedTrack() === 'HIGHER';
+    const input = higher ? higherDepartment : secondaryDepartment;
+    const other = higher ? higherDepartmentOther : secondaryDepartmentOther;
+    const field = higher ? higherDepartmentOtherField : secondaryDepartmentOtherField;
+    const show = String(input?.value || '').trim().toLowerCase() === 'other';
+    if (field) field.hidden = !show;
+    if (other) other.required = show;
+  };
   const syncTrackFields = () => {
     const higher = selectedTrack() === 'HIGHER';
     if (higherFields) higherFields.hidden = !higher;
-    [institutionName, programme, studyLevel].forEach(input => { if (input) input.required = higher; });
+    if (secondaryFields) secondaryFields.hidden = higher;
+    [institutionName, higherDepartment, studyLevel].forEach(input => { if (input) input.required = higher; });
+    if (secondaryDepartment) secondaryDepartment.required = !higher;
+    syncDepartmentOther();
   };
+  [secondaryDepartment, higherDepartment].forEach(input => input?.addEventListener('input', syncDepartmentOther));
   trackInputs.forEach(input => input.addEventListener('change', syncTrackFields));
   syncTrackFields();
   toggle?.addEventListener('click', () => {
@@ -107,9 +126,15 @@
     const higher = mode === 'register' && selectedTrack() === 'HIGHER';
     if (mode === 'register' && pass !== confirm.value) return showMessage(errorBox, 'Your passwords do not match.');
     if (mode === 'register' && pass.length < 10) return showMessage(errorBox, 'Use at least 10 characters for your password.');
-    if (higher && (!institutionName.value.trim() || !programme.value.trim() || !studyLevel.value)) return showMessage(errorBox, 'Enter your institution, programme, and current level.');
+    const departmentInput = higher ? higherDepartment : secondaryDepartment;
+    const departmentOther = higher ? higherDepartmentOther : secondaryDepartmentOther;
+    const department = String(departmentInput?.value || '').trim().toLowerCase() === 'other'
+      ? String(departmentOther?.value || '').trim()
+      : String(departmentInput?.value || '').trim();
+    if (!department) return showMessage(errorBox, 'Choose your department or academic track.');
+    if (higher && (!institutionName.value.trim() || !studyLevel.value)) return showMessage(errorBox, 'Enter your institution, department or course, and current level.');
     if (adminSetup && (!adminPinSent || !/^\d{6}$/.test(adminPin?.value.trim() || ''))) return showMessage(errorBox, 'Request a PIN and enter the 6-digit code sent to your administrator email.');
-    const body = mode === 'register' ? { name, email, password: pass, educationTrack: selectedTrack(), institutionName: institutionName?.value.trim(), programme: programme?.value.trim(), studyLevel: studyLevel?.value, referralCode: (() => { try { return sessionStorage.getItem("academic-tracker-referral") || new URLSearchParams(location.search).get("ref") || ""; } catch (_) { return ""; } })() } : { email, password: pass };
+    const body = mode === 'register' ? { name, email, password: pass, educationTrack: selectedTrack(), institutionName: institutionName?.value.trim(), department, studyLevel: studyLevel?.value, referralCode: (() => { try { return sessionStorage.getItem("academic-tracker-referral") || new URLSearchParams(location.search).get("ref") || ""; } catch (_) { return ""; } })() } : { email, password: pass };
     submit.disabled = true; submit.textContent = adminSetup ? 'Verifying PIN and creating administrator…' : mode === 'register' ? 'Creating your account…' : 'Signing you in…';
     try {
       let response;

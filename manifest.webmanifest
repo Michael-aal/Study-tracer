@@ -1,6 +1,6 @@
 {
-  "name": "Academic Tracker",
-  "short_name": "Academic Tracker",
+  "name": "Study Tracer",
+  "short_name": "Study Tracer",
   "description": "Your calm, dark-mode academic workspace for subjects, results, study planning, and progress.",
   "start_url": "./index.html?source=pwa",
   "scope": "./",

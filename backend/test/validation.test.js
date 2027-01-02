@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { validPeriod, validateTarget, validateScores } = require("../src/validation");
+const { departmentForUser, validPeriod, validateTarget, validateScores } = require("../src/validation");
 
 test("accepts the supported academic terms and non-empty year", () => {
   assert.equal(validPeriod("2026–2027", "Term 1"), true);
@@ -13,9 +13,16 @@ test("target percentage must be an integer from 0 to 100", () => {
   assert.equal(validateTarget(0), true);
   assert.equal(validateTarget(100), true);
   assert.equal(validateTarget(75), true);
+  assert.equal(validateTarget(null), true);
   assert.equal(validateTarget(101), false);
   assert.equal(validateTarget(75.5), false);
   assert.equal(validateTarget("75"), false);
+});
+
+test("department fallback preserves legacy higher programmes and safe secondary default", () => {
+  assert.equal(departmentForUser({ educationTrack: "HIGHER", programme: "Computer Science" }), "Computer Science");
+  assert.equal(departmentForUser({ educationTrack: "SECONDARY" }), "General");
+  assert.equal(departmentForUser({ educationTrack: "SECONDARY", department: "Science" }), "Science");
 });
 
 test("score validation keeps blank marks blank and supplies standard maximums", () => {

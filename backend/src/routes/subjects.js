@@ -37,9 +37,9 @@ router.get("/", async (req, res, next) => {
 router.post("/", async (req, res, next) => {
   try {
     const name = cleanString(req.body?.name, 70);
-    const targetPercentage = req.body?.targetPercentage ?? 75;
+    const targetPercentage = req.body?.targetPercentage ?? null;
     if (name.length < 1) return res.status(400).json({ error: "Subject name is required." });
-    if (!validateTarget(targetPercentage)) return res.status(400).json({ error: "Target must be a whole number from 0 to 100." });
+    if (!validateTarget(targetPercentage)) return res.status(400).json({ error: "Target must be blank or a whole number from 0 to 100." });
 
     const subject = await prisma.subject.create({
       data: { userId: req.userId, name, normalizedName: name.toLocaleLowerCase("en"), targetPercentage }
@@ -66,7 +66,7 @@ router.patch("/:id", async (req, res, next) => {
       data.normalizedName = name.toLocaleLowerCase("en");
     }
     if (req.body?.targetPercentage !== undefined) {
-      if (!validateTarget(req.body.targetPercentage)) return res.status(400).json({ error: "Target must be a whole number from 0 to 100." });
+      if (!validateTarget(req.body.targetPercentage)) return res.status(400).json({ error: "Target must be blank or a whole number from 0 to 100." });
       data.targetPercentage = req.body.targetPercentage;
     }
     if (!Object.keys(data).length) return res.status(400).json({ error: "No valid subject fields were provided." });

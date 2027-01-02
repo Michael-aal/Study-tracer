@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="theme-init.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Interactive 3D educational objects for biology, physics, chemistry, mathematics and computer science.">
+  <title>Interactive 3D Learning · Study Tracer</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="global-navigation.css">
+  <link rel="stylesheet" href="ai-3d-learning.css">
+  <script src="icon-system.js" defer></script>
+  <script src="global-theme.js" data-global-theme defer></script>
+</head>
+<body class="ai3d-page">
+  <main class="ai3d-main">
+    <section class="ai3d-feature">
+      <p class="ai3d-kicker">INTERACTIVE 3D LEARNING</p>
+      <h1>See the idea.<br><span>Move it. Understand it.</span></h1>
+      <p>Choose a subject and topic, then rotate, zoom and inspect a realistic educational object with contextual explanations.</p>
+    </section>
+    <section class="ai3d-workspace" aria-label="3D learning workspace">
+      <aside class="ai3d-card ai3d-topic-panel">
+        <p class="ai3d-label">SUBJECT</p>
+        <div id="ai3d-subjects" class="ai3d-subjects" role="tablist" aria-label="Subjects"></div>
+        <p class="ai3d-label ai3d-topic-label">TOPIC</p>
+        <div id="ai3d-topics" class="ai3d-topics" role="tablist" aria-label="Topics"></div>
+      </aside>
+      <section class="ai3d-card ai3d-object-panel">
+        <div class="ai3d-object-head">
+          <div><p id="ai3d-topic-kicker" class="ai3d-label">BIOLOGY · CELL STRUCTURE</p><h2 id="ai3d-topic-title">Animal cell</h2></div>
+          <span id="ai3d-load-status" class="ai3d-load-status" role="status">Ready</span>
+        </div>
+        <p id="ai3d-introduction" class="ai3d-introduction"></p>
+        <div id="ai3d-stage" class="ai3d-stage" aria-label="Interactive 3D educational object">
+          <div class="ai3d-stage-loading">Loading 3D learning object…</div>
+        </div>
+        <div class="ai3d-controls" aria-label="3D object controls">
+          <button id="ai3d-rotate-left" type="button" aria-label="Rotate object left">↶</button>
+          <button id="ai3d-rotate-right" type="button" aria-label="Rotate object right">↷</button>
+          <button id="ai3d-zoom-out" type="button" aria-label="Zoom out">−</button>
+          <button id="ai3d-zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="ai3d-reset" type="button" aria-label="Reset object view">Reset</button>
+          <button id="ai3d-animation" type="button" aria-pressed="true">Pause motion</button>
+        </div>
+        <p class="ai3d-control-help">Drag to rotate · pinch or scroll to zoom · select a labelled hotspot for details.</p>
+      </section>
+      <aside class="ai3d-card ai3d-explanation-panel">
+        <p class="ai3d-label">CONTEXTUAL EXPLANATION</p>
+        <h2 id="ai3d-explanation-title">Select a hotspot</h2>
+        <p id="ai3d-explanation-text">Choose a labelled point on the object to see its role and a clear explanation.</p>
+        <div id="ai3d-hotspot-list" class="ai3d-hotspot-list"></div>
+      </aside>
+    </section>
+    <section class="ai3d-card ai3d-lessons" aria-labelledby="ai3d-lessons-title">
+      <p class="ai3d-label">ORGANIZED LESSON</p>
+      <h2 id="ai3d-lessons-title">Lesson sections</h2>
+      <div id="ai3d-lesson-sections" class="ai3d-lesson-sections"></div>
+    </section>
+  </main>
+  <script src="dashboard-auth.js"></script>
+  <script src="ai-3d-learning.js"></script>
+  <script src="global-navigation.js" defer></script>
+</body>
+</html>

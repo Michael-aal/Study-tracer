@@ -4,7 +4,7 @@
     { shell: ".app-shell", sidebar: "#student-sidebar", toggle: "#dashboard-sidebar-toggle", scrim: "#dashboard-sidebar-scrim" },
     { shell: ".uni-shell", sidebar: "#uni-sidebar", toggle: "#uni-sidebar-toggle", scrim: "#uni-sidebar-scrim" }
   ];
-  const desktop = window.matchMedia("(min-width: 1200px)");
+  const desktop = window.matchMedia("(min-width: 1024px)");
   configs.forEach(config => {
     const shell = document.querySelector(config.shell);
     const sidebar = document.querySelector(config.sidebar);

@@ -1,0 +1,96 @@
+/* Dashboard-only background simplification. Sidebar/navbar remain exempt. */
+body:is(.at-has-global-navigation,.admin-console,.admin-preview) {
+  background-image:none!important;
+}
+body:is(.at-has-global-navigation,.admin-console,.admin-preview) :is(
+  .app-shell,.main,.main-content,.page-shell,.page-content,.content,.workspace,
+  .workspace-main,.site-main,.dashboard-content,.section-wrap,.auth-main,
+  .ai-shell,.quiz-page-shell,.study-tools-shell,.profile-layout,.support-layout,
+  .uni-layout,.container,.ev-shell,.mm-shell,.challenge-shell,.notes-workspace,
+  .ai-tutor-page,.tutor-layout,.ad-shell,.ad-main,.ad-content
+) {
+  background:none!important;
+  background-image:none!important;
+}
+
+/* Functional cards keep their theme surface; only decoration/gradients are removed. */
+body:is(.at-has-global-navigation,.admin-console,.admin-preview) :is(
+  .card,.panel,.stat-card,.chart-card,.profile-card,.support-card,.tool-card,
+  .resource-card,.learning-panel,.task-picker,.chat-card,.calculator-card,
+  .feature-card,.step-card,.faq-item,.testimonial-card,.cta-panel,
+  .preview-window,.question-card,.quiz-card,.note-card,.planner-card,
+  .summary-card,.flashcard,.chat-container,.tutor-workspace,.modal,
+  .modal-content,.result-panel,.workspace-card,.report-card,.subject-card,
+  .score-card,.study-card,.tool-panel,.learning-card,.video-card,
+  .memory-card,.university-card,.admin-card,.ev-search-panel,
+  .ev-player-panel,.ev-list-panel,.ev-library-panel,.mm-panel,.mm-stat,
+  .uni-stat,.uni-course-row,.uni-result-card,.dashboard-streak-card,
+  .dashboard-snapshot-card,.dashboard-video-card,.dashboard-feature-card,
+  .dashboard-load-error,
+  .dashboard-stat-card,.dashboard-term-overview-card,.dashboard-video-empty,
+  .dashboard-video-placeholder,.assessment-subject,.empty,.empty-state,
+  .notification-card,.notification-admin-card,.profile-hero,.notes-library,
+  .notes-editor-panel,.challenge-card,.challenge-mode-tab,.english-activity-card,
+  .story-card,.story-reader,.level-progress-card,.level-badge,.security-note,
+  .track-card,.ad-panel,.ad-stat,.ad-usage-card,.ad-kpi,.ad-table-wrap,
+  .ad-chart-card,.ad-feed,.ad-feed-item,.ad-banner
+) {
+  background-image:none!important;
+  background-color:var(--st-card,var(--st-surface,var(--st-bg)))!important;
+  box-shadow:none!important;
+}
+body:is(.at-has-global-navigation,.admin-console,.admin-preview) :is(
+  .dashboard-streak-metrics>div,.term-overview-course,.term-overview-donut>div,
+  .dashboard-coverage-track,.progress-track,.at-chart-track,.table-wrap,
+  .assessment-field,.subject-row,.dashboard-snapshot-line,.dashboard-heatmap-day,
+  .dashboard-heatmap-legend i,.dashboard-tool-icon,.dashboard-feature-icon,
+  .subject-icon,.dashboard-streak-flame,.dashboard-video-placeholder-art,
+  .dashboard-feature-card,.dashboard-video-card,
+  .dashboard-stat-card,.dashboard-term-overview-card
+) {
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
+/* Decorative dashboard graphics and motion scenery are non-content noise. */
+body.at-has-global-navigation :is(
+  .dashboard-welcome-mark,.hero-glow,.orbit,.float-chip,.cta-orb,
+  .st-motion-grid-canvas,.st-road-fallback,.tool-video-background
+) {
+  display:none!important;
+}
+body.at-has-global-navigation .at-motion-dashboard,
+body.at-has-global-navigation .st-motion-grid {
+  background:none!important;
+  background-image:none!important;
+}
+body.at-has-global-navigation .at-motion-dashboard::before,
+body.at-has-global-navigation .at-motion-dashboard::after,
+body.at-has-global-navigation .st-motion-grid::before,
+body.at-has-global-navigation .st-motion-grid::after,
+body.at-has-global-navigation .dashboard-welcome::before,
+body.at-has-global-navigation .dashboard-welcome::after {
+  content:none!important;
+  background:none!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+body.at-has-global-navigation .stats-grid .card::before {
+  content:none!important;
+  background:none!important;
+  background-image:none!important;
+}
+
+/* Keep meaningful interaction motion; remove only decorative hover shadows. */
+body:is(.at-has-global-navigation,.admin-console,.admin-preview) :is(
+  .dashboard-feature-card:hover,.dashboard-video-card:hover,
+  .dashboard-stat-card:hover,.dashboard-term-overview-card:hover,.card:hover
+) {
+  box-shadow:none!important;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  body:is(.at-has-global-navigation,.admin-console,.admin-preview) :is(.st-motion-grid-canvas,.tool-video-background) {
+    display:none!important;
+  }
+}

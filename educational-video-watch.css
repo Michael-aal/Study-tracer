@@ -37,3 +37,5 @@
 .ev-watch-empty{padding:16px;border:1px dashed var(--st-border);border-radius:10px;color:var(--st-text-muted);font-size:11px;line-height:1.6}
 @media(max-width:980px){.ev-watch-layout{grid-template-columns:minmax(0,1fr)}.ev-watch-recommendations{order:2}.ev-watch-recommendation-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.ev-watch-main{padding:16px 12px}.ev-watch-topbar{min-height:58px;padding:10px 13px}.ev-watch-layout{gap:14px}.ev-watch-player{border-radius:10px}.ev-watch-title-row{flex-direction:column;gap:12px}.ev-watch-save{width:100%}.ev-watch-recommendations{padding:13px}.ev-watch-recommendation-list{grid-template-columns:1fr}.ev-watch-recommendation{grid-template-columns:116px minmax(0,1fr)}}
+@media(min-width:981px){.ev-watch-primary{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 112px);overflow-y:auto;overscroll-behavior:contain}.ev-watch-recommendation-list{max-height:calc(100vh - 210px);overflow-y:auto;overscroll-behavior:contain}}
+@media(max-width:980px){.ev-watch-primary{position:static;max-height:none;overflow:visible}.ev-watch-recommendation-list{max-height:none;overflow:visible}}

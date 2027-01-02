@@ -301,7 +301,7 @@ body.at-has-global-navigation .tool-video-hero {
 html[data-theme="dark"] body :is(
   .at-nav-popover, .at-nav-menu, .dropdown-menu, .navigation-menu, .account-menu,
   .menu-dropdown, .menu-panel, .popover, .dropdown, .ai-tools-menu, .ai-more-menu,
-  .ai-mobile-menu, .site-nav.open, .st-nav.open, #at-nav-menu, #at-nav-profile-menu,
+  .ai-mobile-menu, .site-nav.open, #at-nav-menu, #at-nav-profile-menu,
   [role="menu"], [role="listbox"]
 ) {
   background: rgba(var(--st-bg-rgb), .78) !important;
@@ -314,7 +314,7 @@ html[data-theme="dark"] body :is(
   html[data-theme="dark"] body :is(
     .at-nav-popover, .at-nav-menu, .dropdown-menu, .navigation-menu, .account-menu,
     .menu-dropdown, .menu-panel, .popover, .dropdown, .ai-tools-menu, .ai-more-menu,
-    .ai-mobile-menu, .site-nav.open, .st-nav.open, #at-nav-menu, #at-nav-profile-menu,
+    .ai-mobile-menu, .site-nav.open, #at-nav-menu, #at-nav-profile-menu,
     [role="menu"], [role="listbox"]
   ) {
     background: var(--st-raised) !important;

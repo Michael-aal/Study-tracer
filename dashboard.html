@@ -9,7 +9,9 @@
   <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ui-polish.css"><link rel="stylesheet" href="dashboard-menus.css">
   <title>Academic Tracker · Dashboard</title><link rel="stylesheet" href="dashboard-redesign.css"><link rel="stylesheet" href="responsive-navbar.css"><link rel="stylesheet" href="focus.css">
+  <link rel="stylesheet" href="dashboard-interactions.css">
   <script src="icon-system.js" defer></script>
+  <script src="dashboard-interactions.js"></script>
   <link rel="stylesheet" href="global-navigation.css">
   <link rel="stylesheet" href="tokens.css">
   <script src="global-theme.js" data-global-theme defer></script>
@@ -24,7 +26,7 @@
   <dialog id="subject-dialog" aria-labelledby="subject-dialog-title"><form method="dialog" id="subject-form">
     <div class="dialog-head"><div><p class="eyebrow">BUILD YOUR TRACKER</p><h2 id="subject-dialog-title">Add a subject</h2></div><button class="icon-button" type="button" id="close-subject-dialog" aria-label="Close"><span data-icon="close" aria-hidden="true"></span></button></div>
     <label>Subject name<input id="subject-name" required maxlength="70" autocomplete="off" placeholder="e.g. Mathematics"></label>
-    <label>Target total (out of 100)<input id="subject-target" type="number" min="0" max="100" value="75" required inputmode="numeric"></label>
+    <label>Target total (out of 100)<input id="subject-target" type="number" min="0" max="100" value="" placeholder="No goal" inputmode="numeric"></label>
     <div class="dialog-actions"><button class="button secondary" type="button" id="cancel-subject">Cancel</button><button class="button primary" id="save-subject" value="default">Add subject</button></div>
   </form></dialog>
   <input id="import-file" type="file" accept="application/json,.json" hidden><script src="dashboard-auth.js"></script><script src="app.js"></script><script src="profile-widget.js"></script>

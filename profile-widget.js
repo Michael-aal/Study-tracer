@@ -10,10 +10,19 @@
     const email = String(user.email || "");
     const initials = name.trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toUpperCase() || "A";
     const prefix = email.split("@")[0].toLowerCase().replace(/[^a-z0-9._-]/g, "").replace(/^[._-]+|[._-]+$/g, "") || "student";
-    avatar.textContent = initials;
+    const avatarUrl = user.socialProfile?.avatarUrl;
+    avatar.replaceChildren();
+    if (typeof avatarUrl === "string" && /^https:\/\//i.test(avatarUrl)) {
+      const image = document.createElement("img");
+      image.src = avatarUrl;
+      image.alt = "";
+      image.addEventListener("error", () => { avatar.textContent = initials; }, { once: true });
+      avatar.append(image);
+    } else avatar.textContent = initials;
     nameEl.textContent = name;
     handleEl.textContent = "@" + prefix;
     link.setAttribute("aria-label", "Open profile for " + name);
   }
   try { render(JSON.parse(localStorage.getItem("academic-tracker-user") || "null")); } catch {}
+  window.addEventListener("academic-tracker-user-updated", event => render(event.detail));
 })();

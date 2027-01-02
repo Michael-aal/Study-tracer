@@ -21,6 +21,7 @@ model User {
   sessionVersion        Int                   @default(0) @map("session_version")
   educationTrack        String                @default("SECONDARY") @map("education_track") @db.VarChar(20)
   institutionName       String?               @map("institution_name") @db.VarChar(160)
+  department            String?               @db.VarChar(160)
   programme             String?               @db.VarChar(160)
   studyLevel            String?               @map("study_level") @db.VarChar(40)
   currentAcademicYear   String                @default("2026–2027") @map("current_academic_year") @db.VarChar(30)
@@ -41,6 +42,7 @@ model User {
   aiUsageRecords        AiUsageRecord[]
   notifications         Notification[]          @relation("NotificationRecipient")
   sentNotifications    Notification[]          @relation("NotificationCreator")
+  communityProfile     CommunityProfile?
   recoveryRequests      PasswordRecoveryRequest[] @relation("RecoveryTarget")
   reviewedRecoveries    PasswordRecoveryRequest[] @relation("RecoveryReviewer")
   auditLogs             AdminAuditLog[]         @relation("AuditActor")
@@ -57,7 +59,7 @@ model Subject {
   userId            String            @map("user_id")
   name              String            @db.VarChar(70)
   normalizedName    String            @map("normalized_name") @db.VarChar(70)
-  targetPercentage  Int               @default(75) @map("target_percentage")
+  targetPercentage  Int?              @map("target_percentage")
   createdAt         DateTime          @default(now()) @map("created_at")
   updatedAt         DateTime          @updatedAt @map("updated_at")
   user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -287,6 +289,7 @@ model AdminBootstrapOtp {
 model CommunityProfile {
   id             String   @id @default(cuid())
   userId         String   @unique @map("user_id")
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   username       String   @unique @db.VarChar(30)
   usernameSet    Boolean  @default(false) @map("username_set")
   bio            String?  @db.VarChar(280)

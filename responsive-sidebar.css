@@ -1,6 +1,6 @@
 /* Unified student dashboard sidebar: desktop icon rail + tablet/mobile drawer */
 :root{--student-sidebar-expanded:246px;--student-sidebar-collapsed:76px}
-@media(min-width:1200px){
+@media(min-width:1024px){
   .app-shell{display:block;min-height:100vh}
   #student-sidebar{position:fixed;inset:0 auto 0 0;width:var(--student-sidebar-expanded);height:100vh;height:100dvh;overflow:hidden;z-index:40;display:flex;flex-direction:column;gap:22px;padding:24px 14px 18px;transition:width .22s ease}
   #student-sidebar .side-nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 0 10px}
@@ -18,9 +18,9 @@
   .dashboard-sidebar-scrim{display:none!important}
 }
 .dashboard-sidebar-scrim{display:none}
-@media(max-width:1199px){
+@media(max-width:1023px){
   .app-shell{display:block;min-height:100vh}
-  #student-sidebar{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);height:100vh;height:100dvh;z-index:60;display:flex;flex-direction:column;gap:18px;padding:22px 14px 18px;overflow:hidden;transform:translateX(-105%);transition:transform .22s ease;background:var(--st-bg);border-right:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+  #student-sidebar{position:fixed;inset:0 0 0 auto;width:min(320px,86vw);height:100vh;height:100dvh;z-index:60;display:flex;flex-direction:column;gap:18px;padding:22px 14px 18px;overflow:hidden;transform:translateX(105%);transition:transform .22s ease;background:var(--st-bg);border-left:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.5)}
   #student-sidebar.is-drawer-open{transform:translateX(0)}
   #student-sidebar .side-nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
   #student-sidebar .sidebar-note{flex:0 0 auto;margin-top:0}
@@ -40,7 +40,7 @@
 .uni-sidebar-toggle{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid var(--uni-line);border-radius:12px;background:var(--st-raised);color:var(--st-text-secondary);cursor:pointer}
 .uni-sidebar-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .uni-sidebar-scrim{display:none}
-@media(min-width:1200px){
+@media(min-width:1024px){
  .uni-shell{display:block;min-height:100vh}
  #uni-sidebar{position:fixed;inset:0 auto 0 0;width:var(--uni-sidebar-expanded);height:100vh;height:100dvh;overflow:hidden;z-index:40;transition:width .22s ease;padding:24px 14px 18px}
  #uni-sidebar .uni-nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
@@ -56,9 +56,9 @@
  .uni-main{max-width:none;margin-left:var(--uni-sidebar-expanded);transition:margin-left .22s ease}
  .uni-shell.is-sidebar-collapsed .uni-main{margin-left:var(--uni-sidebar-collapsed)}
 }
-@media(max-width:1199px){
+@media(max-width:1023px){
  .uni-shell{display:block}
- #uni-sidebar{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);height:100vh;height:100dvh;z-index:60;overflow:hidden;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 24px 70px rgba(0,0,0,.5);padding:22px 14px 18px}
+ #uni-sidebar{position:fixed;inset:0 0 0 auto;width:min(320px,86vw);height:100vh;height:100dvh;z-index:60;overflow:hidden;transform:translateX(105%);transition:transform .22s ease;box-shadow:0 24px 70px rgba(0,0,0,.5);padding:22px 14px 18px;border-left:1px solid var(--line)}
  #uni-sidebar.is-drawer-open{transform:translateX(0)}
  #uni-sidebar .uni-nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
  #uni-sidebar .uni-sidebar-note{flex:0 0 auto}
@@ -74,7 +74,7 @@
 #uni-sidebar .uni-nav-icon{display:grid;place-items:center;width:19px;height:19px;flex:0 0 19px;color:var(--st-accent)}
 #uni-sidebar .uni-nav-icon svg{display:block;width:19px;height:19px}
 #uni-sidebar .uni-nav .uni-nav-active .uni-nav-icon{color:var(--st-text-secondary)}
-@media(min-width:1200px){
+@media(min-width:1024px){
  .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a,
  .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav button{font-size:0;gap:0}
  .uni-shell.is-sidebar-collapsed #uni-sidebar .uni-nav a>span:not(.uni-nav-icon),
@@ -84,7 +84,7 @@
 }
 body.dashboard-drawer-open{overflow:hidden}
 
-@media(min-width:1200px){
+@media(min-width:1024px){
   .main{width:calc(100% - var(--student-sidebar-expanded));margin-left:var(--student-sidebar-expanded);margin-right:0}
   .app-shell.is-sidebar-collapsed .main{width:calc(100% - var(--student-sidebar-collapsed));margin-left:var(--student-sidebar-collapsed)}
   .uni-main{width:calc(100% - var(--uni-sidebar-expanded));margin-left:var(--uni-sidebar-expanded);margin-right:0}
@@ -92,7 +92,7 @@ body.dashboard-drawer-open{overflow:hidden}
 }
 
 /* Keep the real dashboard sidebar visible when the shared top navigation is active. */
-@media (min-width:1200px){
+@media (min-width:1024px){
   body.at-has-global-navigation .app-shell > #student-sidebar{display:flex!important;}
   body.at-has-global-navigation .app-shell > .main{width:calc(100% - var(--student-sidebar-expanded));max-width:none;margin-left:var(--student-sidebar-expanded);margin-right:0;}
   body.at-has-global-navigation .app-shell.is-sidebar-collapsed > .main{width:calc(100% - var(--student-sidebar-collapsed));margin-left:var(--student-sidebar-collapsed);}
@@ -103,7 +103,7 @@ body.dashboard-drawer-open{overflow:hidden}
 
 
 /* Desktop polish: remove redundant menu launchers, retain a subtle sidebar control. */
-@media (min-width:1200px){
+@media (min-width:1024px){
   #navigation-menu-trigger,
   #at-nav-menu-toggle{display:none!important}
   #dashboard-sidebar-toggle,
@@ -120,7 +120,7 @@ body.dashboard-drawer-open{overflow:hidden}
   #dashboard-sidebar-toggle svg,
   #uni-sidebar-toggle svg{width:17px;height:17px}
 }
-@media (max-width:1199px){
+@media (max-width:1023px){
   #dashboard-sidebar-toggle:focus-visible,
   #uni-sidebar-toggle:focus-visible{outline:2px solid var(--st-accent);outline-offset:3px}
 }
@@ -207,7 +207,7 @@ body.dashboard-drawer-open{overflow:hidden}
 
 /* The global header owns the single responsive menu control on dashboard pages. */
 #dashboard-sidebar-toggle,#uni-sidebar-toggle{display:none!important}
-@media(min-width:1200px){
+@media(min-width:1024px){
   #student-sidebar{gap:20px;padding:22px 14px 16px}
   .app-shell.is-sidebar-collapsed #student-sidebar .brand>span:last-child,
   .app-shell.is-sidebar-collapsed #student-sidebar .nav-label,
@@ -216,7 +216,7 @@ body.dashboard-drawer-open{overflow:hidden}
   .app-shell.is-sidebar-collapsed #student-sidebar .nav-link{justify-content:center;gap:0;padding-inline:0;font-size:0}
   .app-shell.is-sidebar-collapsed #student-sidebar .sidebar-icon{display:grid!important;font-size:18px}
 }
-@media(max-width:1199px){
+@media(max-width:1023px){
   #student-sidebar{gap:18px;padding:22px 14px 18px}
   #student-sidebar .side-nav{flex:1 1 auto;min-height:0;overflow-y:auto}
   #student-sidebar .sidebar-note{flex:0 0 auto;margin-top:0}
@@ -227,7 +227,7 @@ body.dashboard-drawer-open{overflow:hidden}
 }
 
 /* Desktop uses a panel-collapse control, not a hamburger/menu launcher. */
-@media(min-width:1200px){
+@media(min-width:1024px){
   #at-nav-menu-toggle.at-sidebar-toggle{display:grid!important}
   #at-nav-menu-toggle.at-sidebar-toggle svg{width:18px;height:18px}
 }

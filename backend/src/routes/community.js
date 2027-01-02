@@ -5,6 +5,7 @@ const rateLimit = require("express-rate-limit");
 const { prisma } = require("../prisma");
 const { requireAuth } = require("../middleware/auth");
 const { requireAdmin } = require("../middleware/admin");
+const { publicProfile } = require("../profile-visibility");
 
 const router = express.Router();
 
@@ -44,7 +45,7 @@ const safeUrl = value => {
   if (!raw) return null;
   try { const u = new URL(raw); return u.protocol === "https:" ? raw : null; } catch { return null; }
 };
-async function verifyCommunityCloudinaryAsset(rawUrl, userId, expectedResourceType, maxBytes) {
+async function verifyCommunityCloudinaryAsset(rawUrl, userId, expectedResourceType, maxBytes, allowedFormats = null) {
   let url;
   try { url = new URL(rawUrl); } catch { return false; }
   if (url.protocol !== "https:" || url.hostname !== "res.cloudinary.com") return false;
@@ -78,19 +79,14 @@ async function verifyCommunityCloudinaryAsset(rawUrl, userId, expectedResourceTy
   const asset = (Array.isArray(data.resources) ? data.resources : []).find(item =>
     item.public_id === publicId && item.resource_type === expectedResourceType && item.type === "upload"
   );
-  return Boolean(asset && Number(asset.bytes) > 0 && Number(asset.bytes) <= maxBytes);
+  const format = String(asset?.format || "").toLowerCase();
+  const formatAllowed = !allowedFormats || allowedFormats.includes(format);
+  return Boolean(asset && Number(asset.bytes) > 0 && Number(asset.bytes) <= maxBytes && formatAllowed);
 }
 const slug = value => clean(value, 30).toLowerCase().replace(/[^a-z0-9_]/g, "").replace(/^_+|_+$/g, "");
-const publicProfile = (profile, user) => ({
-  username: profile.username, displayName: user.name,
-  educationTrack: user.educationTrack, institutionName: user.institutionName,
-  programme: user.programme, studyLevel: user.studyLevel, bio: profile.bio,
-  bestSubject: profile.bestSubject, interests: profile.interests || [],
-  avatarUrl: profile.avatarUrl, coverUrl: profile.coverUrl, visibility: profile.visibility
-});
 async function getUser(userId) {
   return prisma.user.findUnique({ where: { id: userId }, select: {
-    id: true, name: true, educationTrack: true, institutionName: true, programme: true,
+    id: true, name: true, educationTrack: true, institutionName: true, department: true, programme: true,
     studyLevel: true, role: true
   }});
 }
@@ -199,7 +195,7 @@ router.get("/feed", async (req, res, next) => {
     const ids = [...new Set(posts.map(p => p.authorId))];
     const postIds = posts.map(p => p.id);
     const [users, profiles, reactions, comments, shares, savedRows, sharedOriginals, myReactions] = await Promise.all([
-      prisma.user.findMany({ where: { id: { in: ids } }, select: { id: true, name: true, educationTrack: true, institutionName: true, programme: true, studyLevel: true } }),
+      prisma.user.findMany({ where: { id: { in: ids } }, select: { id: true, name: true, educationTrack: true, institutionName: true, department: true, programme: true, studyLevel: true } }),
       prisma.communityProfile.findMany({ where: { userId: { in: ids } } }),
       prisma.communityReaction.groupBy({ by: ["postId"], where: { postId: { in: postIds } }, _count: { _all: true } }),
       prisma.communityComment.groupBy({ by: ["postId"], where: { postId: { in: postIds } }, _count: { _all: true } }),
@@ -212,7 +208,7 @@ router.get("/feed", async (req, res, next) => {
     for (const original of sharedOriginals) if (await canReadPost(original, req.userId)) readableSharedOriginals.push(original);
     const sharedAuthorIds = [...new Set(readableSharedOriginals.map(p => p.authorId))];
     const [sharedUsers, sharedProfiles] = sharedOriginals.length ? await Promise.all([
-      prisma.user.findMany({ where: { id: { in: sharedAuthorIds } }, select: { id: true, name: true, educationTrack: true, institutionName: true, programme: true, studyLevel: true } }),
+      prisma.user.findMany({ where: { id: { in: sharedAuthorIds } }, select: { id: true, name: true, educationTrack: true, institutionName: true, department: true, programme: true, studyLevel: true } }),
       prisma.communityProfile.findMany({ where: { userId: { in: sharedAuthorIds } } })
     ]) : [[], []];
     const userMap = new Map(users.map(u => [u.id, u]));
@@ -338,7 +334,7 @@ router.get("/profile/me", async (req, res, next) => {
     const shareCounts = new Map(shares.map(item => [item.sharedPostId, item._count._all]));
     const totalLikes = reactions.reduce((sum, item) => sum + item._count._all, 0);
     res.json({
-      profile: { ...publicProfile(profile, user), usernameSet: profile.usernameSet },
+      profile: { ...publicProfile(profile, user), avatarUrl: profile.avatarUrl, usernameSet: profile.usernameSet },
       stats: { posts: posts.length, friends, likes: totalLikes },
       posts: posts.map(post => {
         const { authorId, ...safePost } = post;
@@ -378,14 +374,14 @@ router.patch("/profile/me", async (req, res, next) => {
       data.interests = [...new Set(req.body.interests.map(x => x.trim()))];
     }
     const current = await ensureProfile(user);
-    if (data.avatarUrl && data.avatarUrl !== current.avatarUrl && !await verifyCommunityCloudinaryAsset(data.avatarUrl, req.userId, "image", 8 * 1024 * 1024)) {
-      return res.status(400).json({ error: "Profile photos must be valid Cloudinary images no larger than 8 MB uploaded to your account." });
+    if (data.avatarUrl && data.avatarUrl !== current.avatarUrl && !await verifyCommunityCloudinaryAsset(data.avatarUrl, req.userId, "image", 8 * 1024 * 1024, ["jpg", "jpeg", "png", "webp", "avif"])) {
+      return res.status(400).json({ error: "Profile photos must be JPG, PNG, WebP or AVIF images no larger than 8 MB uploaded to your account." });
     }
     if (data.coverUrl && data.coverUrl !== current.coverUrl && !await verifyCommunityCloudinaryAsset(data.coverUrl, req.userId, "image", 8 * 1024 * 1024)) {
       return res.status(400).json({ error: "Cover photos must be valid Cloudinary images no larger than 8 MB uploaded to your account." });
     }
     const profile = Object.keys(data).length ? await prisma.communityProfile.update({ where: { id: current.id }, data }) : current;
-    res.json({ profile: publicProfile(profile, user) });
+    res.json({ profile: { ...publicProfile(profile, user), avatarUrl: profile.avatarUrl, coverUrl: profile.coverUrl, usernameSet: profile.usernameSet } });
   } catch (e) {
     if (e.code === "P2002") return res.status(409).json({ error: "That username is already taken." });
     next(e);
@@ -466,7 +462,7 @@ router.get("/saved-posts", async (req, res, next) => {
     for (const post of posts) if (await canReadPost(post, req.userId)) readable.push(post);
     const authorIds = [...new Set(readable.map(p => p.authorId))];
     const [users, profiles, reactions, comments] = readable.length ? await Promise.all([
-      prisma.user.findMany({ where: { id: { in: authorIds } }, select: { id: true, name: true, educationTrack: true, institutionName: true, programme: true, studyLevel: true } }),
+      prisma.user.findMany({ where: { id: { in: authorIds } }, select: { id: true, name: true, educationTrack: true, institutionName: true, department: true, programme: true, studyLevel: true } }),
       prisma.communityProfile.findMany({ where: { userId: { in: authorIds } } }),
       prisma.communityReaction.groupBy({ by: ["postId"], where: { postId: { in: readable.map(p => p.id) } }, _count: { _all: true } }),
       prisma.communityComment.groupBy({ by: ["postId"], where: { postId: { in: readable.map(p => p.id) } }, _count: { _all: true } })
@@ -670,7 +666,7 @@ router.get("/people", async (req, res, next) => {
     const [users, outgoing, incoming] = await Promise.all([
       prisma.user.findMany({
         where: { id: { in: userIds } },
-        select: { id: true, name: true, educationTrack: true, institutionName: true, programme: true, studyLevel: true }
+        select: { id: true, name: true, educationTrack: true, institutionName: true, department: true, programme: true, studyLevel: true }
       }),
       prisma.communityFollow.findMany({ where: { followerId: req.userId, followingId: { in: userIds } } }),
       prisma.communityFollow.findMany({ where: { followingId: req.userId, followerId: { in: userIds } } })
@@ -734,7 +730,7 @@ router.get("/friends", async (req, res, next) => {
     ]);
     const incomingIds = new Set(incoming.map(x => x.followerId));
     const ids = outgoing.map(x => x.followingId).filter(id => incomingIds.has(id));
-    const users = await prisma.user.findMany({ where: { id: { in: ids } }, select: { id: true, name: true, educationTrack: true, institutionName: true, programme: true, studyLevel: true } });
+    const users = await prisma.user.findMany({ where: { id: { in: ids } }, select: { id: true, name: true, educationTrack: true, institutionName: true, department: true, programme: true, studyLevel: true } });
     const profiles = await prisma.communityProfile.findMany({ where: { userId: { in: ids } } });
     const profileMap = new Map(profiles.map(p => [p.userId, p]));
     res.json({ friends: users.filter(u => profileMap.has(u.id)).map(u => publicProfile(profileMap.get(u.id), u)) });
@@ -1073,7 +1069,7 @@ router.get("/chat", async (req, res, next) => {
     const allMembers = await prisma.chatMember.findMany({ where: { conversationId: { in: visibleIds } } });
     const memberIds = [...new Set(allMembers.map(m => m.userId))];
     const [memberUsers, memberProfiles] = await Promise.all([
-      prisma.user.findMany({ where: { id: { in: memberIds } }, select: { id: true, name: true, educationTrack: true, institutionName: true, programme: true, studyLevel: true } }),
+      prisma.user.findMany({ where: { id: { in: memberIds } }, select: { id: true, name: true, educationTrack: true, institutionName: true, department: true, programme: true, studyLevel: true } }),
       prisma.communityProfile.findMany({ where: { userId: { in: memberIds } } })
     ]);
     const memberMap = new Map(memberUsers.map(user => [user.id, user]));
